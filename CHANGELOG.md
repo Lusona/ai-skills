@@ -5,6 +5,31 @@ local date, not a verified publication date. Version 3.1.1 is an untagged local 
 2.0.5 were tagged after their entries were written; their headings keep the wording of that
 time. The entries distinguish source updates from published releases.
 
+## 3.2.0 — 2026-12-02
+
+- Add the `purge` skill (16 skills in total). It inventories ADRs, specs, notes, evidence
+  records, eval suites, other documentation and code comments, proposes evidence-based
+  cleanup in bounded groups, and applies approved archive moves, document edits and
+  comment edits.
+- Classify each passage in a document that stays active. Keep a recorded decision and
+  report a conflict with current evidence. Annotate a refuted dated observation with a
+  dated correction beside it. Rewrite or delete a contradicted instruction, command,
+  current-state description, handoff or next action.
+- Apply a rule per record type: an ADR by its `Status` field; a spec with a queue row is
+  current, and a spec that a history entry links is archived only when the owner names it;
+  a notes fact that a spec or ADR owns becomes a link; an evidence record gets no rewrite
+  or deletion; eval rubrics, scenarios, cases, keys, calibration, pass marks, locks and
+  stored references are data.
+- Report the lock or hash list that pins a file, and the re-freeze an edit requires,
+  before approval.
+- Route known local repairs to tickets and unresolved design choices to proposed ADRs.
+- Review every comment block in scope by default. Check what deletion would lose
+  before proposing a rewrite. Report block counts and separate source changes from audit artifacts.
+- Exclude `docs/lusona/archive/` from routine discovery, search, and link traversal.
+  Inspect archived material only at the user's explicit request.
+- Name completion history without the word "archive" in the queue, retention, closeout and
+  batch assignment references and in the queue template.
+
 ## 3.1.4 — 2026-11-30
 
 - Setup now includes a link to the Lusona installation documentation in project agent
