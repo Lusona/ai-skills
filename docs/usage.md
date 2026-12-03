@@ -63,6 +63,7 @@ authorized change with clear behavior and scope can go directly to **implement**
 | [implement](../plugins/lusona/skills/implement/SKILL.md) | You authorize a bounded change, or request only a plan | Verified change, or proposed approach |
 | [refactor](../plugins/lusona/skills/refactor/SKILL.md) | Code has a structural problem and behavior must stay the same | Restructured code and regression evidence |
 | [review](../plugins/lusona/skills/review/SKILL.md) | A diff needs review against intended behavior | Findings without implementation edits |
+| [purge](../plugins/lusona/skills/purge/SKILL.md) | Obsolete or redundant documents and comments need evidence-based cleanup | Cleanup findings and approved document edits, archive moves and comment edits |
 | [batch](../plugins/lusona/skills/batch/SKILL.md) | You explicitly authorize unattended work on selected queue items | Integrated outcomes and resumable batch record |
 
 ### Resolve an uncertainty
@@ -101,6 +102,16 @@ Find why [describe the observed bug and expected behavior]. Do not change produc
 /lusona:review
 Review [identify the diff or commit range] for regressions. Report findings without editing the implementation.
 ```
+
+```text
+/lusona:purge
+Review the ADRs, specs, notes, eval files and code comments in [scope]. Propose what to delete, rewrite, annotate or archive.
+Identify the evidence, affected references, and unresolved decisions. Do not change files yet.
+```
+
+For a comment audit, name a file or subsystem. Purge reviews every comment block
+in that scope and reports how many it would delete, rewrite, or keep. Request a
+marker-only sweep explicitly when you want a partial inventory.
 
 ```text
 /lusona:design

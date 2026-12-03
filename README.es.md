@@ -142,6 +142,7 @@ Los comandos `/name` de abajo usan la forma abreviada de Antigravity App/CLI. En
 | `/implement` | Implementar un cambio acotado y autorizado, o solicitar solo un plan. |
 | `/refactor` | Mejorar la estructura del código conservando su comportamiento. |
 | `/review` | Revisar un diff e informar de los hallazgos sin editar la implementación. |
+| `/purge` | Revisar documentos y comentarios obsoletos o redundantes y realizar la limpieza aprobada. |
 | `/batch` | Ejecutar trabajo desatendido con autorización explícita sobre una selección fija de elementos de la cola. |
 
 ### Investigar y comparar

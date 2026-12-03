@@ -36,7 +36,7 @@ The queue in `docs/lusona/work.md` tracks whole outcomes, not individual coding 
 - Ready requires accepted scope and criteria, an explicitly selected TDD level, and no blocking definition questions.
 - Preserve existing queue state, Icebox placement and history. A spec edit alone does not reset or reopen work.
 - When planning, implementing or refactoring from an existing spec without a row, add its row in the queue state that the evidence supports, before the planning handoff or before execution starts.
-- Do not scan or backfill unrelated specs. Do not restore archived completed items.
+- Do not scan or backfill unrelated specs. Do not restore completed items from history.
 - Direct work without a spec may stay untracked. Existing tracked work stays tracked.
 - A recovery note alone does not require a queue row, full spec or history entry.
 

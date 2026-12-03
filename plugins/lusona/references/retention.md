@@ -58,7 +58,7 @@ Reuse the existing owning record. Without one, choose by this table.
 
 - Keep `docs/lusona/work.md` an index of open outcomes: one row per item, linking its owning records, with a one-sentence completion condition and the current blocker or next action.
 - Keep task evidence, measurements, decisions and activity narration out of the queue.
-- Parking an item in Icebox is neither completion nor archival in history.
+- Parking an item in Icebox is neither completion nor closeout to history.
 - Relate each concrete gap you find to an established goal. Separate current blockers from proposed outcomes.
 - Report the uncertainty and the next bounded action, without implying that the action completes the goal.
 - Do not invent requirements. Do not audit the whole product unless the user asks.

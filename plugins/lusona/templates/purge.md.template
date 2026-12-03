@@ -1,0 +1,38 @@
+# Cleanup audit for <scope>
+
+## Coverage
+
+- Baseline and inventory: <revision or working-tree state, paths or reproducible selection>
+- Reviewed: <paths, sections or subsystems inspected>
+- Excluded or remaining: <paths, reason, next review boundary>
+
+For comments, state full-block review or an owner-selected marker-only sweep with partial coverage.
+
+| Stage | Delete | Rewrite | Keep (includes protected and unresolved) | Unreviewed |
+| --- | ---: | ---: | ---: | --- |
+| Proposed | <blocks> | <blocks> | <blocks> | <count or unknown with paths> |
+| Applied, after cleanup | <blocks> | <blocks> | <reviewed blocks kept> | <count or unknown with paths> |
+
+- Source changes: <actual lines added and removed in reviewed source>
+- Audit artifacts: <actual lines added and removed in reports and supporting files>
+
+## Findings
+
+| ID | Path and section or symbol | Classification | Evidence, surviving source, conflict or missing fact | Proposed action and destination |
+| --- | --- | --- | --- | --- |
+| <id> | <location> | <class or passage kind> | <location and what it establishes> | <keep, annotate, rewrite, delete, archive or investigate> |
+
+For a proposed rewrite, identify the fact that deleting the block would lose.
+For a proposed annotation, give the dated correction, its reason and the link to the replacing evidence when one exists.
+
+## References and follow-up
+
+- For each move: <finding ID, active obligations and their homes, incoming references, historical citations, outgoing link repairs>
+- For each edit to a file that a lock or hash list pins: <finding ID, lock or hash list, re-freeze the edit requires>
+- For each workaround: <affected sites, verified scope, removal condition, owning record, ticket or proposed ADR, decision owner>
+
+## Decisions and results
+
+| ID | Owner decision and source | Actual change | Verification or outstanding work |
+| --- | --- | --- | --- |
+| <id> | <approved, declined or pending> | <changed paths or none> | <check and result, missing fact or next action and owner> |

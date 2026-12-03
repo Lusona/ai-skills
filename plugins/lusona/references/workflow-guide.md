@@ -31,6 +31,7 @@ Read before explaining the workflow, a skill's responsibility or a workflow term
 | [implement](../skills/implement/SKILL.md) | Engineer: planning, implementation, explicit TDD and assigned verification | Code and evidence in the owning record or [notes](../templates/notes.md.template) |
 | [review](../skills/review/SKILL.md) | Reviewer: defects and verification gaps in the actual diff | [Review findings](../templates/review.md.template), without silent fixes |
 | [refactor](../skills/refactor/SKILL.md) | Maintainer: concrete structural improvement preserving behavior | Code and regression evidence in the owning record or [notes](../templates/notes.md.template) |
+| [purge](../skills/purge/SKILL.md) | Documentation maintainer: obsolete documents, comments and unresolved workarounds | [Cleanup audit](../templates/purge.md.template) and verified results of approved cleanup |
 | [investigate](../skills/investigate/SKILL.md) | Investigator: bounded technical uncertainty | [Investigation findings](../templates/notes.md.template) in the owning record or notes |
 | [measure](../skills/measure/SKILL.md) | Measurement analyst: magnitude, quality, cost or change that a decision depends on | [Measurement evidence](../templates/evidence.md.template) with method and limitations |
 | [experiment](../skills/experiment/SKILL.md) | Experimenter: evaluate an intervention or alternatives | [Experiment evidence](../templates/evidence.md.template) with design and exact runs |
@@ -61,6 +62,7 @@ Choose the row that matches the observed need. The rows separate responsibilitie
 | Defined work needs decomposition or execution, or behavior needs changing or a defect needs correcting | [implement](../skills/implement/SKILL.md) | The selected outcome, explicit TDD and authorization; a planning-only request stops before implementation |
 | Implementation needs review or verification | [review](../skills/review/SKILL.md) when independent review is required, otherwise name the missing check | The actual diff, intended behavior and evidence |
 | Authorized structural improvement preserving observable behavior | [refactor](../skills/refactor/SKILL.md) | The behavior and interfaces to preserve |
+| Obsolete or redundant documents or comments need cleanup | [purge](../skills/purge/SKILL.md) | Selected scope, current evidence and approval before cleanup |
 | Required acceptance or delivery remains | Name the exact action and owner | The recorded completion condition |
 | Requested scope complete | State completion; propose a follow-up that serves the agreed outcome, or state that none remains and why | Established goals and observed findings; follow-up authority stays separate |
 
@@ -73,6 +75,7 @@ Choose the row that matches the observed need. The rows separate responsibilitie
 
 | Term | Meaning |
 | --- | --- |
+| Archive | Documents moved out of active use. Completion history indexes finished work. |
 | Product | The overall system and its intended outcomes |
 | Capability | Something the product enables users to do |
 | Change | A bounded outcome: a feature, bug fix, refactor or other deliverable |

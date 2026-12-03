@@ -13,7 +13,7 @@ Read as coordinator before closing or reopening tracked work, before removing a 
 7. Verify the history entry and the updated links.
 8. Remove the queue row only after step 7 passes.
 
-- After closeout, history owns the archived state. Do not repeat it in change records or notes.
+- After closeout, history owns the item's final state. Do not repeat it in change records or notes.
 - Untracked work needs no history entry. Save its substantive outputs under the retention rules.
 
 ## History file

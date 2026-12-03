@@ -78,6 +78,33 @@ class PackageTests(unittest.TestCase):
     def test_design_is_discoverable_through_native_skill_directories(self):
         self.assert_design_discoverable(ROOT)
 
+    def test_purge_is_discoverable_in_source_and_package(self):
+        self.assert_discoverable(ROOT, 'purge')
+        catalog, plugin, archive = package.build(self.output)
+        self.assert_discoverable(catalog, 'purge')
+        skill = plugin / 'skills/purge/SKILL.md'
+        targets = re.findall(r'\]\(([^)]+)\)', skill.read_text())
+        resources = {(skill.parent / target.split('#')[0]).resolve()
+                     for target in targets if '://' not in target}
+        self.assertIn(plugin / 'templates/purge.md.template', resources)
+        with ZipFile(archive) as bundle:
+            for resource in resources | {skill}:
+                archived = resource.relative_to(self.output).as_posix()
+                self.assertEqual(bundle.read(archived), resource.read_bytes(), archived)
+
+    def test_archive_boundary_is_delivered_to_every_skill(self):
+        for skill in sorted((self.source / 'skills').glob('*/SKILL.md')):
+            with self.subTest(skill=skill.parent.name):
+                shared_rules = skill.read_text().partition('<!-- lusona:end every-task -->')[0]
+                self.assertIn('docs/lusona/archive/', shared_rules)
+
+    def test_purge_delivers_both_repair_routes(self):
+        skill = self.source / 'skills/purge/SKILL.md'
+        self.assertTrue(skill.is_file(), 'Missing purge routing instructions')
+        for constraint, record in [('local repair', 'ticket'), ('design choice', 'ADR')]:
+            with self.subTest(constraint=constraint):
+                self.assertRegex(skill.read_text(), rf'(?i){constraint}[^.\n]*\b{record}\b')
+
     def test_package_exposes_design_with_linked_resources(self):
         catalog, plugin, archive = package.build(self.output)
         self.assert_design_discoverable(catalog)

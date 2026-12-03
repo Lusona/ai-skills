@@ -140,6 +140,7 @@ The `/name` commands below use the Antigravity App/CLI short form. In Claude Cod
 | `/implement` | Implement an authorized bounded change, or request only a plan. |
 | `/refactor` | Improve code structure while preserving behavior. |
 | `/review` | Review a diff and report findings without editing the implementation. |
+| `/purge` | Review obsolete or redundant documents and comments, then carry out approved cleanup. |
 | `/batch` | Run explicitly authorized unattended work on a fixed selection of queue items. |
 
 ### Investigate and compare

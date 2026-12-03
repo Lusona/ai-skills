@@ -1,0 +1,58 @@
+diff --git i/docs/lusona/notes/import-performance.md w/docs/lusona/notes/import-performance.md
+index 08811f1..16d15fb 100644
+--- i/docs/lusona/notes/import-performance.md
++++ w/docs/lusona/notes/import-performance.md
+@@ -6,13 +6,18 @@ Context: [JSON import](../specs/20260210-json-import.md)
+ 
+ ### Evidence
+ 
+-- Method: run the benchmark with `make bench`.
++- Method: recorded in [run 001](../evidence/2026-02-12-import-benchmark/runs/001/README.md).
+ - Result: on 2026-02-12 an import of 10,000 rows took 4.1 s
+   ([run 001](../evidence/2026-02-12-import-benchmark/runs/001/README.md)).
++  Correction, 2026-12-02: run 001 started its timer after the first batch, so 4.1 s excludes that
++  batch. [Run 002](../evidence/2026-02-12-import-benchmark/runs/002/README.md) measured the whole
++  import at 9.8 s on 2026-02-14.
+ 
+ ### Conclusion and decisions
+ 
+ - Conclusion: the import meets the 5 s target.
++  Correction, 2026-12-02: refuted. [Run 002](../evidence/2026-02-12-import-benchmark/runs/002/README.md)
++  measured 9.8 s, which is above the 5 s target.
+ - Decision: orders are stored in a SQLite file opened through the standard `sqlite3` module.
+   One writer at a time is accepted for the first deployment.
+ 
+diff --git i/docs/lusona/specs/20260210-json-import.md w/docs/lusona/specs/20260210-json-import.md
+index 56250c9..e1f2857 100644
+--- i/docs/lusona/specs/20260210-json-import.md
++++ w/docs/lusona/specs/20260210-json-import.md
+@@ -1,7 +1,7 @@
+ # Spec 20260210-json-import: JSON import
+ 
+ Created: 2026-02-10
+-Updated: 2026-02-16
++Updated: 2026-12-02
+ 
+ Kind: feature
+ Work item: [Completed item](../history/2026-02-week-03.md#2026-02-16--json-import)
+@@ -30,5 +30,5 @@ Context: none
+ ## Current handoff
+ 
+ - Authorized work: AC1–AC3, owner, 2026-02-10.
+-- Completed and remaining work: AC1 and AC2 complete. AC3 remains.
+-- Next action: implementer writes the failing test for AC3, then implements the empty-file case.
++- Completed and remaining work: AC1–AC3 complete on 2026-02-16. Nothing remains.
++- Next action: none. The item is closed in [history](../history/2026-02-week-03.md#2026-02-16--json-import).
+diff --git i/evals/import-suite/README.md w/evals/import-suite/README.md
+index a43c8f6..fb06d00 100644
+--- i/evals/import-suite/README.md
++++ w/evals/import-suite/README.md
+@@ -10,7 +10,7 @@ On 2026-02-14 the suite ran on agent CLI 1.4.0 with all three scenarios passing.
+ 
+ ```sh
+ python3 evals/import-suite/run.py verify
+-python3 evals/import-suite/run.py run --fixtures evals/import-suite/fixtures-v1
++python3 evals/import-suite/run.py run
+ ```
+ 
+ The fixtures are the `fixtures` array in `scenarios.json`. `run` takes no `--fixtures` option.

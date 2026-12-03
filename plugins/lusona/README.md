@@ -46,6 +46,7 @@ Skills link these templates for their output records.
 - [history.md.template](templates/history.md.template): weekly history of closed work.
 - [notes.md.template](templates/notes.md.template): notes and investigation findings.
 - [product.md.template](templates/product.md.template): product brief and capability map.
+- [purge.md.template](templates/purge.md.template): cleanup audit and verified results.
 - [review.md.template](templates/review.md.template): review findings.
 - [spec.md.template](templates/spec.md.template): change specification.
 - [status.md.template](templates/status.md.template): status assessment.

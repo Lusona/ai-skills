@@ -150,7 +150,7 @@ the skill invocation included, or the [usage guide](docs/usage.md#more-specific-
 to specify behavior, testing, and delivery limits.
 
 See the [skill reference](plugins/lusona/references/workflow-guide.md#skills) for
-all skills. Project records are saved under your project's `docs/lusona/` during
+all 16 skills. Project records are saved under your project's `docs/lusona/` during
 work; installation alone does not create them.
 
 ## Install from a local checkout

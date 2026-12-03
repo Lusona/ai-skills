@@ -143,6 +143,7 @@ Die Befehle `/name` unten verwenden die Kurzform von Antigravity App/CLI. Verwen
 | `/implement` | Eine autorisierte, begrenzte Änderung umzusetzen oder nur einen Plan anzufordern. |
 | `/refactor` | Die Codestruktur unter Beibehaltung des Verhaltens zu verbessern. |
 | `/review` | Einen Diff zu prüfen und Befunde ohne Änderungen an der Implementierung zu melden. |
+| `/purge` | Veraltete oder redundante Dokumente und Kommentare zu prüfen und genehmigte Bereinigungen durchzuführen. |
 | `/batch` | Explizit autorisierte unbeaufsichtigte Arbeit an einer festen Auswahl von Warteschlangeneinträgen auszuführen. |
 
 ### Untersuchen und vergleichen

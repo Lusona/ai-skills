@@ -71,6 +71,14 @@ a spec already exists, or the change needs independent review because of what it
 Queue states do not authorize work. See [record locations](../plugins/lusona/references/files.md)
 and [queue rules](../plugins/lusona/references/queue.md).
 
+**purge** inventories obsolete or redundant documents and comments, checks their evidence
+and dependencies, and proposes cleanup for approval. In a document that stays active, it
+rewrites or deletes an approved outdated instruction and adds a dated correction beside a
+refuted finding. It archives approved documents under
+`docs/lusona/archive/`, retaining their original relative paths. Archive contents are excluded
+from routine discovery, search, and link traversal unless you explicitly request archived
+material. Active records must support current work independently of the archive.
+
 A current handoff preserves the objective, accepted decisions, authority, TDD level, evidence,
 uncertainty, and next action. Authorization carries across handoffs. On resumption, the agent
 checks surviving records and the working tree; earlier-version records remain valid. See

@@ -18,6 +18,8 @@ description: Explain the Lusona workflow, assess project progress from its queue
 
 **Progress.** Take the next bounded authorized action unprompted. Stop inquiry that cannot change the next action. Continue work that is not blocked. For blocked work, name the input or decision needed to continue.
 
+**Archive.** Unless the project owner explicitly requests archived material, exclude `docs/lusona/archive/` before listing or searching files. Prune that directory during traversal. Skip reads and links into it.
+
 **Lifecycle.** Before handback, handoff or completion, reconcile owned agents and background operations under [delegation](../../references/delegation.md). Report unresolved operations; report delivery alone does not establish cleanup.
 
 **Evidence.** Describe behavior only when observed checks support the claim. Name checks that failed or were not run. Completion requires the authorized outcome, criteria, passing required checks and required human acceptance.
@@ -61,7 +63,7 @@ description: Explain the Lusona workflow, assess project progress from its queue
 - Separate recorded claims from verified results.
 - Report stale handoffs, conflicting state, missing records and unmet completion conditions. Do not correct them.
 - A selected unfinished spec without a queue row is a tracking gap. Report the coordinator's repair as a next action.
-- Follow the history links of outcomes in the requested scope; do not load the whole archive.
+- Follow the history links of outcomes in the requested scope; skip unrelated completion history.
 
 ## Choose the next action
 

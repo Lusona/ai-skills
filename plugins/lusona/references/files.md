@@ -20,7 +20,8 @@ Read before locating, creating or maintaining a project record under `docs/luson
 | `docs/lusona/adr/<YYYYMMDD>-<decision-slug>.md` | Consequential architecture decision, shared or change-specific |
 | `docs/lusona/notes/<change-slug>.md` | Findings, synthesis, or a spec-free execution agreement and evidence without another owner |
 | `docs/lusona/evidence/` | Material measurement and experiment records with exact-run references |
-| `docs/lusona/history/YYYY-MM-week-NN.md` | Completed-item index; owns archived state and completion references |
+| `docs/lusona/history/YYYY-MM-week-NN.md` | Completed-item index with final state and completion references |
+| `docs/lusona/archive/<original-project-relative-path>` | Documents moved out of active use by owner-approved cleanup |
 | `docs/lusona/plans/<change-id>.md` | Existing execution records; still valid; do not create one for a new change |
 | `docs/lusona/batches/<batch-slug>.md` | Coordinator-owned batch selection, authority, assignments, recovery pointers and current batch handoff |
 | `docs/lusona/visuals/<record-id>/` | Chosen UI option's HTML and PNGs per state, or a diagram's Mermaid Markdown, with its `reference.md` binding list; `<record-id>` is the owning spec or ADR basename or the notes slug |
@@ -29,6 +30,7 @@ Read before locating, creating or maintaining a project record under `docs/luson
 
 | Template | Use |
 | --- | --- |
+| [Cleanup audit](../templates/purge.md.template) | Coverage, findings, approved actions and verification |
 | [Product](../templates/product.md.template) | Product context |
 | [Change](../templates/spec.md.template) | Agreement, optional execution, evidence and current handoff |
 | [ADR](../templates/adr.md.template) | Architecture decision |

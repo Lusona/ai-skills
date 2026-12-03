@@ -6,6 +6,7 @@ States: Ideas → Ready → Doing → Review → Done. Ready does not authorize 
 
 | Item / change | State | Completion condition | Current blocker or next action |
 | --- | --- | --- | --- |
+| [Purge outdated information inside project records](specs/20261202-purge-document-cleanup.md) | Review | AC1–AC8, passing script checks, an independent skill audit without an open blocking finding, reported trials and owner acceptance | No blocking audit finding is open; the audit result is `undecided`. Owner accepts the result with the open items listed in the spec's handoff, or names the items to decide or queue |
 | [Reconcile task lifecycle](specs/20261115-reconcile-task-lifecycle.md) | Review | AC1–AC8, matched behavioral evidence and independent review | Implementation and static review complete; trial-resource decision and behavioral evidence pending |
 | [Setup plugin installation guidance](specs/20261130-setup-plugin-installation-guidance.md) | Review | Documentation-only installation reference in setup and version 3.1.4 with passing checks and review | Native Claude validator and live trials unverified; user decides whether to accept gaps |
 | Add `setup` and `init-queue` to the contract inventory of `scripts/check_contract.py` (K1, K3), which lists the skills and helper commands at baseline `34186da` and therefore does not guard the two additions ([evidence](specs/20261112-add-setup-skill.md#evidence)) | Ideas | Not defined; needs a TDD selection | User decides whether to pursue |
