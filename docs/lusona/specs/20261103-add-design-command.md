@@ -1,7 +1,7 @@
 # Spec 20261103-add-design-command: Add a design command and document visual capabilities
 
 Created: 2026-11-03
-Updated: 2026-11-03
+Updated: 2026-12-08
 
 Kind: feature
 Work item: [Historical completion](../history/2026-11-week-01.md#2026-11-03--add-design-command)
@@ -43,7 +43,8 @@ Context: [Shared visual workflow](../../../plugins/lusona/references/visuals.md)
 - [x] AC4: For an unresolved UI choice, `design` presents 2–4 labeled alternatives through the
   existing visual-page template and applicable comparison/flow layout. Drafts open in the
   browser before agreement, with an absolute-path fallback when opening is unavailable.
-  Screenshot capture follows the user's choice.
+  Capture screenshots for the retained reference after the user's choice. For author
+  inspection before handoff, follow [revised AC20](20261028-visual-options-and-references.md#draft-inspection-decision).
 - [x] AC5: Diagram deliverables and diagram alternatives use fenced Mermaid in replies or
   Markdown, following the existing shared presentation rules.
 - [x] AC6: Selection, revision/rejection, and retention follow the shared visual rules. A chosen

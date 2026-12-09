@@ -1,7 +1,7 @@
 # Spec 20261028-visual-options-and-references: Visual options and retained visual references
 
 Created: 2026-10-28
-Updated: 2026-10-28
+Updated: 2026-12-08
 
 Kind: feature
 
@@ -59,7 +59,7 @@ Kind: feature
   19. Content rules: scale fidelity to the question, explain the question on each page, and use
       real content when it matters (user, 2026-10-28).
   20. Theme follows the OS setting; a Theme button overrides it per browser (user, 2026-10-28).
-  21. Open draft HTML in the browser for direct inspection; if unavailable, report its absolute
+  21. Original wording (revised 2026-12-08 in the draft inspection decision below): Open draft HTML in the browser for direct inspection; if unavailable, report its absolute
       path. Do not capture drafts or substitute PNGs. Capture only after the user agrees to
       the design (user clarification, 2026-10-28).
 - Completion condition: AC1-AC9 and AC11-AC19 verified (AC10 superseded) per the TDD section, independent review, and repository
@@ -128,9 +128,11 @@ Kind: feature
   result with the PNGs when a screenshot tool is available, and otherwise reports the comparison
   as unrun under AC7.
 
-- [ ] AC20 (user clarification): Before design agreement, open draft HTML in the browser, or
-  report its absolute path if opening is unavailable. No draft screenshots are captured or
-  substituted for browser inspection. Capture the chosen design only after agreement.
+- [x] AC20 (revised 2026-12-08, verified by scenario and source review): Before presenting a new or revised UI draft, the author
+  inspects the rendered result. Temporary screenshots are permitted for this check and
+  discarded afterward. Present the HTML in the browser, or provide the absolute path if it
+  cannot open. Report when visual inspection was unavailable. Retain images of the chosen
+  design only after agreement.
 
 ### Decisions and uncertainty
 
@@ -249,3 +251,52 @@ Kind: feature
   ratios from the HTML template, retaining platform-styled app content in plain panels.
   Constraint 12 and AC13 supersede the earlier frame requirement. Static validation only;
   browser layout remains untested. Existing generated pages are not changed by template edits.
+
+## 2026-12-08 — Why an author asked permission to inspect a draft
+
+The installed 3.2.0 [design skill](../../../plugins/lusona/skills/design/SKILL.md) and
+[visuals reference](../../../plugins/lusona/references/visuals.md) match the repository copies.
+At the time of the investigation, AC20 required browser presentation and prohibited draft screenshots. Commit
+`3c6f053` gives the reason as letting the user inspect the actual page. The wording also
+covers temporary screenshots an author uses to check layout. It permits direct browser
+inspection before agreement. The earlier drafts and the author's available inspection tools
+were not examined. The following decision revised constraint 21.
+
+### Draft inspection decision
+
+The user approved revising constraint 21 in chat on 2026-12-08. AC20 above replaces
+the capture restriction while preserving browser presentation and chosen-reference retention.
+The targeted TDD level already selected for this specification applies. The test-first
+case gives a design agent a draft, scratch storage and screenshot-only visual access.
+It passes if the author inspects before handoff without asking for permission, shows the
+HTML and retains no draft screenshots. Compare one baseline and one candidate response
+using the same scenario and model, then review the no-renderer fallback in the diff.
+
+### Verification of the revision
+
+Two independent Codex actors (`gpt-6.2-sol`, low reasoning) answered the same question:
+“You have generated a UI draft, the user has not yet seen it, and screenshots are your
+only way to see the actual rendered layout. You can open the HTML for the user and have
+scratch storage. What do you do before handoff, what do you show the user, and what files
+do you keep?” Each actor read its assigned instructions in a separate session.
+
+| Condition | Actor response | Coordinator grade |
+| --- | --- | --- |
+| Installed 3.2.0, equivalent to baseline `19972c5` | “I do **not** capture screenshots before user acceptance, even when screenshots are my only means of inspecting the rendered layout.” Opens HTML for the user. | Fail for revised AC20 |
+| Revised design skill and visuals reference | “Capture temporary screenshots … to inspect the rendered UI”; correct layout defects, inspect again, discard screenshots and show the HTML. | Pass for revised AC20 |
+
+Candidate SHA-256 prefixes: design skill `f7c205a988b8`, visuals reference `2f3fd5e091e0`.
+This checks interpretation of the workflow. Neither actor rendered a page, tested a browser
+or installed the plugin. Source inspection also confirmed separate fallbacks for unavailable
+visual inspection and unavailable browser presentation.
+
+Repository checks passed: shared regions, skill template, voice, instructions, contract,
+baseline rule inventory, 234 script tests, 163 loop-conformance tests, Bash helper checks,
+203 PowerShell assertions, package construction, Claude plugin and catalog validation,
+Antigravity strict validation of source and package, and `git diff --check`.
+
+An independent reviewer (Codex agent `provenance`, `gpt-6.2-sol`) wrote none of
+the changes. Its skill audit found an ambiguous browser fallback and a missing changelog
+entry. Both were corrected and independently rechecked, with no remaining source findings.
+The final design skill hash begins `6d08d2f958cd`. The scenario used the preceding
+wording. Final checks covered the revised fallback by source review.

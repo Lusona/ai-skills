@@ -5,6 +5,11 @@ local date, not a verified publication date. Version 3.1.1 is an untagged local 
 2.0.5 were tagged after their entries were written; their headings keep the wording of that
 time. The entries distinguish source updates from published releases.
 
+## 3.2.1 — 2026-12-08
+
+- Inspect new and revised UI drafts before showing them to the user. Authors can use
+  temporary screenshots to check the layout. Retain screenshots only for the chosen design.
+
 ## 3.2.0 — 2026-12-02
 
 - Add the `purge` skill (16 skills in total). It inventories ADRs, specs, notes, evidence

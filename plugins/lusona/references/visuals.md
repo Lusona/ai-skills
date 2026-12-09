@@ -31,9 +31,12 @@ Read before offering visual options or a diagram, and before implementing or rev
 - Write each page as a self-contained file.
 - Write one HTML file per UI option (`a.html`, `b.html`, ...) and an `index.html` that shows them side by side.
 - Use one in-place switch page instead only when options differ in one part of a flow.
-- Open the UI index or switch page in the browser for direct inspection. When the host cannot open it, report its absolute path.
 - Write drafts outside tracked records: in a host-provided session scratch directory or the project's ignored temporary directory.
-- Present drafts in the browser without capturing them. Capture the chosen UI design only after the user agrees to it.
+- Before presenting a new or revised UI draft, inspect the rendered result. Inspect each alternative and the states the choice depends on, including the index or switch page.
+- Use available visual inspection tools, including temporary screenshots in scratch storage. Correct visible layout defects and inspect the corrected result. Discard temporary screenshots after inspection.
+- If visual inspection is unavailable, report that limitation and continue to presentation.
+- Open the draft, index or switch page in the browser for the user. If the host cannot open it for the user, report its absolute path. Present the HTML, not screenshots.
+- Retain images of the chosen design only after the user agrees to it.
 
 ## Choice
 

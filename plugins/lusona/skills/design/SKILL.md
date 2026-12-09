@@ -38,7 +38,8 @@ description: Create UI mockups, screen flows and Mermaid diagrams, and produce a
 - Failure modes: check for these before replying.
   - Alternatives offered for a settled request, or an accepted choice reopened without new input that contradicts it.
   - A supplied reference presented as a new proposal.
-  - A draft captured or retained before the user agreed to it.
+  - A UI draft presented without inspecting its rendered layout or reporting that inspection was unavailable.
+  - A temporary inspection screenshot retained, or a reference saved before the user agreed to the design.
   - Rejected drafts or the comparison index retained.
   - A diagram rendered as HTML or PNG.
 
@@ -65,7 +66,7 @@ description: Create UI mockups, screen flows and Mermaid diagrams, and produce a
 
 1. Start a UI draft from the [visual page template](../../templates/visual-page.html.template), following its top comment.
 2. For one settled draft, use the mockup variant without an option switch or comparison index.
-3. Open the draft, or the alternatives' index or switch page, in the browser before the user agrees. When the host cannot open it, report its absolute path. Do not capture draft screenshots.
+3. Before presenting a UI draft, inspect the rendered layout and follow the [presentation rules](../../references/visuals.md#presentation). Open the HTML for the user. If the host cannot open it, report its absolute path.
 4. Present diagrams, including alternatives, as fenced Mermaid in the reply or a Markdown file.
 5. After the user chooses, identify the owning spec, ADR or notes. Without an owning record, create notes from the [notes template](../../templates/notes.md.template). Before creating notes, read [naming](../../references/naming.md).
 6. Retain the chosen source and a reference from the [visual reference template](../../templates/visual-reference.md.template) in `docs/lusona/visuals/<record-id>/`, where `<record-id>` is the owning record's basename or notes slug. Record its binding items, illustrative items and fidelity.
