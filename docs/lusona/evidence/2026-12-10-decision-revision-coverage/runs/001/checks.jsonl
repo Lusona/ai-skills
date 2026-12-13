@@ -1,0 +1,4 @@
+{"state": "complete", "exit_code": 0, "problems": {}, "passed": true}
+{"state": "omit", "exit_code": 1, "problems": {"docs/lusona/specs/0013-month-end.md": "missing review"}, "passed": true}
+{"state": "change", "exit_code": 1, "problems": {"docs/lusona/notes/finance.md": "changed since review"}, "passed": true}
+{"state": "unresolved", "exit_code": 1, "problems": {"docs/lusona/notes/finance.md": "open disposition"}, "passed": true}

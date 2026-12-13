@@ -82,6 +82,188 @@ project_root() {
   (cd -- "$1" && pwd -P)
 }
 
+# Require the on-disk spelling even on case-insensitive filesystems.
+inventory_entry_exists() {
+  local directory=$1 name=$2 entry
+  for entry in "$directory"/*; do
+    [[ ${entry##*/} != "$name" ]] || return 0
+  done
+  return 1
+}
+
+inventory_directory() {
+  local directory=$1 parent=.
+  [[ -e $directory || -L $directory ]] || return 1
+  [[ -d $directory && ! -L $directory && -r $directory && -x $directory ]] ||
+    fail "Not an accessible non-symlink directory: $directory"
+  if [[ $directory == */* ]]; then parent=${directory%/*}; fi
+  inventory_entry_exists "$parent" "${directory##*/}" || fail "Noncanonical directory spelling: $directory"
+}
+
+validate_inventory_extra() {
+  local path=$1 current=. component remaining=$1
+  case $path in
+    ''|/*|*\\*|[a-zA-Z]:*) fail "Not a normalized project-relative path: $path" ;;
+  esac
+  case "/$path/" in
+    *//*|*/./*|*/../*) fail "Not a normalized project-relative path: $path" ;;
+  esac
+  shopt -s nocasematch
+  case $path in
+    docs/lusona/archive|docs/lusona/archive/*|docs/agent/archive|docs/agent/archive/*)
+      fail "Archive paths are excluded: $path" ;;
+  esac
+  shopt -u nocasematch
+  while [[ $remaining == */* ]]; do
+    component=${remaining%%/*}
+    inventory_entry_exists "$current" "$component" || fail "Missing path or incorrect spelling: $path"
+    current="$current/$component"
+    [[ -d $current && ! -L $current && -r $current && -x $current ]] ||
+      fail "Not an accessible non-symlink directory: $current"
+    remaining=${remaining#*/}
+  done
+  inventory_entry_exists "$current" "$remaining" || fail "Missing file or incorrect spelling: $path"
+  [[ -f $path && ! -L $path ]] || fail "Not a regular non-symlink file: $path"
+}
+
+inventory_paths() {
+  local path directory
+  while IFS= read -r -d '' path; do
+    validate_inventory_extra "$path"
+    printf '%s\0' "$path"
+  done
+  if inventory_directory docs; then
+    for directory in docs/lusona docs/agent; do
+      if inventory_directory "$directory"; then
+        # Prune only immediate reserved directories. Print nonportable directory
+        # paths for rejection instead of attempting to descend into them.
+        find -P "$directory" \
+          -type d \( -ipath "$directory/archive" -o -ipath "$directory/evidence" -o -ipath "$directory/visuals" \) -prune -o \
+          -type d -name '*\\*' -print0 -prune -o \
+          -type f -name '*.md' -print0 || fail "Could not discover files in $directory"
+      fi
+    done
+  fi
+}
+
+inventory_sort_records() {
+  local path index
+  while IFS= read -r -d '' path; do
+    [[ $path != *\\* ]] || fail "Nonportable backslash in record path: $path"
+    # Hex keys preserve byte order; both keys and JSON values are single lines.
+    # This avoids relying on a sort implementation that supports NUL delimiters.
+    for ((index=0; index<${#path}; index++)); do
+      printf '%02x' "'${path:index:1}"
+    done
+    printf '\t'
+    json_string "$path"
+    printf '\n'
+  done
+}
+
+inventory_json() {
+  local line separator=''
+  printf '['
+  while IFS= read -r line; do
+    printf '%s%s' "$separator" "${line#*$'\t'}"
+    separator=,
+  done
+  printf ']\n'
+}
+
+enter_inventory_root() {
+  local root=$1
+  [[ -d $root ]] || fail "Project root is not a directory: $root"
+  [[ $root == /* ]] || root="${PWD%/}/$root"
+  [[ $root != *\\* ]] || fail "Nonportable backslash in project root: $root"
+  CDPATH= cd -P -- "$root" || fail "Could not enter project root: $root"
+  [[ -r . && -x . ]] || fail "Project root is not accessible: $root"
+  unset GLOBIGNORE
+  shopt -s nullglob dotglob
+  shopt -u nocasematch nocaseglob failglob
+}
+
+inventory_scan() {
+  inventory_paths | inventory_sort_records | sort -u | inventory_json | iconv -f UTF-8 -t UTF-8
+}
+
+revision_inventory() (
+  local root=$1 path output
+  shift
+  enter_inventory_root "$root"
+  # Buffer the result until traversal, sorting and UTF-8 validation all succeed.
+  output=$(for path in "$@"; do printf '%s\0' "$path"; done | inventory_scan) ||
+    fail 'Could not produce revision inventory'
+  printf '%s\n' "$output"
+)
+
+hash_stream() {
+  local output digest
+  output=$("${hash_command[@]}") || return 1
+  digest=${output%% *}
+  [[ $digest =~ ^[0-9a-f]{64}$ ]] || return 1
+  printf '%s' "$digest"
+}
+
+hash_inventory() {
+  local path digest separator=''
+  printf '['
+  while IFS= read -r -d '' path; do
+    validate_inventory_extra "$path"
+    digest=$(hash_stream < "$path") || fail "Could not hash record: $path"
+    printf '%s{"path":' "$separator"
+    json_string "$path"
+    printf ',"sha256":"%s"}' "$digest"
+    separator=,
+  done
+  printf ']\n'
+}
+
+revision_check() (
+  local root=$1 review_file=$2 ledger inventory hashes ruling output outstanding jq_version
+  local filter=${BASH_SOURCE[0]} filter_directory=.
+  local -a hash_command
+  jq_version=$(jq --version 2>/dev/null) || fail 'revision-check requires jq 1.6 or newer'
+  [[ $jq_version =~ ^jq-([0-9]+)\.([0-9]+) ]] ||
+    fail 'revision-check requires jq 1.6 or newer'
+  (( 10#${BASH_REMATCH[1]} > 1 || (10#${BASH_REMATCH[1]} == 1 && 10#${BASH_REMATCH[2]} >= 6) )) ||
+    fail 'revision-check requires jq 1.6 or newer'
+  if command -v sha256sum >/dev/null; then
+    hash_command=(sha256sum)
+  elif command -v shasum >/dev/null; then
+    hash_command=(shasum -a 256)
+  else
+    fail 'revision-check requires sha256sum or shasum'
+  fi
+  if [[ $filter == */* ]]; then filter_directory=${filter%/*}; fi
+  [[ $filter_directory == /* ]] || filter_directory="${PWD%/}/$filter_directory"
+  filter="$filter_directory/revision-check.jq"
+  enter_inventory_root "$root"
+  printf '%s' "$review_file" | iconv -f UTF-8 -t UTF-8 >/dev/null ||
+    fail 'Review file path is not valid UTF-8'
+  [[ $review_file == *.json ]] || fail "Review file must end in .json: $review_file"
+  validate_inventory_extra "$review_file"
+  # Read the ledger once. Pass only validated contract paths to discovery.
+  ledger=$(iconv -f UTF-8 -t UTF-8 < "$review_file" |
+    jq -Rsc -e --arg mode validate --arg value "$review_file" -f "$filter") ||
+    fail "Invalid revision review: $review_file"
+  ruling=$(printf '%s\n' "$ledger" |
+    jq -j '[.id, .previous, .direction, .authority] | join("\u0000")' | hash_stream) ||
+    fail 'Could not hash revision ruling'
+  inventory=$(printf '%s\n' "$ledger" | jq -j '.contracts[] + "\u0000"' | inventory_scan) ||
+    fail 'Could not produce revision inventory'
+  # Never hash a path supplied by a saved review entry.
+  hashes=$(printf '%s\n' "$inventory" | jq -j '.[] + "\u0000"' | hash_inventory) ||
+    fail 'Could not inspect revision inventory'
+  output=$(printf '%s\n%s\n' "$ledger" "$hashes" |
+    jq -sce --arg mode compare --arg value "$ruling" -f "$filter") ||
+    fail 'Could not compare revision review'
+  outstanding=$(printf '%s\n' "$output" | jq -e '.outstanding | length') ||
+    fail 'Could not count outstanding reviews'
+  printf '%s\n' "$output"
+  if (( outstanding > 0 )); then exit 2; fi
+)
+
 next_sequence() {
   local kind=$1 root directory file name number previous maximum=0
   local -a directories seen_names=() seen_directories=()
@@ -261,6 +443,14 @@ case $command_name in
   next-adr|next-change)
     [[ $# -eq 1 ]] || fail "$command_name requires one project root"
     next_sequence "${command_name#next-}" "$1"
+    ;;
+  revision-inventory)
+    [[ $# -ge 1 ]] || fail 'revision-inventory requires a project root and optional contract file paths'
+    revision_inventory "$@"
+    ;;
+  revision-check)
+    [[ $# -eq 2 ]] || fail 'revision-check requires a project root and review file'
+    revision_check "$@"
     ;;
   stamp-header)
     [[ $# -ge 1 && $# -le 2 ]] || fail 'stamp-header requires a file and optional date'

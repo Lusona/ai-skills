@@ -10,7 +10,7 @@ description: Coordinate explicitly authorized unattended work on a fixed selecti
 
 **Authority.** Specs, plans, ADRs and queue states do not authorize implementation. Ask the user before destructive actions or changes to accepted outcomes, contracts, TDD level or consequential commitments. Commit, push or publish only with the user's authority; authorized implementation and refactoring include local commits.
 
-**Decisions.** When new input contradicts an accepted decision, neither reject the input nor bypass the decision. Before revisiting, read [revisions](../../references/revisions.md). Name the accepted decision, where it was recorded and how the new input conflicts with it. Revisit the decision with the user and record the outcome.
+**Decisions.** When input contradicts a decision or changes a requirement, constraint, boundary or direction, including a proposal, read [revisions](../../references/revisions.md). Also read it before resuming dependent work under a revision. Reuse settled rulings. For revision reviews, read [files](../../references/files.md) before locating records and [naming](../../references/naming.md) before creating the review file or running its checks. Before updating a spec or queue row, read [queue](../../references/queue.md).
 
 **TDD.** Implementation requires an explicitly selected level: `none`, `targeted` or `strict`. When no level is selected, only define and plan; ask the user to select a level and recommend one. Read [TDD](../../references/tdd.md) before selecting or applying it.
 

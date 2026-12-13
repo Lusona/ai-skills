@@ -5,6 +5,15 @@ local date, not a verified publication date. Version 3.1.1 is an untagged local 
 2.0.5 were tagged after their entries were written; their headings keep the wording of that
 time. The entries distinguish source updates from published releases.
 
+## 3.3.0 — 2026-12-11
+
+- Add `revision-inventory` to the Bash and PowerShell record helpers. It lists current and
+  legacy Lusona records plus project-designated contract files for decision review.
+- Add `revision-check` to verify saved review coverage. It reports which paths need
+  attention after a ruling or file changes and identifies unresolved dependencies.
+- Apply the saved review when a ruling changes an earlier decision or proposal. Recheck
+  dependent records on resumption and preserve the status of clauses the ruling leaves open.
+
 ## 3.2.1 — 2026-12-08
 
 - Inspect new and revised UI drafts before showing them to the user. Authors can use

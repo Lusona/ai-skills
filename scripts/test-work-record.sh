@@ -34,6 +34,143 @@ reject init-notes "$scratch" '../escape'
 reject init-notes "$scratch" 'MixedCase'
 reject init-history "$scratch/missing" 2026-09-10
 
+# Inventory includes current, legacy, hidden and untracked records, with literal paths.
+inventory_project="$scratch/inventory project"
+mkdir -p "$inventory_project/docs/lusona/"{archive,evidence,visuals,.hidden,history,nested/archive,legacy}
+mkdir -p "$inventory_project/docs/agent/"{Archive,Evidence,Visuals,unknown}
+mkdir -p "$inventory_project/contracts" "$inventory_project/outside"
+mkdir -p "$inventory_project/docs/lusona/folder.md"
+touch "$inventory_project/docs/lusona/"{work.md,.md,.hidden.md,.hidden/unlinked.md,history/old.md,legacy/old.md,nested/archive/current.md,folder.md/inside.md}
+touch "$inventory_project/docs/agent/unknown/unlinked.md" "$inventory_project/docs/agent/legacy.md"
+touch "$inventory_project/docs/lusona/"{archive/archived.md,evidence/evidence.md,visuals/diagram.md,ignored.MD,ignored.md.bak}
+touch "$inventory_project/docs/agent/"{Archive/archived.md,Evidence/evidence.md,Visuals/diagram.md}
+touch "$inventory_project/contracts/"'space [*].txt' "$inventory_project/contracts/"$'quoted"\t\nfile.json'
+touch "$inventory_project/docs/lusona/"$'line\n.md' "$inventory_project/docs/lusona/lineA.md"
+touch "$inventory_project/docs/lusona/中.md" "$inventory_project/docs/lusona/ß.md" \
+  "$inventory_project/docs/lusona/"$'\xee\x80\x80.md' "$inventory_project/docs/lusona/😀.md"
+touch "$inventory_project/outside/outside.md"
+ln -s "$inventory_project/outside" "$inventory_project/docs/lusona/linked-directory"
+ln -s "$inventory_project/outside/outside.md" "$inventory_project/docs/lusona/linked.md"
+ln -s "$inventory_project/contracts" "$inventory_project/contract-link"
+ln -s "$inventory_project/contracts/space [*].txt" "$inventory_project/linked-contract.txt"
+extras=('contracts/space [*].txt' $'contracts/quoted"\t\nfile.json' 'docs/lusona/work.md' 'docs/lusona/evidence/evidence.md' 'contracts/space [*].txt')
+inventory_status=0
+inventory_output=$(bash "$helper" revision-inventory "$inventory_project" "${extras[@]}") || inventory_status=$?
+equal "$inventory_status" 0
+python3 - "$inventory_output" <<'PYTEST'
+import json
+import sys
+
+expected = [
+    "contracts/space [*].txt", 'contracts/quoted"\t\nfile.json',
+    "docs/lusona/work.md", "docs/lusona/.md", "docs/lusona/.hidden.md",
+    "docs/lusona/.hidden/unlinked.md", "docs/lusona/history/old.md",
+    "docs/lusona/legacy/old.md", "docs/lusona/nested/archive/current.md",
+    "docs/lusona/folder.md/inside.md", "docs/agent/unknown/unlinked.md",
+    "docs/agent/legacy.md", "docs/lusona/evidence/evidence.md",
+    "docs/lusona/line\n.md", "docs/lusona/lineA.md",
+    "docs/lusona/中.md", "docs/lusona/ß.md", "docs/lusona/\ue000.md", "docs/lusona/😀.md",
+]
+assert json.loads(sys.argv[1]) == sorted(expected, key=lambda path: path.encode("utf-8"))
+PYTEST
+equal "$(bash "$helper" revision-inventory "$inventory_project" "${extras[@]}")" "$inventory_output"
+# A pruned archive need not be readable to inventory the rest of the tree.
+chmod 000 "$inventory_project/docs/lusona/archive"
+inventory_status=0
+pruned_output=$(bash "$helper" revision-inventory "$inventory_project" "${extras[@]}") || inventory_status=$?
+chmod 700 "$inventory_project/docs/lusona/archive"
+equal "$inventory_status" 0
+equal "$pruned_output" "$inventory_output"
+empty_inventory="$scratch/empty inventory"
+mkdir "$empty_inventory"
+equal "$(bash "$helper" revision-inventory "$empty_inventory")" '[]'
+[[ ! -e $empty_inventory/docs ]]
+inventory_reject() {
+  local status=0
+  bash "$helper" revision-inventory "$@" > "$scratch/inventory.out" 2> "$scratch/inventory.err" || status=$?
+  equal "$status" 1
+  [[ ! -s $scratch/inventory.out && -s $scratch/inventory.err ]]
+}
+inventory_reject
+inventory_reject "$scratch/missing-project"
+# A literal backslash in the exposed project path is ambiguous.
+backslash_root="$scratch/"$'backslash\\project'
+mkdir -p "$backslash_root/docs/lusona"
+touch "$backslash_root/docs/lusona/current.md"
+inventory_reject "$backslash_root"
+ln -s "$backslash_root" "$scratch/root-alias"
+equal "$(bash "$helper" revision-inventory "$scratch/root-alias")" '["docs/lusona/current.md"]'
+(
+  cd "$scratch"
+  equal "$(bash "$helper" revision-inventory root-alias)" '["docs/lusona/current.md"]'
+)
+ln -s "$inventory_project" "$scratch/"$'backslash\\alias'
+inventory_reject "$scratch/"$'backslash\\alias'
+(
+  cd "$backslash_root"
+  inventory_reject .
+)
+# Only ASCII case variants of reserved names are pruned.
+lookalike_project="$scratch/lookalike project"
+mkdir -p "$lookalike_project/docs/lusona/viſuals"
+touch "$lookalike_project/docs/lusona/viſuals/current.md"
+equal "$(bash "$helper" revision-inventory "$lookalike_project")" '["docs/lusona/viſuals/current.md"]'
+touch "$inventory_project/docs/lusona/"$'backslash\\.md'
+inventory_reject "$inventory_project"
+rm "$inventory_project/docs/lusona/"$'backslash\\.md'
+mkdir "$inventory_project/docs/lusona/"$'backslash\\dir'
+inventory_reject "$inventory_project"
+rmdir "$inventory_project/docs/lusona/"$'backslash\\dir'
+touch "$inventory_project/contracts/"$'backslash\\.json'
+for invalid in '' '/contracts/space [*].txt' './contracts/space [*].txt' \
+    'contracts/../contracts/space [*].txt' 'contracts//space [*].txt' \
+    'contracts/space [*].txt/' 'contracts/SPACE [*].txt' 'contracts' \
+    'C:contracts/space [*].txt' 'contracts/backslash\.json' \
+    'missing.txt' 'contract-link/space [*].txt' 'linked-contract.txt' \
+    'docs/lusona/archive/archived.md' 'docs/agent/Archive/archived.md' \
+    'DOCS/LUSONA/ARCHIVE/archived.md'; do
+  inventory_reject "$inventory_project" 'contracts/space [*].txt' "$invalid"
+done
+ln -s "$inventory_project/docs" "$empty_inventory/docs"
+inventory_reject "$empty_inventory"
+rm "$empty_inventory/docs"
+mkdir "$empty_inventory/docs"
+ln -s "$inventory_project/docs/lusona" "$empty_inventory/docs/lusona"
+inventory_reject "$empty_inventory"
+rm "$empty_inventory/docs/lusona"
+touch "$empty_inventory/docs/agent"
+inventory_reject "$empty_inventory"
+# A traversal error must not publish even the records discovered before the error.
+mkdir "$scratch/inventory-bin"
+cat > "$scratch/inventory-bin/find" <<'FIND'
+#!/usr/bin/env sh
+printf 'docs/lusona/work.md\000'
+printf 'Simulated traversal failure\n' >&2
+false
+FIND
+chmod +x "$scratch/inventory-bin/find"
+PATH="$scratch/inventory-bin:$PATH" inventory_reject "$inventory_project"
+# A real inaccessible nonpruned subtree must fail when permissions apply.
+chmod 000 "$inventory_project/docs/lusona/legacy"
+if [[ ! -r $inventory_project/docs/lusona/legacy || ! -x $inventory_project/docs/lusona/legacy ]]; then
+  inventory_status=0
+  bash "$helper" revision-inventory "$inventory_project" > "$scratch/inventory.out" 2> "$scratch/inventory.err" || inventory_status=$?
+  chmod 700 "$inventory_project/docs/lusona/legacy"
+  equal "$inventory_status" 1
+  [[ ! -s $scratch/inventory.out && -s $scratch/inventory.err ]]
+else
+  chmod 700 "$inventory_project/docs/lusona/legacy"
+fi
+# Some filesystems refuse ill-formed UTF-8 names rather than storing them.
+invalid_utf8="$inventory_project/docs/lusona/"$'bad\xff.md'
+if touch "$invalid_utf8" 2>/dev/null; then
+  inventory_reject "$inventory_project"
+  rm "$invalid_utf8"
+fi
+
+# Revision coverage uses the exact ruling and current record bytes, not saved claims.
+python3 "$repository/scripts/test-revision-check.py" "$helper" "$scratch"
+
 project="$scratch/project with spaces"
 mkdir -p "$project"
 history=$(bash "$helper" init-history "$project" 2026-09-10)

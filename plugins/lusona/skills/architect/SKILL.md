@@ -10,7 +10,7 @@ description: Resolve consequential technical decisions about boundaries, contrac
 
 **Authority.** Specs, plans, ADRs and queue states do not authorize implementation. Ask the user before destructive actions or changes to accepted outcomes, contracts, TDD level or consequential commitments. Commit, push or publish only with the user's authority; authorized implementation and refactoring include local commits.
 
-**Decisions.** When new input contradicts an accepted decision, neither reject the input nor bypass the decision. Before revisiting, read [revisions](../../references/revisions.md). Name the accepted decision, where it was recorded and how the new input conflicts with it. Revisit the decision with the user and record the outcome.
+**Decisions.** When input contradicts a decision or changes a requirement, constraint, boundary or direction, including a proposal, read [revisions](../../references/revisions.md). Also read it before resuming dependent work under a revision. Reuse settled rulings. For revision reviews, read [files](../../references/files.md) before locating records and [naming](../../references/naming.md) before creating the review file or running its checks. Before updating a spec or queue row, read [queue](../../references/queue.md).
 
 **TDD.** Implementation requires an explicitly selected level: `none`, `targeted` or `strict`. When no level is selected, only define and plan; ask the user to select a level and recommend one. Read [TDD](../../references/tdd.md) before selecting or applying it.
 
@@ -76,7 +76,7 @@ Apply each practice that matches the selected decision; do not run them all as a
 4. Before creating an ADR, read [naming](../../references/naming.md). Record each new decision, including a change-specific one, at `docs/lusona/adr/<YYYYMMDD>-<decision-slug>.md` from the [ADR template](../../templates/adr.md.template).
 5. Record context, decision, alternatives, consequences and status. Set Status `accepted` only with existing authorization or the user's explicit decision; otherwise `proposed`.
 6. Before updating a spec, read [queue](../../references/queue.md). Link a shared ADR from Architecture in `docs/lusona/product.md`. Link a change-specific ADR from Decisions and uncertainty in its spec. Keep one or two sentences of integration context beside each link; do not copy the rationale or the criteria.
-7. Before replacing an accepted decision, read [revisions](../../references/revisions.md). Create a new ADR, mark the old one superseded, keep its rationale, and link both directions.
+7. Before replacing an accepted decision, read [revisions](../../references/revisions.md). For a full replacement, create a new ADR, mark the old one superseded, keep its rationale, and link both directions. For a partial revision, retain surviving clauses and their status.
 8. Identify verification boundaries and migration or recovery requirements. Put coding and verification details in the spec's Execution section for [implement](../implement/SKILL.md). Do not change the TDD level.
 9. Before saving a routine local choice in the change record without an ADR, read [retention](../../references/retention.md).
 10. Record unresolved decisions in the owning record. Update the spec's Current handoff, or the Current handoff in `docs/lusona/product.md` for shared work. Do not create a plan only to save a handoff.

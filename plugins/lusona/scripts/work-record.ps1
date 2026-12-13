@@ -20,6 +20,10 @@ Usage: powershell -NoProfile -File work-record.ps1 COMMAND ARGS
   next-adr PROJECT_ROOT               Legacy: print the next four-digit ADR number.
   next-change PROJECT_ROOT            Legacy: print the next change number, including plans.
   stamp-header FILE [DATE]            Initialize Created and update Updated.
+  revision-inventory PROJECT_ROOT [CONTRACT_FILE ...]
+                                     Print the sorted JSON array of revision source paths.
+  revision-check PROJECT_ROOT REVIEW_FILE
+                                     Check saved revision coverage and content hashes.
 
 DATE is YYYY-MM-DD, defaulting to today in the local timezone.
 Weeks are month-local: 01 = days 1-7, 02 = 8-14, ... 05 = 29-end.
@@ -34,6 +38,12 @@ Change scans ignore legacy filenames unless they begin with a digit.
 Matching legacy spec/plan basenames share a number; conflicting slugs are rejected.
 Header stamping requires exactly one Created: and Updated: field, each containing
 a valid date or <YYYY-MM-DD>. Existing Created dates never change.
+revision-inventory is read-only. It includes Markdown under docs/lusona and
+docs/agent, pruning immediate archive, evidence and visuals directories.
+Explicit project-relative contract files may be added except in those archives.
+revision-check reads a project-relative JSON review ledger. It prints current
+ruling hash and outstanding paths (exit 2), or an empty list (exit 0).
+Invalid inputs or inspection failures exit 1 without a JSON response.
 '@
 }
 
@@ -79,6 +89,137 @@ function Assert-Regular($item, [string]$path) {
     if ($null -eq $item -or $item.PSIsContainer -or (Test-Link $item)) {
         throw "Not a regular non-symlink file: $path"
     }
+}
+function Get-InventoryChild([string]$directory, [string]$name, [bool]$optional = $false) {
+    # Match actual directory entry spelling, not shell patterns or filesystem aliases.
+    $matched = $null
+    foreach ($item in (Get-ChildItem -LiteralPath $directory -Force)) {
+        if ([string]::Equals($item.Name, $name, [StringComparison]::Ordinal)) {
+            if ($null -ne $matched -or [int]$item.Attributes -eq -1) {
+                throw "Cannot inspect an unambiguous directory entry: $($item.FullName)"
+            }
+            $matched = $item
+        }
+    }
+    if ($null -ne $matched) { return $matched }
+    $path = [IO.Path]::Combine($directory, $name)
+    if ($optional) {
+        # A case or other filesystem alias is not an absent standard root.
+        try { $null = [IO.File]::GetAttributes($path) }
+        catch [IO.FileNotFoundException], [IO.DirectoryNotFoundException] { return $null }
+        throw "Standard source path has different on-disk spelling: $path"
+    }
+    throw "Missing or nonliteral contract path component: $path"
+}
+function Test-InventoryName([string]$name, [string[]]$reservedNames) {
+    if ($name -cmatch '[^\x00-\x7f]') { return $false }
+    foreach ($reserved in $reservedNames) {
+        if ([string]::Equals($name, $reserved, [StringComparison]::OrdinalIgnoreCase)) { return $true }
+    }
+    return $false
+}
+function Assert-InventoryDirectory($item) {
+    if (-not $item.PSIsContainer -or (Test-Link $item)) {
+        throw "Not a regular non-symlink directory: $($item.FullName)"
+    }
+    if ([IO.Path]::DirectorySeparatorChar -eq '/' -and $item.FullName.Contains('\')) {
+        throw "Cannot traverse a directory with a literal backslash: $($item.FullName)"
+    }
+}
+function Test-InventoryFile($item) {
+    if ($item.PSIsContainer -or (Test-Link $item)) { return $false }
+    if ([IO.Path]::DirectorySeparatorChar -eq '/') {
+        # On Unix, FileInfo attributes alone do not distinguish a FIFO/socket from a regular file.
+        if ($null -eq $item.UnixStat) { throw "Cannot determine file type: $($item.FullName)" }
+        return ($item.UnixStat.ItemType -eq 'File')
+    }
+    return (($item.Attributes -band [IO.FileAttributes]::Device) -eq 0)
+}
+function Add-InventoryPath($paths, [string]$relative) {
+    if ($relative.Contains('\')) { throw "Nonportable inventory path: $relative" }
+    # Ordinal sorting of fixed-width UTF-8 byte hex keys also sorts supplementary code points correctly.
+    $paths[[BitConverter]::ToString($script:utf8.GetBytes($relative))] = $relative
+}
+function Find-InventoryPaths($paths, [string]$directory, [string]$relative, [bool]$standardRoot) {
+    $seen = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+    foreach ($item in (Get-ChildItem -LiteralPath $directory -Force)) {
+        # Invalid UTF-8 names on Unix can be returned with replacement characters or invalid metadata.
+        if ([int]$item.Attributes -eq -1 -or -not $seen.Add($item.Name)) {
+            throw "Cannot inspect an unambiguous directory entry: $($item.FullName)"
+        }
+        if (Test-Link $item) { continue }
+        $path = "$relative/$($item.Name)"
+        if ($item.PSIsContainer) {
+            if ($standardRoot -and (Test-InventoryName $item.Name @('archive', 'evidence', 'visuals'))) { continue }
+            Assert-InventoryDirectory $item
+            Find-InventoryPaths $paths $item.FullName $path $false
+        } elseif ($item.Name.EndsWith('.md', [StringComparison]::Ordinal) -and (Test-InventoryFile $item)) {
+            Add-InventoryPath $paths $path
+        }
+    }
+}
+function Get-InventoryRoot([string]$rootArgument) {
+    if ([IO.Path]::DirectorySeparatorChar -eq '/') {
+        # PowerShell may normalize a literal backslash or fall back to a different location at startup.
+        $badLocation = -not [IO.Path]::IsPathRooted($rootArgument) -and
+            ([IO.Directory]::GetCurrentDirectory().Contains('\') -or (Get-Location).Path.Contains('\'))
+        if ($rootArgument.Contains('\') -or $badLocation) {
+            throw "Cannot traverse a project root with a literal backslash: $rootArgument"
+        }
+    }
+    $root = Get-ProjectRoot $rootArgument
+    if ([IO.Path]::DirectorySeparatorChar -eq '/' -and $root.Contains('\')) {
+        throw "Cannot traverse a project root with a literal backslash: $root"
+    }
+    return $root
+}
+function Assert-InventoryRelative([string]$relative) {
+    if ($relative.Contains('\') -or $relative.Contains([char]0) -or $relative -cmatch '^[A-Za-z]:' -or
+            $relative -cmatch '(^|/)(\.{1,2})?(/|\z)') {
+        throw "Contract file must be a normalized project-relative path: $relative"
+    }
+    $parts = $relative.Split('/')
+    if ($parts.Count -ge 3 -and (Test-InventoryName $parts[0] @('docs')) -and
+            (Test-InventoryName $parts[1] @('agent', 'lusona')) -and (Test-InventoryName $parts[2] @('archive'))) {
+        throw "Archived contract path excluded: $relative"
+    }
+}
+function Resolve-InventoryFile([string]$root, [string]$relative) {
+    Assert-InventoryRelative $relative
+    $parts = $relative.Split('/')
+    $directory = $root
+    for ($i = 0; $i -lt $parts.Count; $i++) {
+        $item = Get-InventoryChild $directory $parts[$i]
+        if ($i -eq $parts.Count - 1) {
+            if (-not (Test-InventoryFile $item)) { throw "Not a regular non-symlink contract file: $relative" }
+            return $item.FullName
+        }
+        Assert-InventoryDirectory $item
+        $directory = $item.FullName
+    }
+}
+function Get-InventoryPaths([string]$root, [string[]]$extras) {
+    $paths = [System.Collections.Generic.SortedDictionary[string,string]]::new([StringComparer]::Ordinal)
+    $docs = Get-InventoryChild $root 'docs' $true
+    if ($null -ne $docs) {
+        Assert-InventoryDirectory $docs
+        foreach ($name in @('agent', 'lusona')) {
+            $standard = Get-InventoryChild $docs.FullName $name $true
+            if ($null -ne $standard) {
+                Assert-InventoryDirectory $standard
+                Find-InventoryPaths $paths $standard.FullName "docs/$name" $true
+            }
+        }
+    }
+    foreach ($extra in $extras) {
+        $null = Resolve-InventoryFile $root $extra
+        Add-InventoryPath $paths $extra
+    }
+    return $paths.Values
+}
+function Get-RevisionInventory([string]$rootArgument, [string[]]$extras) {
+    $root = Get-InventoryRoot $rootArgument
+    Write-Output (ConvertTo-Json -InputObject @(Get-InventoryPaths $root $extras) -Compress)
 }
 function Read-Template([string]$name) {
     $resourceRoot = Split-Path -Parent $PSScriptRoot
@@ -291,6 +432,17 @@ try {
         'stamp-header' {
             Require-Count 1 2 'stamp-header requires a file and optional date.'
             Stamp-Header $script:operands[0] (Get-DateArgument 1)
+            break
+        }
+        'revision-inventory' {
+            Require-Count 1 ([int]::MaxValue) 'revision-inventory requires a project root and optional contract files.'
+            Get-RevisionInventory $script:operands[0] @($script:operands | Select-Object -Skip 1)
+            break
+        }
+        'revision-check' {
+            Require-Count 2 2 'revision-check requires a project root and review file.'
+            . (Join-Path $PSScriptRoot 'revision-check.ps1')
+            Invoke-RevisionCheck $script:operands[0] $script:operands[1]
             break
         }
         default { Show-Usage; throw "Unknown command: $commandName" }

@@ -96,11 +96,17 @@ against the current build. Do not change production behavior.
 
 ## Revising decisions
 
-When new input contradicts an accepted decision, the agent states the conflict and revisits it
-with you before dependent work continues. Unaffected authorized work can continue. A revision
-keeps the prior decision and rationale, records the date and source of your answer, and updates
-affected records. A stale record cannot reinstate a superseded choice. Revisiting a decision
-does not authorize implementation. See [decisions and revisions](../plugins/lusona/references/revisions.md).
+When a change of direction conflicts with a recorded decision or proposal, the agent identifies
+the affected clauses and uses your ruling. If an accepted commitment needs a new decision, the
+agent asks you. A partial revision keeps the original rationale and identifies which clauses
+still apply or remain proposed.
+
+The agent reviews the project's decision and work records and any designated contracts. Before
+resuming dependent work, it runs `revision-check` against the saved review. An edit since the
+last review reopens that record. If another owner must resolve a conflict, the handoff identifies
+the owner and the work waiting on them. Unaffected authorized work can continue. Changes to
+the product still require implementation authority.
+[Decision revisions](../plugins/lusona/references/revisions.md) · [Review file and checker](../plugins/lusona/references/naming.md#checking-a-saved-revision-review)
 
 A follow-up changes the current objective while preserving progress. It replaces the objective
 only when you explicitly cancel or replace it, or request an incompatible one.

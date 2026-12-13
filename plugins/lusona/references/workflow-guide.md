@@ -87,6 +87,7 @@ Choose the row that matches the observed need. The rows separate responsibilitie
 | Queue state | Ideas, Ready, Doing, Review or Done; a row parked in Icebox keeps its queue state |
 | Execution record | An existing file in `docs/lusona/plans/` that holds a change's execution steps apart from its spec; not created for new changes |
 | Accepted decision | A decision recorded as accepted, by the user or under existing authorization, with its source; the Decisions rule applies to it |
+| Revision review | The saved ruling and each record's reviewed version, disposition and reason. The check identifies records needing attention. |
 | Settled decision | An accepted decision, or a routine decision recorded within delegated authority |
 | Skill prompt | Text that invokes a skill; it names the skill, the selected outcome or input record, and the authorized scope |
 | Continuation directive | An instruction for another actor or session that must continue the work |
