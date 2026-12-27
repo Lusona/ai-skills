@@ -49,7 +49,8 @@ Reuse the existing owning record. Without one, choose by this table.
   - The skill in use defines changes in a spec; `specify` defines every change in one.
   - The user requests a spec or tracking for a change. Tracking only an epic uses the overview and its owning record.
   - A spec already exists for the change.
-  - The change requires independent review because of what it affects, not only because a user or repository rule requires review. The spec records the acceptance criteria before implementation starts.
+  - The change has multiple coordinated writers or requires independent review because of what it affects. Record the acceptance criteria in the spec before implementation starts.
+- A user or repository review mandate alone requires neither a spec nor a queue row.
 - Size and scope do not decide whether a spec is required.
 - Notes alone do not require tracking. Do not add spec-free work to the queue, and do not restore deleted records, only to save recovery context.
 - An Ideas row for a distinct follow-up does not put the current work in the queue.

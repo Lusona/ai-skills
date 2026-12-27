@@ -21,8 +21,7 @@ Read before staging, committing, rebasing or integrating changes.
 - A change with one verified increment is one commit.
 - Include the related change records, verification evidence and queue updates in the increment's commit. Include a completion record only when the saved evidence shows its completion condition is met.
 - Saving a record or a recovery checkpoint does not require a commit.
-- Do not create preparatory or follow-up commits only for workflow records.
-- When required review, acceptance or delivery happens after the implementation commit, put the remaining record updates in one closeout commit, if commit authority covers it.
+- When required review, acceptance or delivery follows the implementation commit, include remaining records in one authorized closeout commit. Make no other separate commits for workflow records.
 - Do not mark completion before its condition is met to fit a commit boundary.
 - A requested documentation deliverable may have its own commit when authorized.
 
