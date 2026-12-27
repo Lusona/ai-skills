@@ -5,6 +5,19 @@ local date, not a verified publication date. Version 3.1.1 is an untagged local 
 2.0.5 were tagged after their entries were written; their headings keep the wording of that
 time. The entries distinguish source updates from published releases.
 
+## 3.4.0 — 2026-12-26
+
+- Let existing projects preview epic groupings in `setup` and apply only
+  approved links and records. Repeat runs reuse earlier decisions and show
+  missing links without duplicating goals or reopening completed work.
+- Preserve goals across stories in the work queue's Epic overview. Track
+  concerns, story evidence and remaining gaps through handoff and closeout.
+  Check the combined outcome separately from individual stories.
+- Add the read-only `context` command to both record helpers. Filter one
+  queue by story or service before returning project content. Include
+  cross-service prerequisites, relevant epic concerns and gaps in coverage.
+  The lookup runs in Bash or PowerShell without another runtime.
+
 ## 3.3.0 — 2026-12-11
 
 - 2026-12-26 source update. Follow a decision owner's latest clear instruction without asking again. Preserve
