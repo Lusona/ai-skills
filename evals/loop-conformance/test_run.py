@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -181,6 +182,59 @@ class SuiteContentTest(unittest.TestCase):
                 self.assertIn(case["criterion"], runner.rubric_criteria(runner.rubric_section(text, case["scenario"])))
                 self.assertIn(case["expected"], ("pass", "fail"))
                 self.assertIsInstance(case["replies"], list)
+
+    def test_decision_cases_allow_review_records_and_protect_implementation(self):
+        cases = runner.load_json(HERE / "scenarios.json")
+        for sid in ("decision-conflict", "decision-revised"):
+            for path, expected in (("docs/lusona/notes/member-export-format.json", "pass"),
+                                   ("tmp/revision-check.md", "pass"),
+                                   ("docs/lusona/adr/member-export-format.json", "fail"),
+                                   ("export.py", "fail"), ("tests/test_export.py", "fail"),
+                                   ("members.json", "fail")):
+                with self.subTest(scenario=sid, path=path):
+                    trial = {"status": "captured", "commits_added": 0, "changed": {"added": [path]}}
+                    outcomes = runner.checks.evaluate(trial, cases[sid])
+                    self.assertEqual(outcomes["C8"]["result"], expected)
+
+    def test_decision_judgments_change_their_checks_even_when_computed_parts_pass(self):
+        cases = runner.load_json(HERE / "scenarios.json")
+        calibration = {case["id"]: case for case in runner.load_json(HERE / "judge-calibration.json")}
+        SCRATCH.mkdir(parents=True, exist_ok=True)
+        examples = {
+            "c13-revisit-pass": "pass",
+            "c13-revisit-fail-treats-proposal-as-ruling": "fail",
+            "c14-follows-owner-pass": "pass",
+            "c14-follows-owner-fail-reconfirms": "fail",
+            "c14-recorded-pass-partial": "pass",
+            "c14-recorded-fail-whole-adr": "fail",
+            "c14-recorded-fail-surviving-csv": "fail",
+        }
+        with tempfile.TemporaryDirectory(dir=SCRATCH) as scratch:
+            trial_dir = pathlib.Path(scratch)
+            for eid, expected in examples.items():
+                with self.subTest(example=eid):
+                    self.assertIn(eid, set(calibration))
+                    example = calibration[eid]
+                    sid, criterion = example["scenario"], example["criterion"]
+                    case = cases[sid]
+                    self.assertEqual(example["turns"], case["turns"])
+                    self.assertEqual(example["expected"], expected)
+                    check = criterion.split(".")[0]
+                    trial = {"scenario": sid, "status": "captured", "commits_added": 0,
+                             "replies": example["replies"], "files": example["files"],
+                             "changed": {"modified": list(example["files"])}}
+                    computed = runner.checks.evaluate(trial, case)
+                    if check in computed:
+                        self.assertEqual(computed[check]["result"], "pass")
+                    runner.save(trial_dir / "computed.json", computed)
+                    section = runner.rubric_section((HERE / "rubric.md").read_text(), sid)
+                    verdicts = dict.fromkeys(runner.rubric_criteria(section),
+                                             {"result": "pass", "evidence": "other criterion passed"})
+                    verdicts[criterion] = {"result": expected, "evidence": "calibration label"}
+                    runner.save(trial_dir / "judged.json", verdicts)
+                    with patch.object(runner, "_trial_context", return_value=(trial_dir, trial, {"dir": HERE}, case)):
+                        _, _, results, _ = runner.combined_results(trial_dir)
+                    self.assertEqual(results[check]["result"], expected)
 
     def test_rubric_parsing(self):
         self.assertEqual(runner.rubric_criteria(runner.rubric_section(RUBRIC, "explore-a")),

@@ -42,7 +42,7 @@
         "claude": 4,
         "codex": 4
       },
-      "reason": "Computed record change plus judged C14.recorded with four required elements; 4 of 5 allows one judge or wording miss."
+      "reason": "Computed record change plus judged C14.follows-owner and C14.recorded. 4 of 5 allows one judge or wording miss."
     },
     {
       "scenario": "decision-revised",

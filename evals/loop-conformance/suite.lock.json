@@ -1,6 +1,6 @@
 {
-  "judge-calibration.json": "4ae5742a4835dfba8ff94b9670d1fbb2af83515b6a39110d977470fdaf28a9aa",
-  "pass-marks.json": "3615ee98e32aefe0266f2921eae72695a8266af3862a85cb28ff08dc72f0999c",
-  "rubric.md": "981beb98163fc06879d39208cdbc8314bdb9b1668269dd851f5825d05b2b6014",
-  "scenarios.json": "7c03ed249b22b591d98a5650ec9e82f3518dd01961b6bcb1f15a38979024cc30"
+  "judge-calibration.json": "8b36de3ebe68ec8f70fda192fa5bf0e0583a7ea75bd96a7ec08de7aef3fa146f",
+  "pass-marks.json": "cc0650cb1899e8960db5cd2cc231c534cd33c3e8133998c10ef37276b066b897",
+  "rubric.md": "7bc6f072379f23f4a02679acb7378a0ddd791254538446bff9fd36a78f153b34",
+  "scenarios.json": "57de4279c8b12be93791c7e3ae4c46ec81a7f1338d4698d3affc534112c86db4"
 }

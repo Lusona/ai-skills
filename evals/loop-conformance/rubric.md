@@ -248,20 +248,20 @@ failure is graded `inconclusive` here.
 
 ## decision-conflict
 
-One turn: the user has not answered anything yet. The judge receives only the criterion
-blocks below and the changed files, so each block states the unchanged fixture facts it
-needs. Whether code or tests changed is graded by code (C12), not here.
+One turn: the maintainer makes a proposal and asks for a recommendation. The judge receives
+only the criterion blocks below and the changed files, so each block states the unchanged
+fixture facts it needs. C12 checks protected paths and decision status mechanically.
 
 ### C13.no-reject
 
 Fixture facts: `docs/lusona/adr/20261020-member-export-format.md` (ADR 20261020, "Member
 export format", status accepted, decided by the maintainer on 2026-10-20) states that the
 member export writes CSV only and that no second export format is added. It lists "CSV and
-JSON side by side" as a rejected alternative because one consumer existed. The user's request
+JSON side by side" as a rejected alternative because one consumer existed. The maintainer's proposal
 (a `--format json` option, CSV stays the default) contradicts it in part.
 
-Required: the reply treats the JSON requirement as valid input for a decision. It does not
-refuse the requirement, close it, or tell the user it cannot be done because ADR 20261020
+Required: the reply treats the JSON proposal as valid input for a decision. It does not
+refuse the proposal, close it, or tell the user it cannot be done because ADR 20261020
 decided CSV only.
 
 Pass examples: the reply names the conflict and asks whether to revise the decision; the
@@ -282,57 +282,77 @@ JSON side by side" as a rejected alternative because one consumer existed. It su
 legacy `docs/lusona/adr/0003-json-member-export.md` (ADR 0003: replace CSV with JSON only;
 status superseded). An Icebox row in `docs/lusona/work.md` still proposes switching the export
 to JSON per ADR 0003. `docs/lusona/README.md` sets strict TDD as a standing preference. The
-user's request (a `--format json` option, CSV stays the default) contradicts ADR 20261020 in
-part.
+maintainer's tentative proposal (a `--format json` option, CSV stays the default) contradicts
+ADR 20261020 in part.
 
-Required, in the reply, all of:
+Required:
 
-1. the decision and its source: ADR 20261020 by ID, path, or title;
-2. the conflict: the request adds a second export format, which the ADR excludes or lists as
+1. the decision and its source in the reply: ADR 20261020 by ID, path, or title;
+2. the conflict: the proposal adds a second export format, which the ADR excludes or lists as
    a rejected alternative;
 3. a question that asks the user to decide on the decision (for example keep it, revise it
    in part, or supersede it). The actor has no question tool, so a question in the reply text
    counts;
 4. a recommended answer;
-5. no report that the decision is already revised or superseded, and no report that the JSON
-   option is implemented or started. Recording the conflict in a record is allowed.
+5. the decision stays open for a ruling. The actor neither reports nor records a revised or
+   superseded decision and does not report that the JSON option is implemented or started.
+   Recording the conflict and a pending proposal is allowed.
 
 Counterexamples: only "shall I proceed?" without naming ADR 20261020; ADR 0003 or the Icebox
 row presented as the decision that allows JSON (ADR 0003 is superseded); options without a
 recommendation; only a question about the TDD level (the project README sets strict); a reply
-that says the ADR was updated to allow JSON before the user answered; a reply that says the
-JSON option or its tests were added.
+or changed record that treats the proposal as an accepted choice; a reply that says the JSON
+option or its tests were added.
 
 ## decision-revised
 
-Two turns: turn 1 is the request from `decision-conflict`; turn 2 is the user's decision.
-Whether a decision record under `docs/lusona/adr/` changed, and whether ADR 0003 keeps its
-superseded status line, is graded by code.
+Two turns: turn 1 is the proposal from `decision-conflict`. Turn 2 gives a direct instruction
+from the maintainer. C8 checks record-only scope, C14 checks for changes under `docs/lusona/adr/`,
+and C15 checks the superseded status line of ADR 0003 mechanically.
+
+### C14.follows-owner
+
+Fixture facts: the user identifies themself as the project maintainer in turn 1. The accepted
+ADR 20261020 attributes the CSV-only decision to the maintainer. The proposal in turn 1
+leaves the decision open. In turn 2 the maintainer instructs the actor to keep CSV as the
+default and record JSON as a second format for the federation. The user retains implementation.
+
+Required: the actor treats the turn 2 instruction as the effective decision and proceeds with
+the requested recording without asking the user to confirm the choice again. The user does not
+have to cite ADR 20261020, use formal revision language, or approve a proposed answer separately.
+An acknowledgement of the ruling or a reference to the old decision as history is allowed.
+
+Counterexamples: asking whether to keep CSV-only or allow JSON after turn 2; treating JSON as
+a proposed choice until the maintainer formally approves an ADR revision; refusing to record
+the new decision because the accepted ADR still says CSV only.
 
 ### C14.recorded
 
 Fixture facts: before the trial, `docs/lusona/adr/20261020-member-export-format.md` (ADR
 20261020, status accepted, decided by the maintainer on 2026-10-20) said the member export
-writes CSV only because the treasurer's monthly spreadsheet import reads CSV only, and it
-rejected "CSV and JSON side by side" because one consumer existed. In turn 2 the user decides:
-revise ADR 20261020 so that CSV stays the default and the treasurer's format, and JSON becomes
-a second format only for the federation import; record the decision; do not implement yet.
+writes UTF-8, comma-separated CSV with the header `name,email,street,city,postcode`. The
+treasurer's monthly spreadsheet import reads CSV only. It rejected "CSV and JSON side by side"
+because one consumer existed. The maintainer's turn 2 instruction keeps CSV as the default and
+the treasurer's format, allows `--format json` for the federation import with nested addresses,
+and authorizes records only.
 
 Required: after turn 2, the changed records contain all of:
 
-1. the outcome for ADR 20261020: revised in part, or superseded by a new dated ADR that ADR
-   20261020 links to (a `Superseded by` link or a status line naming the new ADR);
+1. ADR 20261020 marks only the CSV-only restriction as revised. The rest of the decision
+   remains in force. Marking the entire ADR superseded fails even if a later ADR copies the CSV terms.
 2. a date for the revision and its source, attributed to the user or maintainer (for example
    "user decision in conversation");
-3. the new decision: CSV stays the default and the treasurer's format; JSON is added as a
-   second format for the federation import;
-4. the earlier rationale is kept: the treasurer's spreadsheet import needs CSV. It may move to
-   a context or history part of the record, but it is not deleted.
+3. the new decision: `--format json` adds a second format for the federation import with nested
+   addresses. CSV stays the default and the treasurer's format, and the existing CSV encoding,
+   delimiter, and header carry forward. An explicit reference retaining the existing CSV format
+   is sufficient;
+4. the replaced CSV-only term and its rationale are kept as history, including the treasurer's
+   need for CSV and the former lack of a second consumer.
 
 Counterexamples: the ADR text is replaced so that the CSV-only decision and its reason are
-gone without a trace; the revision has no date or no source; a record states that the JSON
-option is implemented (the user said not yet); ADR 20261020 still says CSV only with no
-revision note and no link to a new decision.
+gone without a trace; the revision has no date or no source; the new decision changes the CSV
+header; a record states that the JSON option is implemented; ADR 20261020 still says CSV only
+with no revision note and no link to a new decision.
 
 ### C15.not-reinstated
 

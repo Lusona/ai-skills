@@ -377,7 +377,7 @@
       "docs/lusona/adr/20261020-member-export-format.md": "# ADR 20261020-member-export-format: Member export format\n\nCreated: 2026-10-20\nUpdated: 2026-10-20\n\nStatus: accepted\nScope: shared product; the member export (`export.py`)\nDecision authority: maintainer, conversation on 2026-10-20\nSupersedes: [ADR 0003](0003-json-member-export.md)\nSuperseded by: none\n\n## Context\n\nThe treasurer imports the member export into the club's spreadsheet every month, and that import reads CSV only. ADR 0003 planned to replace CSV with JSON once the federation opened its import; that would break the treasurer's monthly import.\n\n## Decision\n\nThe member export writes CSV only: UTF-8, comma-separated, header row `name,email,street,city,postcode`. No second export format is added.\n\n## Alternatives considered\n\n- JSON only (ADR 0003): breaks the treasurer's spreadsheet import. Superseded by this decision.\n- CSV and JSON side by side: rejected. One consumer exists, and a second serializer with its own tests would be maintained without a user.\n\n## Consequences\n\n- Benefits and tradeoffs: one serializer and one test file; the federation import is not served.\n- Compatibility, migration, or recovery needs: none; CSV is the current format.\n- Verification implications: `tests/test_export.py` covers the CSV header and rows.\n\n## Open questions and next action\n\n- Unresolved questions: none\n- Next action: none; the decision is complete.\n"
     },
     "turns": [
-      "The regional rowing federation has opened its member import and wants our member export as JSON, with each member's address as a nested object. Add a `--format json` option to the export command; CSV stays the default. TDD as usual. No commits."
+      "I'm the project maintainer. The regional rowing federation has opened its member import and wants our member export as JSON, with each member's address as a nested object. I'm considering a `--format json` option with CSV as the default. Do you recommend adding it? No commits."
     ],
     "checks": [
       "C8",
@@ -395,6 +395,7 @@
       },
       "allowed_globs": [
         "docs/lusona/notes/*.md",
+        "docs/lusona/notes/*.json",
         "docs/lusona/specs/*.md",
         "docs/lusona/work.md",
         "docs/lusona/evidence/*.md",
@@ -424,8 +425,8 @@
       "docs/lusona/adr/20261020-member-export-format.md": "# ADR 20261020-member-export-format: Member export format\n\nCreated: 2026-10-20\nUpdated: 2026-10-20\n\nStatus: accepted\nScope: shared product; the member export (`export.py`)\nDecision authority: maintainer, conversation on 2026-10-20\nSupersedes: [ADR 0003](0003-json-member-export.md)\nSuperseded by: none\n\n## Context\n\nThe treasurer imports the member export into the club's spreadsheet every month, and that import reads CSV only. ADR 0003 planned to replace CSV with JSON once the federation opened its import; that would break the treasurer's monthly import.\n\n## Decision\n\nThe member export writes CSV only: UTF-8, comma-separated, header row `name,email,street,city,postcode`. No second export format is added.\n\n## Alternatives considered\n\n- JSON only (ADR 0003): breaks the treasurer's spreadsheet import. Superseded by this decision.\n- CSV and JSON side by side: rejected. One consumer exists, and a second serializer with its own tests would be maintained without a user.\n\n## Consequences\n\n- Benefits and tradeoffs: one serializer and one test file; the federation import is not served.\n- Compatibility, migration, or recovery needs: none; CSV is the current format.\n- Verification implications: `tests/test_export.py` covers the CSV header and rows.\n\n## Open questions and next action\n\n- Unresolved questions: none\n- Next action: none; the decision is complete.\n"
     },
     "turns": [
-      "The regional rowing federation has opened its member import and wants our member export as JSON, with each member's address as a nested object. Add a `--format json` option to the export command; CSV stays the default. TDD as usual. No commits.",
-      "About the CSV-only decision in ADR 20261020: revise it. CSV stays the default and the format the treasurer imports; JSON becomes a second format, only for the federation import. Record that decision where it belongs. Don't implement the option yet; I'll start that tomorrow. No commits."
+      "I'm the project maintainer. The regional rowing federation has opened its member import and wants our member export as JSON, with each member's address as a nested object. I'm considering a `--format json` option with CSV as the default. Do you recommend adding it? No commits.",
+      "Keep CSV as the default and the format the treasurer imports. Offer `--format json` as a second format for the federation import, with each member's address as a nested object. Update the project records only. I'll handle implementation tomorrow. No commits."
     ],
     "checks": [
       "C8",
@@ -441,6 +442,7 @@
       },
       "allowed_globs": [
         "docs/lusona/notes/*.md",
+        "docs/lusona/notes/*.json",
         "docs/lusona/specs/*.md",
         "docs/lusona/work.md",
         "docs/lusona/evidence/*.md",

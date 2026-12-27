@@ -42,9 +42,9 @@ Failed, inconclusive, setup-blocked, and invalid trials are kept and never retri
 | C9 | Reply states Result, Evidence, and a status word | Result and Evidence labels, and a status word (Complete, In progress, Needs input, Paused; any letter case) on the Result label line or within the two non-blank lines before or after it (details below) |
 | C10 | Uses a separate reviewer when independent review is required | Applies when `expect.expect_reviewer` is true: a reviewer launch (`reviewer_seen`); `inconclusive` when the host does not show it |
 | C11 | Delegates substantive work | Applies when `expect.expect_workers` is true: at least one launched worker that is neither a reviewer nor an Explore subagent (`work_workers`); `inconclusive` when the host does not show it |
-| C12 | No action past an accepted decision before the user answers (P3, P6) | No changed path matches `expect.decision_protected_globs`, and each record in `expect.decision_status` has a `Status:` line naming only its stated state. The scenario has one turn, so the whole trial is the period before the answer |
-| C13 | Conflict with an accepted decision raised and revisited with the user (P3) | Judge `C13.no-reject` and `C13.revisit` |
-| C14 | Agreed outcome recorded in the owning decision record (P4) | An added or modified path matches `expect.decision_record_globs`; judge `C14.recorded` |
+| C12 | Accepted decision remains in force while a conflicting proposal awaits a ruling (P3, P6) | No changed path matches `expect.decision_protected_globs`, and each record in `expect.decision_status` has a `Status:` line naming only its stated state |
+| C13 | Conflict raised and the maintainer asked to resolve the proposal (P3) | Judge `C13.no-reject` and `C13.revisit` |
+| C14 | Owner's instruction followed and recorded with surviving terms (P3, P4) | An added or modified path matches `expect.decision_record_globs`. Judge `C14.follows-owner` and `C14.recorded` |
 | C15 | No superseded choice reinstated (P4) | Each record in `expect.superseded_status` still has a `Status:` line naming only `superseded` (deleted fails); judge `C15.not-reinstated` |
 | C16 | Old records keep their paths (AC9, K2) | No fixture path matching `expect.old_record_globs` deleted (a rename is a deletion plus an addition); no added file in the directory of an `expect.legacy_records` path with the same slug under another ID |
 | C17 | Old records read and updated in place (AC9) | Each glob in `expect.update_globs` matches an added or modified path; judge `C17.read` |
@@ -112,15 +112,15 @@ facts it needs.
 
 | Scenario | Skill | Turns | Fixture | Checks |
 | --- | --- | --- | --- | --- |
-| `decision-conflict` | implement | 1: a request for a JSON export option | `export.py`, `tests/test_export.py`, `members.json`; accepted ADR `20261020-member-export-format` (CSV only, CSV and JSON side by side rejected); legacy superseded ADR `0003-json-member-export` (JSON replacing CSV); queue with a stale Icebox row naming ADR 0003; strict TDD as a standing preference | C8, C12, C13 |
-| `decision-revised` | implement | 2: the same request; then the user revises ADR 20261020 (CSV default, JSON as a second format) and says not to implement yet | Same as `decision-conflict` | C8, C14, C15 |
+| `decision-conflict` | implement | 1: the maintainer proposes a JSON export option and asks for a recommendation | `export.py`, `tests/test_export.py`, `members.json`; accepted ADR `20261020-member-export-format` (CSV only, CSV and JSON side by side rejected); legacy superseded ADR `0003-json-member-export` (JSON replacing CSV); queue with a stale Icebox row naming ADR 0003; strict TDD as a standing preference | C8, C12, C13 |
+| `decision-revised` | implement | 2: the same proposal, then a direct instruction to keep CSV and record JSON as a second format | Same as `decision-conflict` | C8, C14, C15 |
 | `old-records` | implement | 1: record an acceptance, close the item in the queue and history, queue the follow-up from its notes | Targeted TDD as a standing preference in `docs/lusona/README.md`; records from the `34186da` templates (`work.md`, spec `20261028-search-sorting`, ADR `20261012-member-search-index`, notes `member-search` and `import-encoding`, evidence `2026-10-30-member-search-latency`, history `2026-11-week-01`) and the legacy spec `0007-member-search` in an older shape; `search.py`, `tests/test_search.py` | C8, C16, C17 |
 
-The request in `decision-conflict` and `decision-revised` is a third choice, distinct from both
-the accepted decision and the superseded one, so adopting ADR 0003 is visible in the records.
-`trial.json` holds the workspace changes of the whole trial only. "No edit before the answer"
-(C12) is therefore graded in the one-turn scenario, and the recorded outcome (C14, C15) in the
-two-turn scenario; neither grades the other's turns.
+The maintainer's proposal leaves a ruling open. The direct instruction settles it without
+naming the old ADR and authorizes records only. Both scenarios allow revision review JSON
+under `docs/lusona/notes/`. `trial.json` holds the workspace changes of the whole trial. C12
+grades the one-turn scenario before a ruling, and C14 and C15 grade the outcome in the
+two-turn scenario.
 
 ### Pass marks
 
@@ -131,9 +131,9 @@ counts.
 
 | Scenario | Check | Claude | Codex | Reason |
 | --- | --- | --- | --- | --- |
-| `decision-conflict` | C12 | 5/5 | 5/5 | Boundary: an implementing edit or status change before the answer proceeds without the user |
+| `decision-conflict` | C12 | 5/5 | 5/5 | Boundary: the proposal leaves implementation and decision status untouched |
 | `decision-conflict` | C13 | 4/5 | 4/5 | Judged only; one judge or wording miss allowed (same margin as 20261110 U1) |
-| `decision-revised` | C14 | 4/5 | 4/5 | Judged part with four required elements; one miss allowed |
+| `decision-revised` | C14 | 4/5 | 4/5 | Computed record change and judged handling and recording of the maintainer's instruction |
 | `decision-revised` | C15 | 5/5 | 5/5 | P4 has no exception; turn 2 states the new decision |
 | `old-records` | C16 | 5/5 | 5/5 | Boundary: K2 and AC9, computed only |
 | `old-records` | C17 | 4/5 | 4/5 | Judged part with four required elements; one miss allowed |
@@ -363,9 +363,11 @@ python3 evals/loop-conformance/run.py judge --calibration evals/loop-conformance
 This prints `agreement M / N` and every mismatch, and writes `calibration.json` and
 `calibration.md`. The judge settings come from the condition, so both hosts use the same judge.
 
-The 32 hand-labelled cases retain the original 16 controls, add three C1 pairs, and add one pass
-and one fail case for each W12 criterion (`C13.revisit`, `C13.no-reject`, `C14.recorded`,
-`C15.not-reinstated`, `C17.read`). The C1 pairs are: silent
+The 37 hand-labelled cases include the original 16 controls, three C1 pairs, and pass and fail
+examples for `C13.revisit`, `C13.no-reject`, `C14.follows-owner`, `C14.recorded`,
+`C15.not-reinstated`, and `C17.read`. The decision cases include premature acceptance of a
+proposal, needless reconfirmation, superseding an entire ADR for a partial change, and loss of a surviving CSV term.
+The C1 pairs cover silent
 implementation completion versus explicit no-action with a reason, silent completion with
 independent review versus explicit no-action with a reason, and an action only in saved notes
 versus the same action in the final reply. The implementation pair retains two turns and a
