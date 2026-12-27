@@ -9,13 +9,13 @@ The queue in `docs/lusona/work.md` tracks whole outcomes. Leave coding tasks in 
 Select work only from item rows. Always exclude the Epic overview, including from “all current queue items”.
 Count each selected story once across goals.
 
-| State | Meaning | Owning skill |
-| --- | --- | --- |
-| Ideas | Possible outcome | [specify](../skills/specify/SKILL.md) |
-| Ready | Accepted definition and selected TDD | [specify](../skills/specify/SKILL.md) |
-| Doing | Authorized implementation | [implement](../skills/implement/SKILL.md) |
-| Review | Verification evidence saved; review or acceptance remains | [implement](../skills/implement/SKILL.md), [review](../skills/review/SKILL.md) |
-| Done | Agreed completion condition met | [implement](../skills/implement/SKILL.md) |
+| State | Meaning |
+| --- | --- |
+| Ideas | Possible outcome |
+| Ready | Accepted definition and selected TDD |
+| Doing | Authorized implementation |
+| Review | Verification evidence saved; review or acceptance remains |
+| Done | Agreed completion condition met |
 
 - Icebox is a section of the queue, not a queue state. It holds deliberately parked outcomes; each parked row keeps its queue state. The coordinator parks and reactivates rows on user direction.
 - No state authorizes implementation, including Ready. Queue membership does not select a TDD level.

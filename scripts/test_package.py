@@ -98,6 +98,20 @@ class PackageTests(unittest.TestCase):
                 shared_rules = skill.read_text().partition('<!-- lusona:end every-task -->')[0]
                 self.assertIn('docs/lusona/archive/', shared_rules)
 
+    def test_record_lookup_keeps_the_template_catalog_in_the_readme(self):
+        _, plugin, _ = package.build(self.output)
+        guide = (plugin / 'references/files.md').read_text()
+        self.assertNotIn('](../templates/', guide)
+        catalog = (plugin / 'README.md').read_text()
+        for template in (plugin / 'templates').glob('*.template'):
+            self.assertIn(f'](templates/{template.name})', catalog)
+
+    def test_queue_states_describe_outcomes_without_assigning_skills(self):
+        _, plugin, _ = package.build(self.output)
+        queue = (plugin / 'references/queue.md').read_text()
+        rows = re.findall(r'^\| (Ideas|Ready|Doing|Review|Done) \| ([^|\n]+) \|$', queue, re.M)
+        self.assertEqual([state for state, _ in rows], ['Ideas', 'Ready', 'Doing', 'Review', 'Done'])
+
     def test_purge_delivers_both_repair_routes(self):
         skill = self.source / 'skills/purge/SKILL.md'
         self.assertTrue(skill.is_file(), 'Missing purge routing instructions')

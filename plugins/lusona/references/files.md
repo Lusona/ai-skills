@@ -26,24 +26,6 @@ Read before locating, creating or maintaining a project record under `docs/luson
 | `docs/lusona/batches/<batch-slug>.md` | Coordinator-owned batch selection, authority, assignments, recovery pointers and current batch handoff |
 | `docs/lusona/visuals/<record-id>/` | Chosen UI option's HTML and PNGs per state, or a diagram's Mermaid Markdown, with its `reference.md` binding list; `<record-id>` is the owning spec or ADR basename or the notes slug |
 
-## Templates
-
-| Template | Use |
-| --- | --- |
-| [Cleanup audit](../templates/purge.md.template) | Coverage, findings, approved actions and verification |
-| [Product](../templates/product.md.template) | Product context |
-| [Change](../templates/spec.md.template) | Agreement, optional execution, evidence and current handoff |
-| [ADR](../templates/adr.md.template) | Architecture decision |
-| [Queue](../templates/work.md.template) | Work queue structure |
-| [Lusona section](../templates/agents-section.md.template) | Lusona section for a project's `AGENTS.md`, with the standing TDD preference and model tier mapping |
-| [Batch](../templates/batch.md.template) | Batch coordination record; links owning requirements and evidence |
-| [History](../templates/history.md.template) | Weekly sections and completed-item structure |
-| [Evidence](../templates/evidence.md.template) | Measurement or experiment design, run results, limitations and interpretation |
-| [Notes](../templates/notes.md.template) | Durable questions, evidence, conclusions and current handoff |
-| [Epic](../templates/epic.md.template) | Goal, concerns and evidence across stories without an existing parent agreement |
-| [Visual reference](../templates/visual-reference.md.template) | Chosen option, source, UI images, binding and illustrative items, fidelity, rejected options |
-| [Visual page](../templates/visual-page.html.template) | Page shell with notes and theme; UI mockup and index variants; device frames, flows, state and option switches; wireframe kit fallback |
-
 Records created from earlier templates stay valid. New records may use the current templates.
 
 ## Existing records
