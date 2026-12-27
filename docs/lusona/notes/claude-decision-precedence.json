@@ -1,0 +1,486 @@
+{
+  "version": "1",
+  "id": "claude-decision-precedence",
+  "previous": "Revisit conflicting input with the user by presenting options and requesting a decision.",
+  "direction": "A clear new instruction from the decision owner settles conflicting clauses. Retain unaffected decisions and ask only about unresolved intent or authority.",
+  "authority": "User, 2026-12-26, project chat approving the proposed rule",
+  "contracts": [],
+  "reviews": [
+    {
+      "path": "docs/lusona/adr/20261111-skill-file-layout-and-shared-sources.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "0f3f2aced659a24a680928a917e6381b72d59ff296bb49c3dfcb18fb1a1180e8",
+      "disposition": "unaffected",
+      "reason": "Shared source layout and link resolution remain unchanged."
+    },
+    {
+      "path": "docs/lusona/history/2026-10-week-04.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "e8720387b23bba4d38667523639e9b1e197514c35c0864d2e9e7c92317c3b0a6",
+      "disposition": "historical",
+      "reason": "October closeouts record completed evaluation work."
+    },
+    {
+      "path": "docs/lusona/history/2026-10-week-05.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "73597857a030251c295ab5b8e53388b1e01a96873814367eb529c287a67b568c",
+      "disposition": "historical",
+      "reason": "October closeouts record completed record and platform changes."
+    },
+    {
+      "path": "docs/lusona/history/2026-11-week-01.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "b5d121a3a7c4fba30e0317d196d814ef7bd601aa2cba44186c42a52ccbbd83e1",
+      "disposition": "historical",
+      "reason": "Early November history preserves completed design and workflow work."
+    },
+    {
+      "path": "docs/lusona/history/2026-11-week-02.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "601352e07ec510bddecd656ed339e2caf479b74dfc96d5eb542fa0d767548fbe",
+      "disposition": "historical",
+      "reason": "November rewrite results describe the criteria used at the time."
+    },
+    {
+      "path": "docs/lusona/history/2026-11-week-03.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "57672c9a222b6782f71a5d61054905eba91880ce6725e38c529daac7955e8d45",
+      "disposition": "historical",
+      "reason": "Closed wording edits preserve the original audit outcome."
+    },
+    {
+      "path": "docs/lusona/history/2026-11-week-04.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "afd47115cf5aedc7090904446825422ea3579f83980c38f6ba0b6cda60c3bf55",
+      "disposition": "historical",
+      "reason": "Work item sizing history gives no decision priority."
+    },
+    {
+      "path": "docs/lusona/history/2026-12-week-01.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "17af21d3504f08ac567ba0f7ad5482cb7858fa8d02f9fae7595924552b34b125",
+      "disposition": "historical",
+      "reason": "December closeouts describe prior releases."
+    },
+    {
+      "path": "docs/lusona/history/2026-12-week-02.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "1d7f7f7431ab4925981f548899861f7fd501f8d279dcc498be445df8957f6ffe",
+      "disposition": "historical",
+      "reason": "Coverage closeout records the earlier replay, not how to identify a ruling."
+    },
+    {
+      "path": "docs/lusona/history/2026-12-week-04.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "3d45982d924b401515c66e8746a34f23d08c8c274736fcef81e25c9a33e20730",
+      "disposition": "reconciled",
+      "reason": "The dated entry records the precedence change and links its verification."
+    },
+    {
+      "path": "docs/lusona/notes/architect-diagrams.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "367ebb6a5bf5cb5f4aae74c92fdc90b78b55007ac6fef0235c420a027be38a8d",
+      "disposition": "unaffected",
+      "reason": "Architecture diagrams do not determine authority."
+    },
+    {
+      "path": "docs/lusona/notes/claude-decision-precedence.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "adbb59d5dfe66bcbbc7a89ccfb048229185746bb7013b241569d7eccd67080ea",
+      "disposition": "reconciled",
+      "reason": "The investigation links the accepted rule and transfers the handoff to its spec."
+    },
+    {
+      "path": "docs/lusona/notes/claude-task-lifecycle-regression.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "01aa2759a8d3e018e7967071be3f6b8e37c15b55f1729d382ed7eb642d17f7c1",
+      "disposition": "unaffected",
+      "reason": "Shell and agent lifecycle findings do not address conflicting directions."
+    },
+    {
+      "path": "docs/lusona/notes/completion-reply-conformance.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "6c1b74ff353e3589ef924ed908127f3b30d6a6ddd784b2d0b81569e13409fcf6",
+      "disposition": "unaffected",
+      "reason": "Reply format observations do not decide whether a question is due."
+    },
+    {
+      "path": "docs/lusona/notes/contributing-shared-sync.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "716d44069c254c6fa35ffdf5285059cf9b9ebc01ae13a9e7418353767da685b9",
+      "disposition": "unaffected",
+      "reason": "Shared region synchronization does not specify decision semantics."
+    },
+    {
+      "path": "docs/lusona/notes/decision-revision-coverage.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "e643d5b01ac6074916957d780e2a7f89856452e846449cc39655627826731f06",
+      "disposition": "unaffected",
+      "reason": "The coverage investigation addresses locating stale records after a change."
+    },
+    {
+      "path": "docs/lusona/notes/final-reply-required-labels.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "0ca5f1338d7072a384a9c1a9784819bdb099e0d5e43ecd2f92873d1c253c700b",
+      "disposition": "unaffected",
+      "reason": "Label checks apply to replies irrespective of their outcome."
+    },
+    {
+      "path": "docs/lusona/notes/instruction-removal-component-previews-verification-caching.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "516cb7fdc74acebf32c23579e290fd727960c4c40390b724073e5432d152e84f",
+      "disposition": "unaffected",
+      "reason": "Component preview and verification reuse findings concern separate mechanisms."
+    },
+    {
+      "path": "docs/lusona/notes/loop-conformance-test.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "98b10155d5c91b353af80b9850700d7f2332279e583b16d70d75e1b7d0b68ff3",
+      "disposition": "historical",
+      "reason": "Early suite design describes the original ten checks."
+    },
+    {
+      "path": "docs/lusona/notes/natural-next-action.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "4d238307cf2524a3f3eb56475ebed394a4c9e43fe09393ee760d2a79f42bbdc5",
+      "disposition": "unaffected",
+      "reason": "Next action selection does not grant a prior decision priority."
+    },
+    {
+      "path": "docs/lusona/notes/next-action-table.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "0182f413d8ce592f457a1c876247611d49333e9e75a6822b3638ca51c92e9ada",
+      "disposition": "unaffected",
+      "reason": "Next action table formatting is independent of decision ownership."
+    },
+    {
+      "path": "docs/lusona/notes/purge-review.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "01749c85910d61ae90f6d8135c36150dce748da1de79b83502a53c27b1189e1d",
+      "disposition": "historical",
+      "reason": "The purge audit documents earlier verification results."
+    },
+    {
+      "path": "docs/lusona/notes/purge-scope-audit.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "1367d6ba3da2651268ce1ccb765a6c75c9bc9265e02844893e771a5a451bbbc4",
+      "disposition": "unaffected",
+      "reason": "The purge findings defer conflicts to the revision procedure."
+    },
+    {
+      "path": "docs/lusona/notes/purge.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "ed50257984956087ce20419cacc95ac10ff9fb04d985f7487e191b7838470dac",
+      "disposition": "unaffected",
+      "reason": "Document cleanup retains superseded rationale as before."
+    },
+    {
+      "path": "docs/lusona/notes/readme-loop-principles-rewrite.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "3625d67e0e470b91345d710f36b59e14c9d305693126783beb90d7cc85b062a7",
+      "disposition": "historical",
+      "reason": "The README draft describes the 3.0.0 revisit wording."
+    },
+    {
+      "path": "docs/lusona/notes/rewrite-independent-review.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "136c9a421b8e2d30261d7f4ec20a9eaa6db6b8f13db36274d669b1a322688770",
+      "disposition": "historical",
+      "reason": "F4 and F6 record earlier gaps in exceptions and batch handling."
+    },
+    {
+      "path": "docs/lusona/notes/rule-inventory-34186da.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "da6b3594094d1cb4c732c2ecffa6f960aa5fd4636b6c2004cfd4f367b4e37a8c",
+      "disposition": "historical",
+      "reason": "The baseline inventory records limitations of 34186da."
+    },
+    {
+      "path": "docs/lusona/notes/selective-delegation-for-status-and-explore.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "60d34fa3bb9a9b35b2bbbb10c5011cb733483cdac7ebde93a34843a0d9c53317",
+      "disposition": "unaffected",
+      "reason": "Delegation scope does not decide how to recognize an owner instruction."
+    },
+    {
+      "path": "docs/lusona/notes/setup-plugin-installation-guidance.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "5c4d40f55f2c46d0bc2f2ad7aa35442a93392a3d91be722228b358bc26971535",
+      "disposition": "unaffected",
+      "reason": "Installation guidance does not set authority for replacing decisions."
+    },
+    {
+      "path": "docs/lusona/notes/skill-rewrite-drafting/README.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "d4fd01d85c0b746180d70a141ae73a6cf22caa7de7fdb51246121c14f58bb882",
+      "disposition": "historical",
+      "reason": "Draft P3 describes the rewrite before promotion."
+    },
+    {
+      "path": "docs/lusona/notes/skill-rewrite-drafting/readme-destinations.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "eea2357d4dc3e4176d89212fafd7bb876f29d6450786a0e6337883d31175e287",
+      "disposition": "historical",
+      "reason": "The old Decisions block maps baseline instructions to the draft."
+    },
+    {
+      "path": "docs/lusona/notes/skill-rewrite-drafting/reference-destinations-a.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "6624a924ffab413ebc0ea3a85c25df3e1ec4937b8353efd12727dbb6fa314d4c",
+      "disposition": "historical",
+      "reason": "Part A maps prior delegation and persistence text."
+    },
+    {
+      "path": "docs/lusona/notes/skill-rewrite-drafting/reference-destinations-b.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "af6a394bf2eebbdc67d5a82d8bc449b6d69625c04a417fd5a5ebe7d90a604ea6",
+      "disposition": "historical",
+      "reason": "Part B maps prior TDD and evidence text."
+    },
+    {
+      "path": "docs/lusona/notes/skill-rewrite-drafting/reference-destinations-batch.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "52aff2ea12c07c2cc1d8ae75989614aac249925065c161499da88edea05508fe",
+      "disposition": "historical",
+      "reason": "Batch mappings describe the former unattended rules."
+    },
+    {
+      "path": "docs/lusona/notes/skill-rewrite-drafting/skill-template.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "705f3cb5331ae4e75eb4f7523a333cea35fbeba14aeb4f76448deebadcec172c",
+      "disposition": "historical",
+      "reason": "The drafting skeleton refers to a historical Decisions block."
+    },
+    {
+      "path": "docs/lusona/notes/skills-rules-review-matrix.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "c3bbba59a80a9912d7133886ed9d7fcb5bb4ffe8c46150bce0d51e1854f91503",
+      "disposition": "historical",
+      "reason": "The 1.4.0 matrix predates the ruling."
+    },
+    {
+      "path": "docs/lusona/notes/tracked-file-cleanup.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "c28892a39566c71e7ed476a3e5ffc4da09895178b0a356420e2cedb9e10f5820",
+      "disposition": "unaffected",
+      "reason": "Tracked file cleanup has no change to decision semantics."
+    },
+    {
+      "path": "docs/lusona/notes/voice-limits-measurement.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "0c4136f2310e00af09a2ec8e3f9617e61a5f6f35c2e0e097af5fb1a19bab1d98",
+      "disposition": "unaffected",
+      "reason": "Terminology for settled decisions remains valid until a clause changes."
+    },
+    {
+      "path": "docs/lusona/notes/voice-pass/round-1-wording-edits.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "f5cbd999f5036d656a1024438c8b3757132d70eb5ba20e027cd102c27db5edbf",
+      "disposition": "historical",
+      "reason": "Round one records the prior stale record wording."
+    },
+    {
+      "path": "docs/lusona/notes/voice-pass/round-2-agreed-replacements.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "aff7b720b7b5c4d7770a1d4116964d9dd2ff4257bbfd377fe58b621f11a80c39",
+      "disposition": "historical",
+      "reason": "Round two records wording for reading accepted choices."
+    },
+    {
+      "path": "docs/lusona/notes/voice-pass/round-3-remaining-findings.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "cc8696b2d198b7174e12a82f6e41fa528cdec91a54a5b6a1fcb804e049ca304a",
+      "disposition": "historical",
+      "reason": "Round three preserves earlier P3 phrasing for audit."
+    },
+    {
+      "path": "docs/lusona/notes/voice-pass/round-4-open-words.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "4d5983b7cbaf6ed0243ad138b990cb40c012ca5e5a0598c09075da1bffaf35dd",
+      "disposition": "historical",
+      "reason": "Round four records the final word review of the earlier rewrite."
+    },
+    {
+      "path": "docs/lusona/notes/work-item-sizing.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "96b528d1fc9a8a28cd2493c0024baa2db80b39f4f86ea749bbe45b43ae9a8fea",
+      "disposition": "unaffected",
+      "reason": "Work item boundaries do not grant or restrict decision authority."
+    },
+    {
+      "path": "docs/lusona/specs/20261025-evidence-aware-workflow-and-behavioral-evaluation.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "babf370fa213bb918f5b52672d03cea2cab0ca9c9c42e3e39a7af9915f7dc45c",
+      "disposition": "unaffected",
+      "reason": "AC1 already limits reuse to unchanged evidence and intent."
+    },
+    {
+      "path": "docs/lusona/specs/20261027-behavioral-regression-requirements.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "8e54c75f4f128f0c2bde3d023da9373de3a21b3c01c5bf74612055d328773d78",
+      "disposition": "unaffected",
+      "reason": "Evidence requirements still govern matched evaluation."
+    },
+    {
+      "path": "docs/lusona/specs/20261027-measurement-and-experiment-skills.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "c3698f205d4cf07eec3c946a4e58918be28595901579674eb7353621324c26aa",
+      "disposition": "unaffected",
+      "reason": "Measurement and experiment selection remains independent of precedence."
+    },
+    {
+      "path": "docs/lusona/specs/20261027-proportionate-evidence-work.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "d48eb602cef908cda465031989974c75b10507948111c1c9fdd6412733ad5033",
+      "disposition": "unaffected",
+      "reason": "Study authority and retention remain separate."
+    },
+    {
+      "path": "docs/lusona/specs/20261028-visual-options-and-references.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "144e6b5e4c458f9bdfca91bc00fd7ad6598fba145d3df009ada2b1190d55e957",
+      "disposition": "unaffected",
+      "reason": "Visual references remain binding within unchanged scope."
+    },
+    {
+      "path": "docs/lusona/specs/20261030-require-durable-workflow-records.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "37a6e8eadd0fafc2eb407e0ea2ddc55435af32a8461c6c8c5c627b9758f5ba4a",
+      "disposition": "unaffected",
+      "reason": "Saving agreements remains required."
+    },
+    {
+      "path": "docs/lusona/specs/20261030-track-specs-in-work-queue.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "7f97f5cc2b798c0d38a126aa907741698d5b5ba6653f7dceb39139ce78a49e74",
+      "disposition": "unaffected",
+      "reason": "Queue tracking and execution authority remain separate."
+    },
+    {
+      "path": "docs/lusona/specs/20261031-add-antigravity-support.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "17b8e1c1d632b3e2bd29d4023dc82dafa30f7f8f593bec3a8fa3d38ed87ddc5c",
+      "disposition": "unaffected",
+      "reason": "Antigravity support does not define who can revise a decision."
+    },
+    {
+      "path": "docs/lusona/specs/20261103-add-design-command.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "66fcce872491befcd9ad44d32b462a11e97dbf31bc402644900da68c1f2c514e",
+      "disposition": "unaffected",
+      "reason": "Settled visual constraints apply until the owner changes them."
+    },
+    {
+      "path": "docs/lusona/specs/20261103-realign-instructions-with-goals.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "e15dfc3505899801216461bdb95993c2c86080ed2533729ca63c2272eee92451",
+      "disposition": "unaffected",
+      "reason": "Earlier review severity labels do not prescribe reconfirmation."
+    },
+    {
+      "path": "docs/lusona/specs/20261108-consolidate-record-helper-instructions.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "68da4cf7e363a85c6a58d2764373b2e39ae8570ec4a80f794f4bda501e5a81ed",
+      "disposition": "unaffected",
+      "reason": "Helper command ownership is unchanged."
+    },
+    {
+      "path": "docs/lusona/specs/20261109-completion-reply-conformance.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "fe2322b24efbe171b139493f654b0a2474b6fb3a0e21b76fb63606d4fe3a15b3",
+      "disposition": "unaffected",
+      "reason": "Reply structure is independent of the need to ask."
+    },
+    {
+      "path": "docs/lusona/specs/20261109-consolidate-restated-rules.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "5498cf8c9765dfe2c11aedefa85d4ab91203a465cc235a17c49474738cb897ab",
+      "disposition": "unaffected",
+      "reason": "Consolidation describes its original source review."
+    },
+    {
+      "path": "docs/lusona/specs/20261109-loop-conformance-suite.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "fa02f07774c5373f949bcc985b868aea2fb36cd834b17944cb9319619e298923",
+      "disposition": "unaffected",
+      "reason": "Suite isolation and independent grading remain required."
+    },
+    {
+      "path": "docs/lusona/specs/20261110-standard-skill-template-and-inline-rules.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "84d3fc9f39a45627e699a81e25ae01a162edfe42edba381b377d7e0277a5d618",
+      "disposition": "historical",
+      "reason": "The template agreement was superseded by the November rewrite."
+    },
+    {
+      "path": "docs/lusona/specs/20261111-loop-principles-and-skill-rewrite.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "e75bb6b46bea26532c8d08aaa799f78f783b97c8736544b02b56cb62960e5805",
+      "disposition": "reconciled",
+      "reason": "The P3 amendment limits decision 6 step 2 to missing rulings and retains P4 and P6."
+    },
+    {
+      "path": "docs/lusona/specs/20261112-add-setup-skill.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "d355385778a0b40f493169cdabad1e5d2d7b81de6cdd4e76f18ed875bf2b1c4a",
+      "disposition": "unaffected",
+      "reason": "Setup file confirmations still require explicit permission to write."
+    },
+    {
+      "path": "docs/lusona/specs/20261115-concrete-instruction-language.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "0de4ecc101d3799cab50fe974dd602f8860454957a950b0a301c98edd0dd5b90",
+      "disposition": "historical",
+      "reason": "Quoted Decisions blocks compare previous wording during a voice edit."
+    },
+    {
+      "path": "docs/lusona/specs/20261115-reconcile-task-lifecycle.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "2c8d0dbf7338d250a307e08dc0aad7cec6b1ab053b97e9d63cf0c35204fe5f17",
+      "disposition": "unaffected",
+      "reason": "Worker lifecycle and verification remain unchanged."
+    },
+    {
+      "path": "docs/lusona/specs/20261130-setup-plugin-installation-guidance.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "0d35de219e597ce29379f19557b6295308217855eb8d1283dbe7216b323469c4",
+      "disposition": "unaffected",
+      "reason": "Installation instructions confer no authority to change a project."
+    },
+    {
+      "path": "docs/lusona/specs/20261201-purge.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "20ed4088f6ddec124be7da434c8e7482909c48209e985903d056ba6873456fcc",
+      "disposition": "unaffected",
+      "reason": "Cleanup selection and approval are separate from the decision itself."
+    },
+    {
+      "path": "docs/lusona/specs/20261202-purge-document-cleanup.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "28797350f89843807738449c09a1187fde71ec592b95529ac985fa167c022ae4",
+      "disposition": "unaffected",
+      "reason": "Purge defers recorded conflicts to the current revision rule and retains its write limits."
+    },
+    {
+      "path": "docs/lusona/specs/20261210-decision-revision-coverage.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "b950b70018e22e5a4750339e7f08ee5d5f3dbc17aa64b4fc5bf9024007bdf91e",
+      "disposition": "unaffected",
+      "reason": "Review coverage and freshness still apply after the owner rules."
+    },
+    {
+      "path": "docs/lusona/specs/20261226-claude-decision-precedence.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "df6c9521a46305663ed45c4bf80fc8f28c33f1195620c61bf3b57fe24f8956c9",
+      "disposition": "reconciled",
+      "reason": "The agreement and audit apply the new ruling to conflicting terms and keep separate authority limits."
+    },
+    {
+      "path": "docs/lusona/work.md",
+      "ruling_sha256": "b110320f97d4ee985d5f5dca7d1f57874859a07b4267296681eeed1ca9e642c6",
+      "sha256": "acba820ed6a475314bedb3eb36e79ca153e3b7f8a84cf3154fff2a43b86b46a6",
+      "disposition": "reconciled",
+      "reason": "The completed change is indexed by the December week 04 history link."
+    }
+  ]
+}

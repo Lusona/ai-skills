@@ -1,6 +1,6 @@
 # Batch authority and decisions
 
-Read before recording a batch's authorization and before settling a routine decision inside a batch. Also read before deferring an item for a missing decision, authority or TDD level, or for new input that contradicts an accepted decision.
+Read before recording batch authorization, settling a routine decision or handling a contradiction. Also read before deferring an item for a missing decision, authority or TDD level.
 
 ## Authorization
 
@@ -33,7 +33,7 @@ Read before recording a batch's authorization and before settling a routine deci
 ## Missing and contradicted decisions
 
 - For a missing consequential decision, authority or TDD level, record the question and defer the affected item and its dependents.
-- When new input contradicts an accepted decision, record the decision, its source and the conflict in the batch record for the user. Defer the affected item and its dependents.
+- When input contradicts an accepted decision, record the decision, its source and the conflict in the batch record. If the owner has settled it, apply the ruling within the authorized selection. Otherwise defer the item and its dependents.
 - Continue eligible independent work.
 - Unset TDD still permits independent definition and planning.
 - At stop or completion, report the deferred questions and recorded conflicts to the user for resumption.

@@ -20,12 +20,13 @@ New input includes a requirement, a specification, a measurement or an experimen
 
 ## Revisit with the user
 
-1. Reuse a ruling that settles the conflict, including one given in the current request. Do not ask the user again.
-2. If a user decision is missing in an unattended batch, record the conflict. Defer the affected item and its dependents under the batch's Decisions exception.
-3. Outside that exception, give the user the options and a recommended answer when a ruling is needed. Record whether the decision is kept, revised in part or superseded.
-4. A ruling alone does not authorize implementation. Changes to accepted outcomes, contracts, TDD level or consequential commitments need the user's decision.
-5. Until that decision, keep the new direction proposed and record the question and its owner. Do not alter the accepted outcome.
-6. Continue work that the conflict does not affect, within existing authority.
+1. Identify who can change each affected clause. Use the conversation and existing authority.
+2. Treat the owner's latest instruction as the ruling when it specifies the new outcome. Replace only conflicting terms. Do not require the owner to cite the old decision or confirm the change again.
+3. Treat suggestions, requests for advice and new evidence as inputs to a decision. If intent or authority remains unclear, keep that part proposed. Record the question and who can decide it.
+4. Ask only for the missing decision, with options and a recommendation. In an unattended batch, defer the affected item and its dependents instead.
+5. Record whether the decision is kept, revised in part or superseded. A ruling alone does not authorize implementation. Continue unaffected work within existing authority.
+
+For example, the schedule owner chose Monday. “Send it on Friday instead” changes the day. “Should we send it on Friday?” invites a recommendation.
 
 ## Record the outcome
 

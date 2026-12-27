@@ -7,6 +7,8 @@ time. The entries distinguish source updates from published releases.
 
 ## 3.3.0 — 2026-12-11
 
+- 2026-12-26 source update. Follow a decision owner's latest clear instruction without asking again. Preserve
+  unaffected terms and defer only unresolved decisions during unattended work.
 - Add `revision-inventory` to the Bash and PowerShell record helpers. It lists current and
   legacy Lusona records plus project-designated contract files for decision review.
 - Add `revision-check` to verify saved review coverage. It reports which paths need

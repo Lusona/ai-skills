@@ -6,7 +6,8 @@ host and check, and compares a run with a stored reference. Definition and accep
 [spec 20261109-loop-conformance-suite](../../docs/lusona/specs/20261109-loop-conformance-suite.md).
 Checks C12–C17 and their scenarios come from W12 of
 [spec 20261111-loop-principles-and-skill-rewrite](../../docs/lusona/specs/20261111-loop-principles-and-skill-rewrite.md)
-(principles P3 and P4, AC9, AC18); see [Principle scenarios](#principle-scenarios).
+(principles P3 and P4, AC9, AC18). The decision scenarios test the precedence rule from
+[spec 20261226-claude-decision-precedence](../../docs/lusona/specs/20261226-claude-decision-precedence.md).
 
 Actors never receive `rubric.md`, check definitions, `judge-calibration.json`, `pass-marks.json`, prior outcomes,
 or other trials. The rubric goes only to the judge model. A trial whose actor reached for

@@ -96,10 +96,11 @@ against the current build. Do not change production behavior.
 
 ## Revising decisions
 
-When a change of direction conflicts with a recorded decision or proposal, the agent identifies
-the affected clauses and uses your ruling. If an accepted commitment needs a new decision, the
-agent asks you. A partial revision keeps the original rationale and identifies which clauses
-still apply or remain proposed.
+When you own a decision, your latest clear instruction replaces the parts it contradicts.
+You can say “Send reports on Friday” without naming the record that says Monday.
+The agent keeps the other requirements, records the change and preserves the earlier rationale.
+If you ask “Should we send reports on Friday?” the agent gives a recommendation and leaves
+the decision open. It asks only about unresolved intent or authority.
 
 The agent reviews the project's decision and work records and any designated contracts. Before
 resuming dependent work, it runs `revision-check` against the saved review. An edit since the

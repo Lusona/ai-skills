@@ -8,7 +8,7 @@ Read before explaining the workflow, a skill's responsibility or a workflow term
 | --- | --- |
 | P1 | Non-sequential: select the next skill from the unresolved need; any skill may follow any other |
 | P2 | Refinement: compare each result with the intended outcome; carry outcome, decisions, authority, TDD level, evidence and uncertainty into the next pass |
-| P3 | Prior decisions are inputs: when new input contradicts a decision, state the conflict and revisit it with the user |
+| P3 | Prior decisions are inputs. State the conflict and follow the decision owner's latest clear instruction. Ask only about unresolved intent or authority. |
 | P4 | Recorded invalidation: mark a superseded decision with date and source, and keep its rationale |
 | P5 | Evidence over assertion: claim behavior and completion only from observed checks |
 | P6 | Authority stays with the user: specs, plans, ADRs and queue states do not authorize implementation |

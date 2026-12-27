@@ -1,7 +1,7 @@
 # Spec 20261111-loop-principles-and-skill-rewrite: Loop principles and skill rewrite
 
 Created: 2026-11-11
-Updated: 2026-11-11
+Updated: 2026-12-26
 
 Kind: other (workflow rewrite; parent specification split into work items W1-W14)
 Work item: [Work queue](../work.md) (coordinator adds the row; supersedes the 20261110 row)
@@ -68,6 +68,8 @@ absorbed by this spec), `drafts/` workspace (emptied 2026-11-11, decision 11),
   by the user; the draft promoted into `plugins/lusona/` with user authorization.
 
 ### Loop principles (accepted)
+
+**P3 and decision 6 revised in part by the user in chat on 2026-12-26.** The [new ruling](20261226-claude-decision-precedence.md#agreement) replaces the requirement to present options and ask again when the decision owner has given a clear new instruction. The original language below explains the need to surface conflicts. Apply its question step only for unresolved intent or authority. P4 and P6 still apply. See the [revision review](../notes/claude-decision-precedence.json).
 
 Status: accepted by the user on 2026-11-11 (decision 7), with P3 as revised by decision 6. Each principle
 cites its source. "README" means [plugins/lusona/README.md](../../../plugins/lusona/README.md)
@@ -240,7 +242,7 @@ Accepted decisions (user, 2026-11-11, native question tool, relayed by the coord
    skills read records created from old templates; new records may use new templates.
 4. TDD `targeted` (see TDD policy).
 5. Skill voice is in scope (user, 2026-11-11, relayed by the coordinator).
-6. P3/P6 (user, 2026-11-11, conversation): "we should revisit the decision, not just ignore it
+6. P3/P6 ([revised in part](#loop-principles-accepted), original user decision, 2026-11-11, conversation): "we should revisit the decision, not just ignore it
    and proceed. The principles I named was to highlight that we shouldn't plainly reject because
    a past decision said so; the agent should work with the user to come to a new understanding
    and record it." Replaces the proposed resolution (flag, continue, ask only for outcome or
