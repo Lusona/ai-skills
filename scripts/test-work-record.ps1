@@ -3,6 +3,7 @@ $ErrorActionPreference = 'Stop'
 $repository = Split-Path -Parent $PSScriptRoot
 $helper = Join-Path $repository 'plugins/lusona/scripts/work-record.ps1'
 $hostExecutable = (Get-Process -Id $PID).Path
+$originalPath = $env:PATH
 $scratch = Join-Path $repository ('tmp/work-record-powershell-test.' + [Guid]::NewGuid().ToString('N'))
 [IO.Directory]::CreateDirectory($scratch) | Out-Null
 $utf8 = New-Object Text.UTF8Encoding($false)
@@ -648,7 +649,88 @@ function New-Object {
         Expect-Inventory $inventory $inventoryExpected
         Equal ((Invoke-Helper @('init-change', $project, 'linked', '2026-09-26') 3 | ConvertFrom-Json).status) 'conflict'
     }
+    # Context selects queue items by story or services without writing project files.
+    $env:PATH = ''
+    $contextProject = Join-Path $scratch 'context project'
+    $contextQueue = Join-Path $contextProject 'docs/lusona/work.md'
+    [IO.Directory]::CreateDirectory((Split-Path -Parent $contextQueue)) | Out-Null
+    $ordersService = [string][char]0x8a02 + [char]0x55ae
+    $classified = @'
+## Active queue
+
+| Work | State | Next action | Completion condition |
+| --- | --- | --- | --- |
+| Orders | Ready | Visible | Check <!-- lusona:work {"id":"A","services":["ORDERS_SERVICE"],"needs":[]} --> |
+| Shared | Doing | Visible | Check <!-- lusona:work {"id":"B","services":["ORDERS_SERVICE","Shipping"],"needs":[]} --> |
+| Shipping | Review | Visible | Check <!-- lusona:work {"id":"C","services":["Shipping"],"needs":[]} --> |
+| Outside | Ready | OUTSIDE_CONTEXT_MARKER | Check <!-- lusona:work {"id":"D","services":["Billing"],"needs":[]} --> |
+'@
+    $classified = $classified.Replace('ORDERS_SERVICE', $ordersService) + "`n"
+    Write-Text $contextQueue $classified
+    $contextCases = @(
+        @{ selection = @('story', 'A'); expected = 'A:Ready' },
+        @{ selection = @('story', 'B', 'service', 'Shipping'); expected = 'B:Doing' },
+        @{ selection = @('service', $ordersService); expected = 'A:Ready,B:Doing' },
+        @{ selection = @('service', $ordersService, 'Shipping'); expected = 'A:Ready,B:Doing,C:Review' }
+    )
+    foreach ($case in $contextCases) {
+        $output = Invoke-Helper (@('context', $contextProject) + $case.selection)
+        Equal ($output.Contains('OUTSIDE_CONTEXT_MARKER')) $false
+        $result = $output | ConvertFrom-Json
+        Equal ($result.items -is [array]) $true
+        Equal ($result.issues -is [array]) $true
+        Equal $result.issues.Count 0
+        Equal (($result.items | ForEach-Object { "$($_.id):$($_.state)" }) -join ',') $case.expected
+    }
+    Equal ([Convert]::ToBase64String([IO.File]::ReadAllBytes($contextQueue))) ([Convert]::ToBase64String($utf8.GetBytes($classified)))
+    Equal @(Get-ChildItem -LiteralPath $contextProject -Recurse -Force).Count 3
+    $incomplete = $classified + '| Unknown | Ideas | UNCLASSIFIED_CONTEXT_MARKER | Check |' + "`n"
+    Write-Text $contextQueue $incomplete
+    $output = Invoke-Helper @('context', $contextProject, 'service', $ordersService) 2
+    Equal ($output.Contains('OUTSIDE_CONTEXT_MARKER')) $false
+    Equal ($output.Contains('UNCLASSIFIED_CONTEXT_MARKER')) $false
+    $result = $output | ConvertFrom-Json
+    Equal ($result.items -is [array]) $true
+    Equal ($result.issues -is [array]) $true
+    Equal ($result.issues.Count -gt 0) $true
+    Equal ($result.items.id -ccontains 'D') $false
+    Invoke-Helper @('context', $contextProject, 'service') 1 | Out-Null
+    Equal ([Convert]::ToBase64String([IO.File]::ReadAllBytes($contextQueue))) ([Convert]::ToBase64String($utf8.GetBytes($incomplete)))
+    Equal @(Get-ChildItem -LiteralPath $contextProject -Recurse -Force).Count 3
+    # Exact service names must survive legacy native argument handling.
+    Write-Text $contextQueue ($classified.Replace($ordersService, 'Orders \"West\"'))
+    $quoted = @('context', $contextProject, 'service', 'Orders "West"')
+    $standard = Invoke-Helper $quoted
+    Equal ((($standard | ConvertFrom-Json).items.id) -join ',') 'A,B'
+    Equal (Invoke-Helper $quoted 0 $helper '$PSNativeCommandArgumentPassing = "Legacy"') $standard
+    # Pass the shell's PathInfo and integer directly, without the string-array test wrapper.
+    Write-Text $contextQueue ($classified.Replace('"id":"A"', '"id":"7"'))
+    Push-Location -LiteralPath $contextProject
+    try {
+        $typed = & $helper context $PWD story 7
+        Equal $LASTEXITCODE 0
+        Equal (($typed | ConvertFrom-Json).items.id -join ',') '7'
+    } finally {
+        Pop-Location
+    }
+
+    # A different open file can have the same length and contents. Test both
+    # handles directly so the mismatch does not depend on a race between processes.
+    . (Join-Path $repository 'plugins/lusona/scripts/work-context.ps1')
+    $contextFileApi = Get-ContextFileApi
+    $copy = Join-Path $scratch 'other queue.md'
+    [IO.File]::Copy($contextQueue, $copy)
+    $expected = Get-ContextFileInfo $contextQueue
+    foreach ($file in @($contextQueue, $copy)) {
+        $stream = [IO.File]::OpenRead($file)
+        try {
+            $actual = Get-ContextFileInfo $contextQueue
+            Equal (Test-ContextFileHandle $stream $contextQueue $expected $actual) ($file -eq $contextQueue)
+        } finally { $stream.Dispose() }
+    }
+
     Write-Output "PowerShell work-record behavioral checks passed ($script:checks assertions)."
 } finally {
+    $env:PATH = $originalPath
     Remove-Item -LiteralPath $scratch -Recurse -Force
 }

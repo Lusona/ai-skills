@@ -67,6 +67,7 @@ Create each spec with `init-change` and each ADR with `init-adr`. The helper gen
 - The PowerShell helper targets Windows PowerShell 5.1 and PowerShell 7. For PowerShell 7, use `pwsh` in place of `powershell.exe`.
 - Follow the host's script execution policy. When execution is blocked, do not change the policy; report the blocked command and the required environment.
 - The helpers use bundled templates and do not require Python.
+- Run `context` in the same shell. It needs no extra tools.
 
 ```bash
 bash /resolved/plugin/scripts/work-record.sh slug 'Add invitation expiry'
@@ -90,6 +91,7 @@ Pass a command followed by its arguments to the resolved helper. Quote titles an
 | `init-change` | `PROJECT_ROOT SLUG [DATE]` | Create a new `YYYYMMDD-slug` spec |
 | `init-adr` | `PROJECT_ROOT SLUG [DATE]` | Create a new `YYYYMMDD-slug` ADR |
 | `next-adr` | `PROJECT_ROOT` | Legacy: print the next four-digit ADR number |
+| `context` | `PROJECT_ROOT story ID [service NAME ...]` or `PROJECT_ROOT service NAME [NAME ...]` | Read the selected work, prerequisites, epic concerns and scoped records as JSON |
 | `next-change` | `PROJECT_ROOT` | Legacy: print the next change number, including execution records |
 | `revision-inventory` | `PROJECT_ROOT [CONTRACT_FILE ...]` | List the records to review for a decision revision |
 | `revision-check` | `PROJECT_ROOT REVIEW_FILE` | Check saved reviews against the ruling and current records |
@@ -99,6 +101,9 @@ Pass a command followed by its arguments to the resolved helper. Quote titles an
 - Weeks are month-local: 01 covers days 1–7, 02 covers 8–14, through 05 for 29–end.
 - `init-history`, `init-notes` and `init-queue` print the absolute path and preserve existing regular files.
 - Initialization never overwrites or merges records.
+
+For `context`, exit 0 means the lookup completed. Exit 2 returns a partial view with issues.
+Exit 1 means invalid arguments or a failed lookup. Read stderr and resolve the failure before relying on the result.
 
 ## Revision inventory
 

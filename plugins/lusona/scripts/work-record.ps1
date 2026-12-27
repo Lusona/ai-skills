@@ -20,6 +20,10 @@ Usage: powershell -NoProfile -File work-record.ps1 COMMAND ARGS
   next-adr PROJECT_ROOT               Legacy: print the next four-digit ADR number.
   next-change PROJECT_ROOT            Legacy: print the next change number, including plans.
   stamp-header FILE [DATE]            Initialize Created and update Updated.
+  context PROJECT_ROOT story ID [service NAME ...]
+                                     Read one story and its prerequisites.
+  context PROJECT_ROOT service NAME [NAME ...]
+                                     Read a combined service view.
   revision-inventory PROJECT_ROOT [CONTRACT_FILE ...]
                                      Print the sorted JSON array of revision source paths.
   revision-check PROJECT_ROOT REVIEW_FILE
@@ -382,6 +386,12 @@ try {
     $script:operands = @($arguments | Select-Object -Skip 1)
     switch -CaseSensitive ($commandName) {
         { $_ -ceq '-h' -or $_ -ceq '--help' -or $_ -ceq 'help' } { Show-Usage; break }
+        'context' {
+            . (Join-Path $PSScriptRoot 'revision-check.ps1')
+            . (Join-Path $PSScriptRoot 'work-context.ps1')
+            Invoke-WorkContext ([string[]]$script:operands)
+            break
+        }
         'slug' {
             Require-Count 1 1 'slug requires one quoted title.'
             # Lowercase ASCII only, before replacing all non-ASCII runs with separators.

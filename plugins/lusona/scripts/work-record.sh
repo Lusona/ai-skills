@@ -403,6 +403,12 @@ command_name=$1
 shift
 case $command_name in
   -h|--help|help) usage ;;
+  context)
+    script_directory=.
+    [[ ${BASH_SOURCE[0]} != */* ]] || script_directory=${BASH_SOURCE[0]%/*}
+    source -- "$script_directory/work-context.sh"
+    context_main "$@"
+    ;;
   slug)
     [[ $# -eq 1 ]] || fail 'slug requires one quoted title'
     slug=$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9][^a-z0-9]*/-/g; s/^-//; s/-$//')

@@ -399,4 +399,68 @@ printf '# Plan 0042: Example\nCreated: 2026-09-10\nUpdated: 2026-09-10\n\nNo fin
 printf '# Plan 0042: Example\nCreated: 2026-09-10\nUpdated: 2026-09-12\n\nNo final newline' > "$scratch/no-newline-expected.md"
 bash "$helper" stamp-header "$scratch/no-newline.md" 2026-09-12 > /dev/null
 cmp "$scratch/no-newline.md" "$scratch/no-newline-expected.md"
+
+# Context selects queue items by story or services without writing project files.
+python3 - "$BASH" "$helper" "$scratch/context project" <<'PYTEST'
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+shell, helper, project_name = sys.argv[1:]
+context_environment = {**os.environ, "PATH": ""}
+project = Path(project_name)
+queue = project / "docs/lusona/work.md"
+queue.parent.mkdir(parents=True)
+classified = """## Active queue
+
+| Work | State | Next action | Completion condition |
+| --- | --- | --- | --- |
+| Orders | Ready | Visible | Check <!-- lusona:work {"id":"A","services":["訂單"],"needs":[]} --> |
+| Shared | Doing | Visible | Check <!-- lusona:work {"id":"B","services":["訂單","Shipping"],"needs":[]} --> |
+| Shipping | Review | Visible | Check <!-- lusona:work {"id":"C","services":["Shipping"],"needs":[]} --> |
+| Outside | Ready | OUTSIDE_CONTEXT_MARKER | Check <!-- lusona:work {"id":"D","services":["Billing"],"needs":[]} --> |
+"""
+queue.write_bytes(classified.encode("utf-8"))
+
+def context(code, selection, expected=None):
+    result = subprocess.run(
+        [shell, helper, "context", project_name, *selection],
+        capture_output=True, encoding="utf-8", check=False, env=context_environment,
+    )
+    assert result.returncode == code, (selection, code, result)
+    if code in (0, 2):
+        assert "OUTSIDE_CONTEXT_MARKER" not in result.stdout
+        assert "UNCLASSIFIED_CONTEXT_MARKER" not in result.stdout
+        payload = json.loads(result.stdout)
+        assert isinstance(payload["items"], list)
+        assert isinstance(payload["issues"], list)
+        assert bool(payload["issues"]) == (code == 2)
+        assert all(item["id"] != "D" for item in payload["items"])
+        if expected is not None:
+            assert [(item["id"], item["state"]) for item in payload["items"]] == expected
+
+def verify_project(content):
+    assert queue.read_bytes() == content.encode("utf-8")
+    assert sorted(path.relative_to(project).as_posix() for path in project.rglob("*")) == [
+        "docs", "docs/lusona", "docs/lusona/work.md",
+    ]
+
+context(0, ["story", "A"], [("A", "Ready")])
+context(0, ["story", "B", "service", "Shipping"], [("B", "Doing")])
+context(0, ["service", "訂單"], [("A", "Ready"), ("B", "Doing")])
+context(0, ["service", "訂單", "Shipping"], [("A", "Ready"), ("B", "Doing"), ("C", "Review")])
+verify_project(classified)
+incomplete = classified + "| Unknown | Ideas | UNCLASSIFIED_CONTEXT_MARKER | Check |\n"
+queue.write_bytes(incomplete.encode("utf-8"))
+context(2, ["service", "訂單"])
+context(1, ["service"])
+verify_project(incomplete)
+queue.write_text(classified.replace("訂單", r'Orders \"West\"'), encoding="utf-8")
+context(0, ["service", 'Orders "West"'], [("A", "Ready"), ("B", "Doing")])
+queue.write_text(classified.replace('"id":"A"', '"id":"7"'), encoding="utf-8")
+context(0, ["story", "7"], [("7", "Ready")])
+PYTEST
+
 printf 'Work-record behavioral checks passed.\n'

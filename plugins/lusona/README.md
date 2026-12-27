@@ -57,5 +57,7 @@ Skills link these templates for their output records.
 ## Record helper
 
 [work-record.sh](scripts/work-record.sh) (Bash) and [work-record.ps1](scripts/work-record.ps1)
-(PowerShell) create the work queue, dated specs, ADRs, notes and history files, and stamp record headers. The
+(PowerShell) create the work queue, dated specs, ADRs, notes and history files, and stamp record headers.
+The `context` command reads selected work in [Bash](scripts/work-context.sh)
+or [PowerShell](scripts/work-context.ps1) without another runtime. The
 [naming](references/naming.md) reference lists their commands.

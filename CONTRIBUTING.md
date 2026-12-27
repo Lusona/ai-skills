@@ -135,10 +135,23 @@ When Antigravity CLI is available, also run `agy plugin validate plugins/lusona 
 and validate the extracted plugin directory. Report native checks separately from live
 installation and invocation tests; package success does not establish host integration.
 
-For changes to the work-record helper, run its behavioral checks:
+For changes to the work-record helper, run its behavioral checks. Scoped lookup
+must work with an empty `PATH` after the caller starts Bash or PowerShell.
+With `pwsh` available, set `LUSONA_TEST_PWSH=1` for the Python suite to
+compare stdout, stderr and exit codes from both shells for every lookup.
 
 ```bash
 bash scripts/test-work-record.sh
+python3 -m unittest scripts.test_work_context
+```
+
+The two readers share a bundled Unicode table so host libraries and locales
+cannot change which IDs match. Only table maintenance needs Python with the
+matching Unicode database. Verify Unicode 17 with the command below.
+Omit `--check` to regenerate the table.
+
+```bash
+mise exec python@3.15 -- python3 scripts/sync_context_unicode.py --check
 ```
 
 Run the PowerShell helper's behavioral checks in Windows PowerShell 5.1 or PowerShell 7:
