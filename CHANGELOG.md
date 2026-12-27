@@ -7,6 +7,10 @@ time. The entries distinguish source updates from published releases.
 
 ## 3.4.0 — 2026-12-26
 
+- 2026-12-27 source update. Route feasibility questions to `investigate`
+  and keep routine checks with the task. Clarify when to select TDD,
+  establish a refactoring baseline, require a spec for coordinated writers
+  and commit late closeout records.
 - Let existing projects preview epic groupings in `setup` and apply only
   approved links and records. Repeat runs reuse earlier decisions and show
   missing links without duplicating goals or reopening completed work.

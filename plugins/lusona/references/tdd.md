@@ -4,11 +4,11 @@ Read when selecting, recording or applying a TDD level.
 
 ## Selection
 
-- Implementation requires a level selected explicitly by the user or a standing preference. There is no implicit default.
+- Use the user's explicit selection or standing preference. There is no implicit default.
 - A standing preference is recorded in the project's `docs/lusona/README.md` or in its agent instructions (`CLAUDE.md` or `AGENTS.md`).
 - Record the level and its source in the owning change record. When saving is prevented, state them in the reply.
-- While the level is unset, define and plan only. A request that states its intended behavior and scope needs no definition first.
-- When the level is unset, recommend a level and ask the user.
+- Without a selection, continue definition, planning and standalone review. Recommend a level and ask the user before implementation or refactoring.
+- A request that states its intended behavior and scope needs no definition first.
 - When the selected sequence is infeasible, obtain a revised level from the user before using another approach.
 - Do not change the selected level to fit an approach.
 

@@ -16,7 +16,7 @@ description: Resolve consequential technical decisions about boundaries, contrac
 
 **Records.** For scoped work, epics and revision reviews, read [files](../../references/files.md) before locating records and [naming](../../references/naming.md) before creating records, running helpers or checking reviews. Read [queue](../../references/queue.md) before using the queue or updating specs.
 
-**TDD.** Implementation requires explicit `none`, `targeted` or `strict`. Without a selection, only define and plan, recommend a level and ask the user to select. Read [TDD](../../references/tdd.md) before selecting or applying it.
+**TDD.** Implementation and refactoring require explicit `none`, `targeted` or `strict`. If the level is unset, recommend one and ask the user before starting either. Read [TDD](../../references/tdd.md) before selecting or applying it.
 
 **Questions.** Answer direct questions first. Ask through the native question tool when available, otherwise plain text, recommending an answer. State optional assumptions and continue.
 

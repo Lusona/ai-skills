@@ -16,7 +16,7 @@ description: Restructure implemented product code in bounded, behavior-preservin
 
 **Records.** For scoped work, epics and revision reviews, read [files](../../references/files.md) before locating records and [naming](../../references/naming.md) before creating records, running helpers or checking reviews. Read [queue](../../references/queue.md) before using the queue or updating specs.
 
-**TDD.** Implementation requires explicit `none`, `targeted` or `strict`. Without a selection, only define and plan, recommend a level and ask the user to select. Read [TDD](../../references/tdd.md) before selecting or applying it.
+**TDD.** Implementation and refactoring require explicit `none`, `targeted` or `strict`. If the level is unset, recommend one and ask the user before starting either. Read [TDD](../../references/tdd.md) before selecting or applying it.
 
 **Questions.** Answer direct questions first. Ask through the native question tool when available, otherwise plain text, recommending an answer. State optional assumptions and continue.
 
@@ -64,17 +64,15 @@ description: Restructure implemented product code in bounded, behavior-preservin
 
 ## Refactoring practices
 
-- Before selecting or applying TDD for the restructuring, writing a characterization test or changing an assertion, read [TDD](../../references/tdd.md). Start restructuring with passing checks and keep those checks passing.
-- Under `targeted` or `strict`, add missing coverage for the affected boundary first.
-- Under `none`, still verify the restructuring.
+- Before writing a characterization test or changing an assertion, read [TDD](../../references/tdd.md). Keep the baseline checks passing throughout the refactor.
 - Do not fix a discovered bug. Record it and propose [implement](../implement/SKILL.md) or [investigate](../investigate/SKILL.md).
 - Do not expand into adjacent modules. Do not audit code outside the bounded target for more structural problems.
 
 ## Increments and record
 
 1. Maintain the item's queue state under the [queue](../../references/queue.md) rules.
-2. Run the checks that exercise the affected path before the first edit. Record the baseline. Report pre-existing failures separately from regressions.
-3. When a pre-existing failure prevents verifying the affected behavior, resolve it before dependent edits, within authority.
+2. Run existing checks. Report pre-existing failures separately from regressions. Add required characterization tests against unchanged behavior.
+3. Before editing production code, record a passing baseline that exercises the affected path. If an existing defect prevents verification, pause dependent edits and propose separate investigation or repair.
 4. Change the code in reversible increments. Run focused regression checks after each increment. Record sequencing only when dependencies or recovery require it.
 5. Run assignments in parallel only when they are independent. Start dependent work after its prerequisites are verified.
 6. Before correcting or probing a failed check or review finding, read [corrections](../../references/corrections.md). Expected red in a test-first step is not a failure.
@@ -113,7 +111,7 @@ End every task reply with this form. Do not add this form or a follow-up action 
 Valid next actions for refactor:
 
 - The structural result is not reached and increments remain: continue the next increment, owner refactor. Do not stop to report.
-- A check failed or is missing: resolve it before dependent edits, owner refactor, naming the check.
+- A missing check or a regression from this refactor: name the check and resolve it before dependent edits, owner refactor.
 - TDD level unset: the user selects `none`, `targeted` or `strict`, with a recommended level.
 - Independent review required: [review](../review/SKILL.md) of the named diff with the behavior and interfaces to preserve, owner coordinator.
 - Human acceptance required: the user checks the named behavior; give concrete steps and expected results.

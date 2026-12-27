@@ -61,7 +61,7 @@ Choose the row that matches the observed need. The rows separate responsibilitie
 | Proposed intervention or alternatives to test | [experiment](../skills/experiment/SKILL.md) | Declared criteria, budget and stopping condition |
 | Defined work needs decomposition or execution, or behavior needs changing or a defect needs correcting | [implement](../skills/implement/SKILL.md) | The selected outcome, explicit TDD and authorization; a planning-only request stops before implementation |
 | Implementation needs review or verification | [review](../skills/review/SKILL.md) when independent review is required, otherwise name the missing check | The actual diff, intended behavior and evidence |
-| Authorized structural improvement preserving observable behavior | [refactor](../skills/refactor/SKILL.md) | The behavior and interfaces to preserve |
+| Authorized structural improvement preserving observable behavior | [refactor](../skills/refactor/SKILL.md) | Explicit TDD and the behavior and interfaces to preserve |
 | Obsolete or redundant documents or comments need cleanup | [purge](../skills/purge/SKILL.md) | Selected scope, current evidence and approval before cleanup |
 | Required acceptance or delivery remains | Name the exact action and owner | The recorded completion condition |
 | Requested scope complete | State completion; propose a follow-up that serves the agreed outcome, or state that none remains and why | Established goals and observed findings; follow-up authority stays separate |

@@ -16,7 +16,7 @@ description: Review a specified diff against intended behavior, repository stand
 
 **Records.** For scoped work, epics and revision reviews, read [files](../../references/files.md) before locating records and [naming](../../references/naming.md) before creating records, running helpers or checking reviews. Read [queue](../../references/queue.md) before using the queue or updating specs.
 
-**TDD.** Implementation requires explicit `none`, `targeted` or `strict`. Without a selection, only define and plan, recommend a level and ask the user to select. Read [TDD](../../references/tdd.md) before selecting or applying it.
+**TDD.** Implementation and refactoring require explicit `none`, `targeted` or `strict`. If the level is unset, recommend one and ask the user before starting either. Read [TDD](../../references/tdd.md) before selecting or applying it.
 
 **Questions.** Answer direct questions first. Ask through the native question tool when available, otherwise plain text, recommending an answer. State optional assumptions and continue.
 
@@ -49,6 +49,7 @@ description: Review a specified diff against intended behavior, repository stand
 ## Establish the scope and intended behavior
 
 - Read the acceptance criteria, TDD level, execution evidence and current handoff from the owning record. When no record exists, use the stated request.
+- In a standalone review, report any missing TDD evidence without asking the user to select a level.
 - Establish the diff: uncommitted changes, named commits, or a branch diff with an identified base. Include new files that belong to the change, not only tracked diffs.
 - State the scope used. When an ambiguous scope could include unrelated work, ask before reviewing.
 - Before using a linked visual reference, read [visuals](../../references/visuals.md).
