@@ -1,6 +1,6 @@
 # Delegation
 
-Read before dispatching an assignment and after each leaf result. Read before final handback, task completion or handoff with owned agents or background operations. Read when deciding whether independent review is required. Read as a leaf before returning a result.
+Read before dispatching an assignment. After each leaf result, read Assignment results, Evaluate results and Task lifecycle. Read Task lifecycle before final handback, task completion or handoff with owned agents or background operations. Read Independent review when deciding whether it applies. As a leaf, read the sections specified under Roles before returning a result.
 
 ## Roles
 
@@ -111,6 +111,8 @@ Return these fields, with `none` where a field does not apply:
 - An implementation with unmet required checks is not `complete`.
 
 ## Evaluate results
+
+When inputs to model routing, ownership or independent review change, reread the affected sections before continuing.
 
 1. Preserve each result and its recovery evidence.
 2. Inspect it against the assignment. Decide acceptance separately from the leaf's status.

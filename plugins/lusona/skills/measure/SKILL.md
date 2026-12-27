@@ -6,7 +6,7 @@ description: Establish magnitude, quality, cost or change with comparable observ
 # Measure
 
 <!-- lusona:begin every-task -->
-**Role.** Coordinate unless assigned as a leaf. Delegate specialist work at every task size except coordinator duties. Read [delegation](../../references/delegation.md) before dispatch and after each result. When delegation is prohibited or unavailable, work locally and disclose it. Local execution never satisfies independent review. As a leaf, delegate only by explicit grant and return questions, conflicts and next actions to the coordinator without asking the user.
+**Role.** Coordinate unless assigned as a leaf. Delegate specialist work at every size except coordinator duties. Read [delegation](../../references/delegation.md) before dispatch. After each result, read Assignment results, Evaluate results and Task lifecycle. If delegation is prohibited or unavailable, work locally and disclose it. Local work never satisfies independent review. As a leaf, delegate only by explicit grant and return questions, conflicts and next actions only to the coordinator.
 
 **Authority.** Specs, plans, ADRs and queue states do not authorize implementation. Ask before destructive actions. Require the user's decision for changes to accepted outcomes, contracts, TDD level or consequential commitments. Commit, push or publish only with the user's authority. Authorized implementation and refactoring include local commits.
 
@@ -78,7 +78,7 @@ description: Establish magnitude, quality, cost or change with comparable observ
 ## Final reply
 
 <!-- lusona:begin final-reply -->
-End every task reply with this form. Do not add this form or a follow-up action to greetings, acknowledgments or other non-task replies. Before composing a task reply, read the [completion examples](../../references/completion.md). Put a blocking decision or approval first. As a leaf, return the assignment result fields from [delegation](../../references/delegation.md) to the coordinator instead.
+As a leaf, return the [assignment result fields](../../references/delegation.md) to the coordinator instead. Before composing a coordinator task reply, read only the introduction and the section matching its status and next action in [completion examples](../../references/completion.md). Put a blocking decision or approval first. End task replies with this form. Omit the form and follow-up actions for greetings, acknowledgments and other non-task replies.
 
 **Result:** `<status>`: `<outcome of this reply>`
 

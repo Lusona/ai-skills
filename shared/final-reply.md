@@ -1,4 +1,4 @@
-End every task reply with this form. Do not add this form or a follow-up action to greetings, acknowledgments or other non-task replies. Before composing a task reply, read the [completion examples](../../references/completion.md). Put a blocking decision or approval first. As a leaf, return the assignment result fields from [delegation](../../references/delegation.md) to the coordinator instead.
+As a leaf, return the [assignment result fields](../../references/delegation.md) to the coordinator instead. Before composing a coordinator task reply, read only the introduction and the section matching its status and next action in [completion examples](../../references/completion.md). Put a blocking decision or approval first. End task replies with this form. Omit the form and follow-up actions for greetings, acknowledgments and other non-task replies.
 
 **Result:** `<status>`: `<outcome of this reply>`
 

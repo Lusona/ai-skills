@@ -7,6 +7,10 @@ time. The entries distinguish source updates from published releases.
 
 ## 3.4.0 — 2026-12-26
 
+- 2026-12-27 source update. Share record and objective change triggers.
+  Separate revision procedures from naming, select one reply example
+  and limit routine rereads after delegated work to three sections.
+  Remove the duplicate template catalog and the queue's skill column.
 - 2026-12-27 source update. Route feasibility questions to `investigate`
   and keep routine checks with the task. Clarify when to select TDD,
   establish a refactoring baseline, require a spec for coordinated writers

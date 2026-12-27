@@ -1,6 +1,6 @@
 # Completion examples
 
-Read before composing a task's final reply. The examples are hypothetical replies, not evidence that work occurred.
+Before composing a coordinator task reply, read this introduction and only the example matching the status and next action. Never cite hypothetical examples as evidence.
 
 ## Complete, no action remains
 
