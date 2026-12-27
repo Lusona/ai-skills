@@ -73,9 +73,9 @@ description: Establish magnitude, quality, cost or change with comparable observ
 1. Run the measurement within the declared scope and budget.
 2. Compare the observations with the reference and the difference that matters.
 3. When a result contradicts an accepted decision, apply the Decisions rule above.
-4. Before retaining material results, read [evidence](../../references/evidence.md). Write them from the sections of the [evidence template](../../templates/evidence.md.template) that the work has content for.
-5. Keep routine test logs with their task as verification evidence. Reuse an existing owning record; do not create a separate report for them.
-6. Record the result, reference and comparability, uncertainty and the supported decision in the owning record under [retention](../../references/retention.md). Before creating notes for it, read [naming](../../references/naming.md).
+4. Keep routine results and test logs with their task. Do not create a separate report for them.
+5. Before retaining material results, read [evidence](../../references/evidence.md). Use the [evidence template](../../templates/evidence.md.template) to record the method, observations, reference, comparability and uncertainty once.
+6. For material results, link the exact runs from the owning record under [retention](../../references/retention.md). Explain there how the results inform the decision. Before creating notes, read [naming](../../references/naming.md).
 
 ## Final reply
 

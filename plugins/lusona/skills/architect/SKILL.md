@@ -58,7 +58,7 @@ description: Resolve consequential technical decisions about boundaries, contrac
 - Before applying a follow-up request that changes the objective, read [revisions](../../references/revisions.md).
 - Before proposing a decision, read the domain skills available in the session that cover the task's technology or domain; report a missing required one.
 - Select technology guidance from repository instructions, installed versions and project references. Verify consequential version-sensitive claims against official documentation when available; otherwise state the uncertainty.
-- When a behavioral constraint the decision needs is missing, use [specify](../specify/SKILL.md). When behavior or feasibility is unknown, use [investigate](../investigate/SKILL.md).
+- For missing behavioral constraints, use [specify](../specify/SKILL.md). For unknown behavior or technical feasibility, use [investigate](../investigate/SKILL.md).
 
 ## Architecture practices
 
@@ -68,7 +68,7 @@ Apply each practice that matches the selected decision; do not run them all as a
 - Where more than one component can update the same state, specify the invariants: the conditions those updates must preserve.
 - For remote calls or asynchronous work, define behavior under partial failure, timeout, retry and duplicate delivery. Identify the operations that must be idempotent and where atomicity or consistency guarantees end.
 - For interface or schema changes, account for existing consumers and mixed-version operation. Identify migration order, recovery options and irreversible steps.
-- Base performance and availability choices on stated workloads or targets. When feasibility depends on unknown behavior, name a bounded experiment instead of assuming capacity.
+- Base performance and availability choices on stated workloads or targets. When capacity is unknown, state one bounded feasibility question.
 - Where the design crosses trust or deployment boundaries, identify authorization ownership, sensitive data handling and the signals needed to diagnose failures.
 - Before presenting a proposal, identify what a diagram would help the reader understand, compare or verify. Draw that diagram alongside the decision it explains. Choose its type, scope and detail to fit the question. Use multiple views when distinct concerns matter, such as ownership and recovery order. Before drawing diagrams or offering visual options, read [visuals](../../references/visuals.md).
 
@@ -113,7 +113,8 @@ Valid next actions for architect:
 
 - An intent or tradeoff question blocks the decision: that question, owner user, with a recommended answer.
 - An ADR is proposed: the user accepts, revises or rejects it, owner user.
-- Feasibility depends on unknown behavior: proposed [experiment](../experiment/SKILL.md) or [investigate](../investigate/SKILL.md) with the bounded question and the missing authority.
+- Technical feasibility unknown: [investigate](../investigate/SKILL.md) with one bounded question and any missing authority.
+- An intervention or alternatives to test: [experiment](../experiment/SKILL.md) with the hypothesis and any missing authority.
 - A behavioral constraint is missing: [specify](../specify/SKILL.md) for that constraint.
 - The decision is accepted and implementation is authorized: [implement](../implement/SKILL.md) of the increment that verifies it.
 - The decision is accepted and implementation is not authorized: the user authorizes [implement](../implement/SKILL.md), Authority: implementation not authorized.

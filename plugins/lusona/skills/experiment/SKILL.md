@@ -68,13 +68,14 @@ description: Test an intervention or compare alternatives in a bounded empirical
 
 ## Trial and record
 
-1. Before observing any result, save the declared design from the sections of the [evidence template](../../templates/evidence.md.template) that the work has content for. When saving is prohibited, declare the design in the conversation.
+1. Before observing results, declare the design using the [evidence template](../../templates/evidence.md.template). Save it with the task for routine trials or in the evidence record when a decision depends on the trial. If saving is prohibited, declare it in the conversation.
 2. Run the trial within the scope, budget and stopping condition.
 3. Evaluate every observation against the declared criteria, including unfavorable and null results, validity threats, uncertainty and costs.
 4. Conclude **adopt**, **reject**, **refine** or **inconclusive** for the tested approach and scope. State what the evidence supports and what remains untested.
 5. For refine, name the next hypothesis. For inconclusive, name the missing evidence or the limiting condition.
 6. When a result contradicts an accepted decision, apply the Decisions rule above.
-7. Before retaining the results, read [evidence](../../references/evidence.md). Record the design, runs, disposition and limits in the owning record under [retention](../../references/retention.md). Before creating notes for it, read [naming](../../references/naming.md).
+7. Before retaining the results, read [evidence](../../references/evidence.md). Keep routine results with the task. For material results, add the method, observations, disposition and limits to the evidence record once.
+8. For material results, link the exact runs from the owning record under [retention](../../references/retention.md). Explain the disposition there. Before creating notes, read [naming](../../references/naming.md).
 
 ## Final reply
 

@@ -33,7 +33,7 @@ Reuse the existing owning record. Without one, choose by this table.
 | --- | --- |
 | A change that requires a spec (next section) | Spec in `docs/lusona/specs/` and its queue row |
 | Direct implement or refactor work without a spec | `docs/lusona/notes/<change-slug>.md`, holding its agreement, decisions, TDD level and source, checks, evidence and handoff |
-| Investigation, measurement or experiment | Notes, plus evidence records in `docs/lusona/evidence/` |
+| Investigation, measurement or experiment | Notes for findings and decisions. Add an evidence record only when a decision relies on the results. |
 | Exploration decisions, open questions or findings without an owning record | `docs/lusona/notes/<change-slug>.md` |
 | Consequential architecture decision | ADR in `docs/lusona/adr/` |
 | Delegated assignment or handoff within one session | Notes or the owning record |
@@ -77,8 +77,8 @@ Reuse the existing owning record. Without one, choose by this table.
 - A new change record owns the accepted scope, acceptance criteria, TDD level, optional execution steps, verification evidence, and one current handoff that each update replaces.
 - For an existing spec or execution record, keep its established ownership.
 - Tasks reference acceptance criteria. They do not restate them.
-- Save routine verification evidence in the change record, with or without tasks.
-- Save new measurement and experiment records in `docs/lusona/evidence/`. Change records, notes and history link the exact runs they rely on.
+- Keep routine results in the owning record, with or without tasks.
+- Save new material evidence once in `docs/lusona/evidence/`. Link exact runs from the records that rely on them.
 - Leave existing evidence and notes in place. Do not migrate them to adopt a new layout.
 - Split a new record only for separate ownership, reuse or readability. Keep the links and one owner for each fact.
 - Keep the facts needed to resume, explain a decision, reproduce a result, or avoid repeating an investigation. Omit routine narration.
