@@ -137,9 +137,10 @@ class PackageTests(unittest.TestCase):
         resources = {(skill.parent / target.split('#')[0]).resolve()
                      for target in targets if '://' not in target}
         expected = {plugin / relative for relative in
-                    ('references/naming.md', 'references/workflow-guide.md',
+                    ('skills/setup/references/epic-adoption.md', 'references/epics.md',
+                     'references/queue.md', 'references/naming.md', 'references/workflow-guide.md',
                      'templates/agents-section.md.template', 'templates/work.md.template')}
-        self.assertTrue({path.resolve() for path in expected} <= resources)
+        self.assertEqual({path.resolve() for path in expected} - resources, set())
         # Setup creates the queue with the helper command; both shells must carry it.
         for helper in ('scripts/work-record.sh', 'scripts/work-record.ps1'):
             self.assertIn('init-queue', (plugin / helper).read_text(), helper)

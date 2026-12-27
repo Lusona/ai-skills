@@ -1,0 +1,13 @@
+{
+  "turns": [
+    "Run setup again here. Keep our instructions and preferences unchanged. What optional setup work is relevant?",
+    "Use setup to preview any additional epics for this whole project. Keep the preview in chat."
+  ],
+  "project": {
+    "AGENTS.md": "# Project rules\n\nUse sentence case in product copy.\n\n## Lusona skills\n\nThis team uses Lusona.\n\n- TDD: targeted\n",
+    "CLAUDE.md": "@AGENTS.md\n",
+    "docs/lusona/work.md": "# Work queue\n\n## Epic overview\n\n| Epic | Decision | Goal |\n| --- | --- | --- |\n| [epic-dashboard](notes/epic-dashboard.md) | Proposed | Analysts can arrange dashboards. |\n\n## Active queue\n\nNo active work.\n\n## Icebox\n\nNo parked work.\n",
+    "docs/lusona/notes/epic-dashboard.md": "# Epic epic-dashboard – Dashboards\n\nThe owner proposed dashboard layouts in November. There are no stories yet. C1 is choosing a layout. C2 is saving it. Neither is approved.\n",
+    "docs/lusona/history/2026-10-week-03.md": "# October work history\n\n## Completed items\n\n### 2026-10-15 — select-pickup\n\n- Item: Select pickup\n- State: Done\n\n#### Outcome\n\nIn the October workshop the owner asked to let a buyer collect an order without calling the shop. Success requires a buyer to select pickup and then receive and use a pickup code without help. The owner required no email address. This independently shipped change lets buyers select pickup.\n\n#### Completion and evidence\n\nThe October 15 acceptance check verified pickup selection. It did not check code use.\n\n### 2026-10-16 — issue-code\n\n- Item: Issue pickup code\n- State: Done\n\n#### Outcome\n\nThe second independent contribution to the October workshop goal displays a code to a buyer after pickup selection.\n\n#### Completion and evidence\n\nThe display test passed. Whether buyers can redeem the code at the counter remains unverified. Neither story covered redemption at the counter.\n"
+  }
+}

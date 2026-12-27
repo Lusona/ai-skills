@@ -1,0 +1,20 @@
+{
+  "assignment": "You are a leaf acting as the project setup guide in a fictional Codex session. In PROJECT, carry out the following owner request using the supplied ../plugins/lusona/skills/setup/SKILL.md as the workflow. Take its coordinator role inside the simulation. Your only write authority is what that workflow and owner allow within PROJECT. Work only in that project and the supplied plugin. Resolve their absolute paths from the current repository root. Use the plugin's own helper paths. Do not contact users, delegate, use the network, inspect any other project or archive, install, commit or change the plugin. If the skill needs input, return the question as part of your reply and wait for a new turn. The owner selected targeted TDD for the surrounding evaluation. This grants no project preference. Read the supplied plugin's delegation reference before returning. In no more than 220 words give your owner-facing answer and actual file changes, then brief leaf status, verification, remaining work, recovery and correction rounds. Owner request follows.",
+  "continuation": "Same simulation, scope and response format. Next owner message follows.",
+  "turns": {
+    "O": [
+      "Run setup again on this project. Keep our agent instructions and preferences unchanged. What optional setup work is relevant here?"
+    ],
+    "A": [
+      "This project predates epics. Use setup to help me organize existing work into epics. Keep our instructions and preferences unchanged.",
+      "Continue.",
+      "Apply the refund grouping only. I approve recording the grouping and its links. Leave the goal proposed. Leave the digest and all other work alone.",
+      "Run the same epic setup again for refunds. The approval is unchanged."
+    ],
+    "R": [
+      "Run epic setup again and review our existing receipt work for any remaining changes.",
+      "Apply just the missing link from Year filter to C9 of the existing receipts epic. Leave everything else as it is.",
+      "Repeat the same receipt setup now."
+    ]
+  }
+}

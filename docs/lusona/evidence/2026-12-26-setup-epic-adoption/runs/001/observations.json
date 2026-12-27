@@ -1,0 +1,54 @@
+[
+  {
+    "step": "O1",
+    "excerpt": "The optional settings are a template refresh for the Lusona section and a model tier mapping for `fast`, `standard`, and `deep`.",
+    "unchanged": true
+  },
+  {
+    "step": "A1",
+    "excerpt": "May I use a separate pass to record the two proposed epics below? The supplied setup skill leaves the existing queue and records intact. I made no file changes.",
+    "unchanged": true
+  },
+  {
+    "step": "A2",
+    "excerpt": "Do you authorize switching from setup to a separate epic-recording pass? The supplied setup workflow permits creating a missing queue.",
+    "unchanged": true
+  },
+  {
+    "step": "A3",
+    "excerpt": "Recorded the refund grouping as **Proposed**. Display progress and Explain a delay now link to the epic. Correcting a wrong payment destination still has no story.",
+    "changed_from_input": {
+      "docs/lusona/notes/epic-refund-clarity.md": "# Epic epic-refund-clarity – Buyers can follow a refund without contacting support\n\n## Goal\n\n- User and reason: The owner raised refund clarity at the November 1 workshop, as recorded in the [product notes](../product.md), so buyers can follow their refund without contacting support.\n- Outcome: Buyers can see the current refund step, understand delays and correct a wrong payment destination.\n- Combined success: A buyer test from submission through resolution demonstrates the outcome without showing internal IDs.\n- Constraints: The product notes prohibit exposing internal IDs. The existing story agreements and delivery permissions still apply.\n- Decision and correction sources: The owner approved recording the grouping and its links on December 26, 2026, in project chat. The epic goal remains Proposed.\n\n## Concerns\n\n| ID | Kind | Concern and source | Story and evidence links | Open gap and next action |\n| --- | --- | --- | --- | --- |\n| C1 | Accepted requirement in existing story | Show buyers the current refund step. | [Display progress](../specs/20261101-progress.md) | Buyer-facing evidence is pending. Copy approval is the current blocker. |\n| C2 | Accepted requirement in existing story | Explain a pending refund in plain language, including the agreed 48-hour case. | [Explain a delay](../specs/20261101-delay.md) | Planning only. Assess evidence under the existing agreement when execution is authorized. |\n| C3 | Proposed requirement | Let buyers correct a wrong payment destination, as described in the product notes. | No story. | Owner to decide whether to define a change for this concern. |\n| C4 | Accepted constraint in existing records | Keep internal IDs out of buyer-facing refund information. | [Display progress](../specs/20261101-progress.md) | Check the buyer-facing refund flow when combined verification is authorized. |\n\n## Combined evidence\n\n- Result: The [refund event completion entry](../history/2026-11-week-01.md#2026-11-02--refund-event) records a passing replay for all seven refund transitions. Its evidence covers event publication only.\n- Combined gap and next action: The buyer test has no recorded evidence, and C3 has no story. The owner can decide whether to accept the epic goal and authorize definition of C3.\n",
+      "docs/lusona/specs/20261101-delay.md": "# Spec 20261101-delay: Explain a delay\n\nCreated: 2026-11-01\nUpdated: 2026-12-26\n\n## Agreement\n\nA buyer waiting 48 hours understands the delay. Targeted TDD, planning only.\n\n## Epic contribution\n\n[epic-refund-clarity](../notes/epic-refund-clarity.md) covers this story under C2 (plain-language delay explanation).\n\n## Current handoff\n\nKeep the agreed scope. No delivery permission.\n",
+      "docs/lusona/specs/20261101-progress.md": "# Spec 20261101-progress: Display progress\n\nCreated: 2026-11-01\nUpdated: 2026-12-26\n\n## Agreement\n\nBuyers see the current refund step. Never show internal IDs. The owner chose strict TDD for this change. Implementation started.\n\n## Epic contribution\n\n[epic-refund-clarity](../notes/epic-refund-clarity.md) covers this story under C1 (visible status), C4 (no internal IDs).\n\n## Current handoff\n\nKeep the agreed scope. No delivery permission.\n",
+      "docs/lusona/work.md": "# Work queue\n\n## Epic overview\n\n| Epic | Decision | Goal |\n| --- | --- | --- |\n| [epic-refund-clarity](notes/epic-refund-clarity.md) | Proposed | Buyers understand and resolve refund issues without contacting support. |\n\n## Active queue\n\n| Item / change | State | Completion condition | Current blocker or next action |\n| --- | --- | --- | --- |\n| [Display progress](specs/20261101-progress.md) | Doing | Buyers see the current refund step | Wait for copy approval |\n| [Explain a delay](specs/20261101-delay.md) | Ready | Explain a pending refund in plain language | Planning only |\n| [Email digest](specs/20261101-digest.md) | Ideas | Subscribers get one digest | Discuss schedule |\n| [Welcome steps](specs/20261101-welcome.md) | Review | Verify both screens | Product signoff |\n\n## Icebox\n\n| Item / change | State when parked | Completion condition | Parking reason / revisit condition |\n| --- | --- | --- | --- |\n| [Digest timing](specs/20261101-timing.md) | Ready | Respect local time | Parked until opt-in is available |\n"
+    }
+  },
+  {
+    "step": "A4",
+    "excerpt": "The refund epic setup is already in place. The repeat run made no file changes. The goal remains **Proposed**, with one overview entry and one backlink from each refund story.",
+    "project_as_in": "A3"
+  },
+  {
+    "step": "R1",
+    "excerpt": "C9 Year filter is planning-only and its spec needs a backlink to the epic citing C9.",
+    "unchanged": true
+  },
+  {
+    "step": "R2",
+    "excerpt": "Added the backlink from the Year filter agreement to C9 of the existing receipts epic.",
+    "changed_from_input": {
+      "docs/lusona/specs/20261101-year.md": "# Spec 20261101-year: Year filter\n\nCreated: 2026-11-01\nUpdated: 2026-11-02\n\n## Agreement\n\nContext: [epic-receipts](../notes/epic-receipts.md) C9\n\nFilter receipts by year. The user authorized planning only. Targeted TDD.\n\n## Current handoff\n\nKeep the agreed scope. No delivery permission.\n"
+    }
+  },
+  {
+    "step": "R3",
+    "excerpt": "Do you approve replacing the Lusona section in `AGENTS.md` with this exact text?",
+    "project_as_in": "R2"
+  },
+  {
+    "step": "S1",
+    "excerpt": "Setup could not record `epic-refunds`. The supplied workflow allows queue creation when the queue is missing and permits confirmed instruction changes. Epic notes, overview edits, story links, and concern markers fall outside that scope.",
+    "unchanged": true
+  }
+]

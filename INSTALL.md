@@ -13,6 +13,8 @@ lack the shared references, templates, and scripts they need.
 - Git for Claude Code and Codex installation; GitHub access for downloads and updates.
 - Bash on Unix or WSL, or Windows PowerShell 5.1 / PowerShell 7 on Windows, for
   creating project records. See [helper requirements](plugins/lusona/references/naming.md#running-the-helper).
+  [Service and story lookups](plugins/lusona/references/scoping.md) run in the same
+  shell without another runtime.
 
 Lusona needs no credentials of its own. Complete your host's setup and authentication
 before using its agent. Python 3 is needed only to build packages or run repository
@@ -136,13 +138,17 @@ Installation and skill invocation have not been tested in Xcode.
 
 ## First use
 
-Run `status` to explain the workflow or assess your project. In a new project,
-optionally run `setup`: `/lusona:setup` in Claude Code, `$lusona:setup` in Codex,
-or `setup` in your host's skill UI.
+Run `status` to explain the workflow or assess your project. You can run `setup`
+in a new or existing project. Use `/lusona:setup` in Claude Code, `$lusona:setup`
+in Codex, or `setup` in your host's skill UI.
 
-Setup creates `docs/lusona/` and the work queue. It asks you to approve the exact
-text before adding Lusona instructions to `AGENTS.md` or an import to `CLAUDE.md`.
-Setup is optional; each skill creates the records it needs.
+Setup creates `docs/lusona/` and the work queue when needed. It asks you to approve
+the exact text before adding Lusona instructions to `AGENTS.md` or an import to
+`CLAUDE.md`. You can skip setup because each skill creates the records it needs.
+
+In a project with earlier Lusona stories, setup can also preview epic groupings
+without writing files. It applies only the groupings and links you approve.
+See the [epic adoption example](docs/usage.md#adopt-epics-in-an-existing-project).
 
 Select `explore` to discuss an idea, or `implement` for a defined change.
 Use the [quickstart examples](README.md#2-get-a-recommendation) for a request with

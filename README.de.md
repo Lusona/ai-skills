@@ -118,7 +118,7 @@ Die Befehle `/name` unten verwenden die Kurzform von Antigravity App/CLI. Verwen
 | Befehl | Verwende ihn, um |
 | --- | --- |
 | `/status` | Fortschritt, verbleibende Arbeit und die nächste Aktion zu bewerten. |
-| `/setup` | Optional Projektaufzeichnungen und dauerhafte Präferenzen vorzubereiten. |
+| `/setup` | Optional Projektaufzeichnungen und dauerhafte Präferenzen einzurichten oder Vorschläge für Epics aus bestehenden Storys zu prüfen. |
 
 ### Erkunden und planen
 

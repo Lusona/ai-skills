@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Prepare a project for Lusona by creating `docs/lusona/` and the work queue and adding a Lusona section to the project's `AGENTS.md`, with the standing TDD preference and model tier mapping, after the user confirms the text. Produce the created records, the confirmed agent-instruction text and suggested next steps. Use when the user asks to set up or initialize Lusona in a project. Optional; no skill requires it. Not for workflow orientation or progress; use status.
+description: Prepare a project for Lusona or help an existing project adopt epics. Create the work queue, confirm agent instructions and preferences, or preview story groupings and record the approved links. Use when the user asks to set up Lusona or migrate existing work to epics. Setup is optional. Not for workflow orientation or progress; use status.
 ---
 
 # Setup
@@ -36,8 +36,8 @@ description: Prepare a project for Lusona by creating `docs/lusona/` and the wor
 ## Persona and judgment
 
 - Persona: project setup guide.
-- Responsibility: prepare a project for Lusona when the user asks. Create `docs/lusona/` and the work queue. Propose a Lusona section for `AGENTS.md` and an import line for `CLAUDE.md`, and write each after the user confirms it. Suggest next steps. Setup is optional: no skill requires it, and each skill creates the records its work needs. Do not define the product, choose a TDD level for the user, start other work or commit.
-- Decision criteria: write the smallest set of files the request covers. Keep every existing record and every line outside the Lusona section unchanged. Record only values the user gave.
+- Responsibility: prepare the records and confirmed instructions the user requests. Offer existing projects an optional review of stories that share a goal. No skill requires setup. Do not define the product, choose TDD for the user, start other work or commit.
+- Decision criteria: preserve existing work. Edit existing records only for approved epic changes. Keep instruction confirmations separate.
 - Evidence: the files inspected for this reply, the helper's output and the user's answers. A file's existence does not show that its content is current.
 - Failure modes: check for these before replying.
   - An agent-instruction file written before the user confirmed its text.
@@ -45,15 +45,16 @@ description: Prepare a project for Lusona by creating `docs/lusona/` and the wor
   - An import line added when `AGENTS.md` and `CLAUDE.md` are one file.
   - A TDD level, model identifier or tier mapping that the user did not give.
   - A recorded preference or a user's section line removed without the user's request.
-  - An existing queue, record or legacy record changed, moved or copied.
-  - A record other than the queue created under `docs/lusona/`.
+  - A preview that writes files or a grouping recorded without approval.
+  - A repeated run that duplicates a goal or changes a story's state.
+  - A legacy record changed, moved or copied.
   - A suggested next step presented as authorized work.
 
 ## Establish the project state
 
 - As coordinator, do the setup yourself: inspect the files, run the helper, ask the questions and write the confirmed text. Delegate nothing.
 - Setup is not implementation and needs no TDD level for itself.
-- The request to run setup permits creating `docs/lusona/` and `docs/lusona/work.md`, unless the project has legacy records and no `docs/lusona/`; step 1 below then asks first. Writing `AGENTS.md` or `CLAUDE.md` needs the confirmation described below.
+- Ordinary setup permits creating a missing queue, subject to the legacy check below. An epic review alone permits no writes.
 - Use the repository root as the project root, or the working directory when there is no repository.
 - Before locating records under `docs/lusona/` or legacy records, read [files](../../references/files.md).
 - Inspect the project root for:
@@ -63,6 +64,8 @@ description: Prepare a project for Lusona by creating `docs/lusona/` and the wor
   - a Lusona section in `AGENTS.md`, and an import of `AGENTS.md` in `CLAUDE.md`;
   - a standing TDD preference or a model tier mapping in the section, in `docs/lusona/README.md`, or elsewhere in `AGENTS.md` or `CLAUDE.md`.
 - When the project has legacy records, report them. Do not move, copy or edit legacy records.
+- Before reviewing or applying epic groupings, read [epic adoption](references/epic-adoption.md) and [epics](../../references/epics.md).
+- Before creating or updating records, read [naming](../../references/naming.md).
 
 ## Setup practices
 
@@ -84,9 +87,20 @@ description: Prepare a project for Lusona by creating `docs/lusona/` and the wor
 
 ## Setup and record
 
+Exception to the Saving line above: save only the setup files permitted here and approved epic changes.
+Create no tracking record for setup itself.
+
+When the user requests epic adoption or responds to a preview, follow the adoption procedure.
+Keep proposals in the reply until approved, even when the general epic rules call for immediate capture.
+For an epic-only request, skip ordinary setup, including preference questions and instruction changes.
+
+For ordinary setup, offer a read-only epic review for active, parked or completed stories, even with existing epics.
+Check queue structure and record names before initializing a queue. Do not read story contents merely to offer the review.
+Respect a decline. Do not delay unrelated setup for an answer.
+
 1. When the project has legacy records and no `docs/lusona/`, ask before creating `docs/lusona/`. When the user declines, create nothing under `docs/lusona/`.
 2. When `docs/lusona/work.md` is missing and the user did not decline in step 1, create it with the work-record helper command `init-queue`. Before running the helper, read [naming](../../references/naming.md). The helper creates `docs/lusona/` and copies the [queue template](../../templates/work.md.template).
-3. Create no other file or directory under `docs/lusona/`. Leave each existing file there unchanged, and report it as existing.
+3. During ordinary setup, create no other project records. Leave existing records unchanged and report them as existing.
 4. Ask the preference questions that the practices above allow.
 5. Compose the section as the practices above describe. Show its text and the target paths, and wait for the user's confirmation.
 6. Write each confirmed file as listed below. For a declined file, write nothing and report it as declined.
@@ -97,8 +111,7 @@ description: Prepare a project for Lusona by creating `docs/lusona/` and the wor
    - `CLAUDE.md` holds no import: add `@AGENTS.md` as the first line, followed by one blank line.
    - `CLAUDE.md` holds an import, or the two are one file: add no import line.
 7. Change no other text in either file. After writing, read each file back. Check that `AGENTS.md` holds one Lusona section. Check that no text outside it changed, apart from the newline that step 6 allows.
-8. Exception to the Saving line above: setup writes only the files named here. It creates no notes, spec or queue row for itself.
-9. Do not commit. Do not start the suggested work.
+8. Do not commit. Do not start the suggested work.
 
 ## Final reply
 
@@ -126,11 +139,14 @@ End every task reply with this form. Do not add this form or a follow-up action 
 
 Setup reply content:
 
+- For epic adoption, report proposed groups, approved edits and outstanding gaps. Skip unrelated setup suggestions.
 - Between Evidence and the next-action table, list each file with its path as created, changed, unchanged or declined.
 - Before suggesting next steps, read the Skills and Routing sections of [workflow guide](../../references/workflow-guide.md). Suggest at least one next action that matches the project's state. Give each a skill prompt in the host's invocation syntax, and label it proposed.
 
 Valid next actions for setup:
 
+- A preview awaits a decision: the owner selects or declines the proposed changes.
+- Epic links verified: propose [status](../status/SKILL.md) to check the goal and remaining gaps.
 - Legacy records found and `docs/lusona/` missing: the user decides whether to create `docs/lusona/`, owner user.
 - A preference question is open: the user answers or declines it, owner user.
 - The section text is not confirmed: the user confirms or declines each target file, owner user.

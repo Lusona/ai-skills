@@ -27,10 +27,40 @@ Invoke the skill in your host, then state what you need:
 
 ## Optional setup
 
-Run **setup** if you want to prepare project records and standing preferences. It creates
-`docs/lusona/` and the work queue, asks for optional TDD and model tier preferences, and proposes
-agent instructions. It writes those instructions only after you confirm the exact text.
-Setup is optional; every skill creates the records its work needs.
+Run **setup** in a new or existing project to prepare project records and standing preferences.
+It creates `docs/lusona/` and the work queue when needed, asks for optional TDD and model tier
+preferences, and writes agent instructions only after you confirm the exact text.
+Every skill creates the records its work needs, so you can skip setup.
+
+### Adopt epics in an existing project
+
+**Setup** can find stories that contribute to a shared goal, even if you already use
+epics or all the stories have closed. The read-only preview shows the evidence for
+each grouping, missing evidence, concerns without a story, and uncertain matches.
+Ask for epic adoption alone to skip project setup and preference questions.
+
+```text
+$lusona:setup
+Preview epic groupings for our existing stories. Include completed work and
+show where the evidence is missing. Keep the preview in chat.
+```
+
+After reviewing the preview, name the subset you want to apply. This reply selects
+Checkout receipts from the proposed groupings.
+
+```text
+Apply only the proposed grouping for Checkout receipts. Keep its goal proposed.
+```
+
+Adoption applies only the epic notes, overview entries, and story links you approve. Setup
+reuses existing epics and parent agreements, uses the existing filenames and story IDs, and
+links to completed stories from the epic without editing history. Only open stories
+receive backlinks. Accepting a goal or requirement takes a separate decision.
+Service classification is optional and separate.
+
+Run **status** to review goal decisions, story contributions, and gaps. If setup was
+interrupted, run it again to finish the approved changes. Setup checks the current
+records, skips completed edits, and asks before applying a new or changed proposal.
 
 ## Choose a skill
 
@@ -42,7 +72,7 @@ authorized change with clear behavior and scope can go directly to **implement**
 
 | Skill | Use when | Output |
 | --- | --- | --- |
-| [setup](../plugins/lusona/skills/setup/SKILL.md) | You want to prepare a project for Lusona | Project records and agent instructions |
+| [setup](../plugins/lusona/skills/setup/SKILL.md) | You want to prepare a project for Lusona or review epics for existing stories | Project records and agent instructions, or an epic preview and any approved updates |
 | [status](../plugins/lusona/skills/status/SKILL.md) | You need progress, remaining work, or a place to resume | Assessment and next action |
 | [explore](../plugins/lusona/skills/explore/SKILL.md) | You want to compare directions or options before choosing | Clearer understanding or recommendation |
 | [frame-product](../plugins/lusona/skills/frame-product/SKILL.md) | A product's audience, problem, vision, or boundaries need definition | Product brief |

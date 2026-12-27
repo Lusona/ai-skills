@@ -117,7 +117,7 @@ Los comandos `/name` de abajo usan la forma abreviada de Antigravity App/CLI. En
 | Comando | Úsalo para |
 | --- | --- |
 | `/status` | Evaluar el progreso, el trabajo pendiente y la siguiente acción. |
-| `/setup` | Preparar, de forma opcional, los registros del proyecto y las preferencias permanentes. |
+| `/setup` | Preparar, de forma opcional, los registros del proyecto y las preferencias permanentes, o revisar propuestas de épicas para historias existentes. |
 
 ### Explorar y planificar
 

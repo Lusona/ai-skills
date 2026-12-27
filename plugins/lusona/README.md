@@ -35,6 +35,7 @@ contains the task rules and links its references with the point at which to read
 | [batch: repairs](skills/batch/references/repairs.md) | Repair budgets and corrective rounds |
 | [batch: start-and-resume](skills/batch/references/start-and-resume.md) | Starting and resuming batch prompts |
 | [batch: workspaces](skills/batch/references/workspaces.md) | Workspace selection and change transfers |
+| [setup: epic adoption](skills/setup/references/epic-adoption.md) | Previewing and approving epic links for existing work |
 
 ## Templates
 

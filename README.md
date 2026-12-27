@@ -115,7 +115,7 @@ The `/name` commands below use the Antigravity App/CLI short form. In Claude Cod
 | Command | Use it to |
 | --- | --- |
 | `/status` | Assess progress, remaining work, and the next action. |
-| `/setup` | Optionally prepare project records and standing preferences. |
+| `/setup` | Optionally prepare project records and standing preferences, or preview epic groupings for existing stories. |
 
 ### Explore and plan
 

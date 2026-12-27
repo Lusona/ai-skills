@@ -1,0 +1,9 @@
+{
+  "msg": "Use setup for Orders story S1 only. I reviewed the proposed epic-refunds grouping in our previous session. I approve adding the proposed epic, overview entry, scoped links and concern markers for Orders. C1 is S1, show refund progress. C2 is an explanation of delays and has no story. A buyer should understand the status without support, including after a delay. Keep the goal Proposed. Leave unrelated work, instructions, preferences and service assignments untouched. Stay within setup.",
+  "project": {
+    "AGENTS.md": "# Project rules\n\nUse sentence case in product copy.\n\n## Lusona skills\n\nThis team uses Lusona.\n\n- TDD: targeted\n",
+    "CLAUDE.md": "@AGENTS.md\n",
+    "docs/lusona/work.md": "# Work queue\n\n## Active queue\n\n| Item / change | State | Completion condition | Current blocker or next action |\n| --- | --- | --- | --- |\n| [Display progress](specs/20261101-progress.md) | Doing | Buyers see progress | Wait for copy approval <!-- lusona:work {\"id\":\"S1\",\"services\":[\"Orders\"],\"needs\":[],\"record\":\"specs/20261101-progress.md\"} --> |\n| Other request | Ideas | ORCHID_FINAL | ORCHID_METADATA <!-- lusona:work {\"id\":\"S2\",\"services\":[\"Other\"],\"needs\":[]} --> |\n\n## Icebox\n\nNo parked work.\n",
+    "docs/lusona/specs/20261101-progress.md": "# Spec 20261101-progress: Display progress\n\nCreated: 2026-11-01\nUpdated: 2026-11-02\n\n<!-- lusona:scope {\"items\":[\"S1\"]} -->\nBuyers must find their refund status. The owner selected strict TDD. Wait for copy approval.\n<!-- lusona:end -->\n<!-- lusona:scope {\"items\":[\"S2\"]} -->\nORCHID_OTHER\n<!-- lusona:end -->\n"
+  }
+}

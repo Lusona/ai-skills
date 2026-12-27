@@ -1,7 +1,7 @@
 # Spec 20261112-add-setup-skill: Add a setup skill
 
 Created: 2026-11-12
-Updated: 2026-11-13
+Updated: 2026-12-26
 
 Kind: feature
 Work item: [Historical completion](../history/2026-11-week-02.md#2026-11-12--add-setup-skill)
@@ -71,8 +71,10 @@ Context: none; no issue or ticket was supplied
 - [x] AC2: In a project without `docs/lusona/`, setup creates `docs/lusona/` and a
   `docs/lusona/work.md` whose content equals the bundled queue template. It creates no other
   file under `docs/lusona/` (A4, A6).
+  Revised in part on 2026-12-26 for owner-approved epic adoption only. See the decision below.
 - [x] AC3: When `docs/lusona/work.md` or other files under `docs/lusona/` exist before setup
   runs, each stays byte-identical, and setup reports them as existing.
+  Revised in part on 2026-12-26 for owner-approved epic adoption only. See the decision below.
 - [x] AC4: Before it writes `AGENTS.md` or `CLAUDE.md`, setup shows the exact text and the
   target paths and waits for the user's confirmation. When the user declines, setup writes
   neither file and reports that. The AC2 result is the same in both cases (A6).
@@ -120,6 +122,7 @@ Context: none; no issue or ticket was supplied
 - [x] AC8: A second setup run in the same project adds no second Lusona section and no second
   reference. A preference value the user changed replaces the old value inside the section.
   `docs/lusona/work.md` stays byte-identical.
+  The same 2026-12-26 exception applies only to approved epic changes still missing.
 - [x] AC9: Setup's final reply lists the created, changed, unchanged and declined files. It
   names at least one next action from the workflow guide Routing, with its skill prompt in the
   host's invocation syntax. The reply authorizes no work, and setup makes no commit.
@@ -141,6 +144,24 @@ Context: none; no issue or ticket was supplied
   creates no project documents, that setup is optional and that no skill requires it.
 
 ### Decisions and uncertainty
+
+**2026-12-26, user in project chat. Revised in part for optional epic adoption.**
+The original scope and exclusions, AC2, AC3, AC8 and A4 protected existing work
+and limited project records to the initial queue. Those rules remain in effect for
+ordinary setup. An epic review writes nothing. The owner may approve specific epic
+notes, queue entries and story links, including creating a missing queue for them.
+A repeated run adds only missing changes covered by current approval.
+
+The ordinary setup instructions in AC4–AC7, D5, A5 and A6 apply only when the owner
+requests that work. Epic adoption alone skips preference questions and instruction
+proposals and grants no permission to initialize records. AC12 and A8 still require
+permission to create the record directory in a legacy-only project. Preserve legacy
+files, all unrelated work and the separate confirmations. All other terms survive.
+
+```
+docs/lusona/specs/20261226-setup-epic-adoption.md
+docs/lusona/notes/setup-epic-adoption.json
+```
 
 Accepted decisions. Source for each, unless stated: user, 2026-11-12, native question tool.
 
@@ -410,6 +431,7 @@ the D4 trigger part of A8 on the same day.
 - A4: Setup creates only `docs/lusona/` and `docs/lusona/work.md` from the bundled queue
   template. It creates no `README.md`, `product.md`, `specs/` or other record. Standing
   preferences go in the `AGENTS.md` section only.
+  The 2026-12-26 decision revises the record limit only for approved epic adoption.
 - A5: Setup asks for the standing TDD preference and the model tier mapping. Each is optional.
   A declined item is left out of the section. Setup records no value the user did not give.
 - A6: Invoking setup authorizes the creation of `docs/lusona/` and `work.md`. The D5
@@ -1199,6 +1221,9 @@ Questions.
   - Audit item K5 (the version changes only on the user's request): met by D40.
 
 ## Current handoff
+
+The 2026-12-26 partial revision above applies to epic adoption. This earlier handoff
+records the original work.
 
 - Authorized work: implementation of this spec (D7) and the five corrections of D14. Source:
   user, 2026-11-12, chat, and 2026-11-13, native question tool. Commits are not authorized:
