@@ -38,6 +38,7 @@ Supply context this way:
 - Reuse unchanged instructions across skills and assignments. Supply missing or changed text when the role, operation or source changes.
 - Do not assume a leaf has the text because the plugin is installed or an anchor link exists. Another leaf reading it does not establish that this leaf has the text.
 - Give bounded context instead of full history. Keep accepted intent, constraints, evidence, correction counts and recovery inputs.
+- For scoped work, give the selection, filtered excerpts and prerequisite effects. Include the linked epic's goal, contribution and gaps affecting the assignment.
 - Include only the procedures that apply to the assignment.
 
 ## Model routing

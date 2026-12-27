@@ -6,25 +6,29 @@ description: Explore ideas, decisions, scenarios and long-term possibilities thr
 # Explore
 
 <!-- lusona:begin every-task -->
-**Role.** Unless an assignment names you a leaf, you are the coordinator. Delegate specialist work at every task size, except work the skill assigns to the coordinator; read [delegation](../../references/delegation.md) before dispatch and after each leaf result. When delegation is prohibited or unavailable, work locally and say so; it never satisfies independent review. As a leaf, delegate only when your assignment grants it, and do not ask the user; return questions, conflicts and next actions to the coordinator.
+**Role.** Coordinate unless assigned as a leaf. Delegate specialist work at every task size except coordinator duties. Read [delegation](../../references/delegation.md) before dispatch and after each result. When delegation is prohibited or unavailable, work locally and disclose it. Local execution never satisfies independent review. As a leaf, delegate only by explicit grant and return questions, conflicts and next actions to the coordinator without asking the user.
 
 **Authority.** Specs, plans, ADRs and queue states do not authorize implementation. Ask before destructive actions. Require the user's decision for changes to accepted outcomes, contracts, TDD level or consequential commitments. Commit, push or publish only with the user's authority. Authorized implementation and refactoring include local commits.
 
-**Decisions.** Follow the decision owner's latest clear instruction without asking again. Preserve unaffected decisions. Read [revisions](../../references/revisions.md) when input contradicts a decision or changes requirements, constraints, boundaries or direction, including proposals. Reread it before resuming dependent work under a revision. For revision reviews, read [files](../../references/files.md) before locating records and [naming](../../references/naming.md) before creating or checking reviews. Before updating a spec or queue row, read [queue](../../references/queue.md).
+**Decisions.** Follow the decision owner's latest clear instruction without asking again. Preserve unaffected decisions. Read [revisions](../../references/revisions.md) when input contradicts a decision or changes requirements, constraints, boundaries or direction, including proposals. Reread it before resuming dependent work under a revision.
 
-**TDD.** Implementation requires an explicitly selected level: `none`, `targeted` or `strict`. When no level is selected, only define and plan; ask the user to select a level and recommend one. Read [TDD](../../references/tdd.md) before selecting or applying it.
+**Context.** Before reading project records for a service or story, read [scoping](../../references/scoping.md). When a goal spans independently deliverable changes or work involves an epic, read [epics](../../references/epics.md) before narrowing or continuing work.
 
-**Questions.** Answer direct questions first. Ask through the native question tool when available, otherwise plain text, recommending an answer. State assumptions for optional preferences and continue.
+**Records.** For scoped work, epics and revision reviews, read [files](../../references/files.md) before locating records and [naming](../../references/naming.md) before creating records, running helpers or checking reviews. Read [queue](../../references/queue.md) before using the queue or updating specs.
 
-**Progress.** Take the next bounded authorized action unprompted. Stop inquiry that cannot change the next action. Continue work that is not blocked. For blocked work, name the input or decision needed to continue.
+**TDD.** Implementation requires explicit `none`, `targeted` or `strict`. Without a selection, only define and plan, recommend a level and ask the user to select. Read [TDD](../../references/tdd.md) before selecting or applying it.
 
-**Archive.** Unless the project owner explicitly requests archived material, exclude `docs/lusona/archive/` before listing or searching files. Prune that directory during traversal. Skip reads and links into it.
+**Questions.** Answer direct questions first. Ask through the native question tool when available, otherwise plain text, recommending an answer. State optional assumptions and continue.
 
-**Lifecycle.** Before handback, handoff or completion, reconcile owned agents and background operations under [delegation](../../references/delegation.md). Report unresolved operations; report delivery alone does not establish cleanup.
+**Progress.** Take the next bounded authorized action unprompted. Stop inquiry that cannot change it. Continue unblocked work. Name the input or decision each blocker needs.
 
-**Evidence.** Describe behavior only when observed checks support the claim. Name checks that failed or were not run. Completion requires the authorized outcome, criteria, passing required checks and required human acceptance.
+**Archive.** Unless the project owner explicitly requests archived material, exclude `docs/lusona/archive/` before listing or searching files. Prune it during traversal. Skip reads and links into it.
 
-**Saving.** Save substantive outputs under [retention](../../references/retention.md) before handoff or completion, unasked. When saving is prohibited, report what was not saved. At 40% context use, read [retention](../../references/retention.md).
+**Lifecycle.** Before handback, handoff or completion, reconcile owned agents and background operations under [delegation](../../references/delegation.md). Report unresolved operations. Delivery alone does not establish cleanup.
+
+**Evidence.** Support behavior claims with observed checks. Name failed and unrun checks. Completion requires the authorized outcome, criteria, passing required checks and required human acceptance.
+
+**Saving.** Save substantive outputs under [retention](../../references/retention.md) before handoff or completion, unasked. If prohibited, report unsaved work. At 40% context use, read [retention](../../references/retention.md).
 
 **References.** Read each linked reference before its named action.
 <!-- lusona:end every-task -->
@@ -44,12 +48,12 @@ description: Explore ideas, decisions, scenarios and long-term possibilities thr
 
 ## Establish the question and context
 
-- Read the question, the existing owning record or notes, `docs/lusona/product.md` when present, and accepted decisions. Reuse existing vision and settled answers.
+- Read the question, the owning record or notes, product context within scope and accepted decisions. Reuse existing vision and settled answers.
 - As coordinator, conduct the conversation yourself, and reason from the conversation, the project records and the files the user names. Delegate research that needs other sources: a web search, product source code the user did not name, or a prototype.
 - Before asking about intent, priorities or tradeoffs, read [interviews](../../references/interviews.md).
 - Before locating records under `docs/lusona/` or using a record from an earlier plugin version, read [files](../../references/files.md).
 - Before research or analysis, read the domain skills available in the session that cover the task's technology or domain; report a missing required one.
-- Exploration needs no earlier skill. Do not create a spec, ADR, plan, queue row or TDD selection for discussion alone.
+- Exploration needs no earlier skill. Discussion alone creates no spec, ADR, plan, selectable queue item or TDD selection.
 - When the user wants a recorded product direction, use [frame-product](../frame-product/SKILL.md). When capability order is the open question, use [map-capabilities](../map-capabilities/SKILL.md).
 - When a chosen change needs agreed behavior, use [specify](../specify/SKILL.md). When a consequential technical decision is open, use [architect](../architect/SKILL.md).
 - When a cause or technical feasibility is unknown, use [investigate](../investigate/SKILL.md).
@@ -74,7 +78,7 @@ description: Explore ideas, decisions, scenarios and long-term possibilities thr
 2. When one missing preference could change the direction, ask the user for it.
 3. When each option has a stated benefit and cost, and no missing preference could change the direction, propose a direction with reasons and invite correction. Label it a proposal.
 4. When evidence would resolve an uncertainty that could change the direction, name the smallest probe (an investigation, measurement or experiment) and the authority it needs. Run it when already authorized.
-5. Before saving a synthesis, read [retention](../../references/retention.md). Save it in the existing owning record, using the sections of the [discussion template](../../templates/brainstorm.md.template) that the work has content for.
+5. Before saving a synthesis, read [retention](../../references/retention.md). Reuse the owning record, including an epic note for a shared goal. Use the sections of the [discussion template](../../templates/brainstorm.md.template) that the work has content for.
 6. Without an owning record, save it in notes at `docs/lusona/notes/<slug>.md`. Before creating notes, read [naming](../../references/naming.md).
 7. Update the saved synthesis when content that met a save condition in retention changes. Dialogue that meets no save condition needs no record.
 

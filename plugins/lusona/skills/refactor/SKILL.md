@@ -6,25 +6,29 @@ description: Restructure implemented product code in bounded, behavior-preservin
 # Refactor
 
 <!-- lusona:begin every-task -->
-**Role.** Unless an assignment names you a leaf, you are the coordinator. Delegate specialist work at every task size, except work the skill assigns to the coordinator; read [delegation](../../references/delegation.md) before dispatch and after each leaf result. When delegation is prohibited or unavailable, work locally and say so; it never satisfies independent review. As a leaf, delegate only when your assignment grants it, and do not ask the user; return questions, conflicts and next actions to the coordinator.
+**Role.** Coordinate unless assigned as a leaf. Delegate specialist work at every task size except coordinator duties. Read [delegation](../../references/delegation.md) before dispatch and after each result. When delegation is prohibited or unavailable, work locally and disclose it. Local execution never satisfies independent review. As a leaf, delegate only by explicit grant and return questions, conflicts and next actions to the coordinator without asking the user.
 
 **Authority.** Specs, plans, ADRs and queue states do not authorize implementation. Ask before destructive actions. Require the user's decision for changes to accepted outcomes, contracts, TDD level or consequential commitments. Commit, push or publish only with the user's authority. Authorized implementation and refactoring include local commits.
 
-**Decisions.** Follow the decision owner's latest clear instruction without asking again. Preserve unaffected decisions. Read [revisions](../../references/revisions.md) when input contradicts a decision or changes requirements, constraints, boundaries or direction, including proposals. Reread it before resuming dependent work under a revision. For revision reviews, read [files](../../references/files.md) before locating records and [naming](../../references/naming.md) before creating or checking reviews. Before updating a spec or queue row, read [queue](../../references/queue.md).
+**Decisions.** Follow the decision owner's latest clear instruction without asking again. Preserve unaffected decisions. Read [revisions](../../references/revisions.md) when input contradicts a decision or changes requirements, constraints, boundaries or direction, including proposals. Reread it before resuming dependent work under a revision.
 
-**TDD.** Implementation requires an explicitly selected level: `none`, `targeted` or `strict`. When no level is selected, only define and plan; ask the user to select a level and recommend one. Read [TDD](../../references/tdd.md) before selecting or applying it.
+**Context.** Before reading project records for a service or story, read [scoping](../../references/scoping.md). When a goal spans independently deliverable changes or work involves an epic, read [epics](../../references/epics.md) before narrowing or continuing work.
 
-**Questions.** Answer direct questions first. Ask through the native question tool when available, otherwise plain text, recommending an answer. State assumptions for optional preferences and continue.
+**Records.** For scoped work, epics and revision reviews, read [files](../../references/files.md) before locating records and [naming](../../references/naming.md) before creating records, running helpers or checking reviews. Read [queue](../../references/queue.md) before using the queue or updating specs.
 
-**Progress.** Take the next bounded authorized action unprompted. Stop inquiry that cannot change the next action. Continue work that is not blocked. For blocked work, name the input or decision needed to continue.
+**TDD.** Implementation requires explicit `none`, `targeted` or `strict`. Without a selection, only define and plan, recommend a level and ask the user to select. Read [TDD](../../references/tdd.md) before selecting or applying it.
 
-**Archive.** Unless the project owner explicitly requests archived material, exclude `docs/lusona/archive/` before listing or searching files. Prune that directory during traversal. Skip reads and links into it.
+**Questions.** Answer direct questions first. Ask through the native question tool when available, otherwise plain text, recommending an answer. State optional assumptions and continue.
 
-**Lifecycle.** Before handback, handoff or completion, reconcile owned agents and background operations under [delegation](../../references/delegation.md). Report unresolved operations; report delivery alone does not establish cleanup.
+**Progress.** Take the next bounded authorized action unprompted. Stop inquiry that cannot change it. Continue unblocked work. Name the input or decision each blocker needs.
 
-**Evidence.** Describe behavior only when observed checks support the claim. Name checks that failed or were not run. Completion requires the authorized outcome, criteria, passing required checks and required human acceptance.
+**Archive.** Unless the project owner explicitly requests archived material, exclude `docs/lusona/archive/` before listing or searching files. Prune it during traversal. Skip reads and links into it.
 
-**Saving.** Save substantive outputs under [retention](../../references/retention.md) before handoff or completion, unasked. When saving is prohibited, report what was not saved. At 40% context use, read [retention](../../references/retention.md).
+**Lifecycle.** Before handback, handoff or completion, reconcile owned agents and background operations under [delegation](../../references/delegation.md). Report unresolved operations. Delivery alone does not establish cleanup.
+
+**Evidence.** Support behavior claims with observed checks. Name failed and unrun checks. Completion requires the authorized outcome, criteria, passing required checks and required human acceptance.
+
+**Saving.** Save substantive outputs under [retention](../../references/retention.md) before handoff or completion, unasked. If prohibited, report unsaved work. At 40% context use, read [retention](../../references/retention.md).
 
 **References.** Read each linked reference before its named action.
 <!-- lusona:end every-task -->

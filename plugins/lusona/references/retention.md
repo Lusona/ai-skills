@@ -47,7 +47,7 @@ Reuse the existing owning record. Without one, choose by this table.
 
 - A spec and its queue row are required when any of these holds:
   - The skill in use defines changes in a spec; `specify` defines every change in one.
-  - The user requests a spec or tracking.
+  - The user requests a spec or tracking for a change. Tracking only an epic uses the overview and its owning record.
   - A spec already exists for the change.
   - The change requires independent review because of what it affects, not only because a user or repository rule requires review. The spec records the acceptance criteria before implementation starts.
 - Size and scope do not decide whether a spec is required.
@@ -56,13 +56,15 @@ Reuse the existing owning record. Without one, choose by this table.
 
 ## Queue index and follow-ups
 
-- Keep `docs/lusona/work.md` an index of open outcomes: one row per item, linking its owning records, with a one-sentence completion condition and the current blocker or next action.
-- Keep task evidence, measurements, decisions and activity narration out of the queue.
+- Keep one row per item in `docs/lusona/work.md`. Link its records and give the completion condition and blocker or next action.
+- The Epic overview indexes goals separately. Keep evidence, measurements, decision rationale and activity narration in the owning records.
 - Parking an item in Icebox is neither completion nor closeout to history.
 - Relate each concrete gap you find to an established goal. Separate current blockers from proposed outcomes.
 - Report the uncertainty and the next bounded action, without implying that the action completes the goal.
 - Do not invent requirements. Do not audit the whole product unless the user asks.
-- When an assignment for authorized work beyond discussion closes, link each unresolved, supported outcome that serves an established goal to an existing open item, or add it to the queue as a distinct proposal. Create the queue from its template when absent.
+- When authorized work beyond discussion closes, reconcile unresolved, supported outcomes serving an established goal.
+- Keep gaps already tracked as epic concerns there. Only a distinct follow-up needs its own item.
+- Link each such follow-up to an open item or add a distinct queue proposal. Create a missing queue from its template.
 - When saving is prevented, report the unowned follow-up in the reply.
 - Reference the owning evidence once. Do not leave the only next action inside a completed item's record.
 - Give each proposal its evidence, uncertainty and next action. Give a deferred proposal a reason or a revisit condition.
@@ -96,6 +98,7 @@ Reuse the existing owning record. Without one, choose by this table.
 - Write the handoff into the owning record's current handoff. Replace its predecessor.
 - The handoff carries the objective, decisions, authority, TDD level and source, paths, evidence, uncertainty, correction counts, blockers, ownership and the next action.
 - Carry outcome, accepted decisions, authority, TDD level, evidence and uncertainty across turns, skills, sessions and handoffs.
+- For a linked story, reconcile its contribution with the epic. Carry the concern IDs and any gap affecting the next action.
 - When saving is prevented, return the handoff in the reply and state what cannot be recovered.
 - Before transfer, finish or pause each bounded operation in a recoverable state.
 - When another actor or session must continue the work, give a continuation directive. The directive does not replace authorized work you can do now.

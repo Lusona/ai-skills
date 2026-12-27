@@ -5,7 +5,7 @@ Updated: <YYYY-MM-DD>
 
 Kind: feature | bug fix | refactor | other
 Work item: <required queue item or historical completion entry; state is recorded there>
-Context: <existing product, issue, or ticket link, or none>
+Context: <product, issue or ticket link, epic link and concern IDs for a linked story, or none>
 
 Omit empty sections. This change record owns agreement, optional execution, evidence, and one current
 handoff. Preserve existing execution records in place; do not copy their

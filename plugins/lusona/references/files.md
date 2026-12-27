@@ -18,7 +18,7 @@ Read before locating, creating or maintaining a project record under `docs/luson
 | `docs/lusona/work.md` | Current queue; owns active state, priority and one-sentence completion conditions |
 | `docs/lusona/specs/<change-id>.md` | Change agreement, optional execution steps, evidence and one current handoff |
 | `docs/lusona/adr/<YYYYMMDD>-<decision-slug>.md` | Consequential architecture decision, shared or change-specific |
-| `docs/lusona/notes/<change-slug>.md` | Findings, synthesis, or a spec-free execution agreement and evidence without another owner |
+| `docs/lusona/notes/<change-slug>.md` | Findings, synthesis, epic goals or a spec-free execution agreement and evidence without another owner |
 | `docs/lusona/evidence/` | Material measurement and experiment records with exact-run references |
 | `docs/lusona/history/YYYY-MM-week-NN.md` | Completed-item index with final state and completion references |
 | `docs/lusona/archive/<original-project-relative-path>` | Documents moved out of active use by owner-approved cleanup |
@@ -40,6 +40,7 @@ Read before locating, creating or maintaining a project record under `docs/luson
 | [History](../templates/history.md.template) | Weekly sections and completed-item structure |
 | [Evidence](../templates/evidence.md.template) | Measurement or experiment design, run results, limitations and interpretation |
 | [Notes](../templates/notes.md.template) | Durable questions, evidence, conclusions and current handoff |
+| [Epic](../templates/epic.md.template) | Goal, concerns and evidence across stories without an existing parent agreement |
 | [Visual reference](../templates/visual-reference.md.template) | Chosen option, source, UI images, binding and illustrative items, fidelity, rejected options |
 | [Visual page](../templates/visual-page.html.template) | Page shell with notes and theme; UI mockup and index variants; device frames, flows, state and option switches; wireframe kit fallback |
 

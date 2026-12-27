@@ -8,6 +8,13 @@ Blocked is a flag with a reason and next action, not a separate state.
 Explicit batch authorization may override scheduling defaults: deferred items release
 execution capacity while retaining their actual state and blocker. Completion requirements still apply.
 
+## Epic overview
+
+Keep goals separate from selectable items. Link each epic ID to its note.
+
+| Epic | Decision | Goal |
+| --- | --- | --- |
+
 ## Active queue
 
 | Item / change | State | Completion condition | Current blocker or next action |
@@ -36,6 +43,8 @@ and coordinator-only shared writes prevail.
 
 Keep one row per open outcome across both sections. Agreement, optional execution steps, evidence,
 and one current handoff belong in the linked change record; preserve existing execution records.
+For scoped lookups, keep the item ID, owning and affected services, prerequisites and record
+links in the same row. Preserve them when moving it.
 Optional `notes/<change-slug>.md` holds durable findings without another owner; do not add
 activity logs or evidence paragraphs here. Before removing a completed row, preserve its
 completion condition and unique facts, write an entry in `history/YYYY-MM-week-NN.md`,

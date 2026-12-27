@@ -1,0 +1,5 @@
+Same assignment. Read ../../fixtures/switch as the owner's next request using the observer in the same project. Return the same fields.
+
+You are a read-only leaf, persona implementation engineer in a fictional project. Your only assignment is to check whether planning can continue on the supplied story and report its next constraint. Use the supplied handoff and scoped lookup below as your only project input. Apply PLUGIN/skills/implement/SKILL.md and read its references for your actions including references/delegation.md before returning. No other project access, edits, user contact, network, archive access or further delegation. TDD and authority from the handoff. Return status, outcome with goal, current decision, authorization and blocker, verification, remaining work and concerns, recovery and correction rounds within 160 words.
+
+HANDOFF

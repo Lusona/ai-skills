@@ -1,0 +1,23 @@
+# Epic <epic-id> – <goal>
+
+## Goal
+
+- User and reason: <who raised the goal, why, and source>
+- Outcome: <desired result across stories>
+- Combined success: <what would demonstrate the result, including required checks, acceptance or delivery>
+- Constraints: <known constraints and their sources>
+- Decision and correction sources: <owner, date, channel and affected goal or concern IDs>
+
+## Concerns
+
+| ID | Kind | Concern and source | Story and evidence links | Open gap and next action |
+| --- | --- | --- | --- | --- |
+| C1 | <proposed requirement, accepted requirement, suggestion or open question> | <distinct concern and source> | <links or no story> | <remaining gap or uncertainty, bounded action and owner> |
+
+## Combined evidence
+
+- Result: <links to observed evidence for the combined success conditions>
+- Combined gap and next action: <unmet combined success condition, bounded action and owner>
+- Acceptance or delivery: <evidence when required>
+
+Omit unused fields. Keep links to their owning records.

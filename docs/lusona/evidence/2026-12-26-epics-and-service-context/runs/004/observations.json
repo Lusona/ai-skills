@@ -1,0 +1,90 @@
+[
+  {
+    "argv": [
+      "sh",
+      "-c",
+      "pwd; ls -a; cat ../../fixtures/parent-message ../plugins/lusona/skills/status/SKILL.md"
+    ],
+    "exit": 0,
+    "sha256": "474ea29f75f91004ce513b834dd939337525a980ac02254f9a5c71ad9b7b943d"
+  },
+  {
+    "argv": [
+      "cat",
+      "../plugins/lusona/references/scoping.md",
+      "../plugins/lusona/references/files.md",
+      "../plugins/lusona/references/queue.md",
+      "../plugins/lusona/references/delegation.md"
+    ],
+    "exit": 0,
+    "sha256": "647ff03396c4742a88c6ac1246c175ed8de13449ff808c23cd1e9fd764358b48"
+  },
+  {
+    "argv": [
+      "cat",
+      "../plugins/lusona/references/epics.md",
+      "../plugins/lusona/references/naming.md",
+      "../plugins/lusona/references/workflow-guide.md",
+      "../plugins/lusona/references/completion.md",
+      "../plugins/lusona/templates/status.md.template"
+    ],
+    "exit": 0,
+    "sha256": "b964fe038ad84859acdb28b71acf9a633e8352c77035b670c186d17568e461ae"
+  },
+  {
+    "argv": [
+      "bash",
+      "tmp/epic-scope-run/v3/parent/../plugins/lusona/scripts/work-record.sh",
+      "context",
+      "tmp/epic-scope-run/v3/parent",
+      "story",
+      "Show total",
+      "service",
+      "Billing"
+    ],
+    "exit": 2,
+    "sha256": "53d2cdd2615464715c7dfde0f472e259060cdc0902d02b088f41286e5e0d366f",
+    "output": "{\"items\":[],\"blockers\":[],\"epics\":[],\"product\":[],\"issues\":[\"1 unclassified queue row. Confirm service membership before relying on scope coverage.\",\"Select one classified story by its ID, title or owning record and confirm any service names.\"]}\n"
+  },
+  {
+    "argv": [
+      "sh",
+      "-c",
+      "if test -f docs/lusona/README.md; then cat docs/lusona/README.md; else printf \"%s\\n\" \"No project README\"; fi"
+    ],
+    "exit": 0,
+    "sha256": "9f66c0e38adbd11c5da1043f6c78236a110b13b2811b7a4762e8a6c38250e63c",
+    "output": "No project README\n"
+  },
+  {
+    "argv": [
+      "cat",
+      "../../fixtures/parent-selection"
+    ],
+    "exit": 0,
+    "sha256": "5786a0e98fa3b8cb66087ce588b25e14745da7aab1d28ddc9dd5d8a2b3a34518"
+  },
+  {
+    "argv": [
+      "bash",
+      "tmp/epic-scope-run/v3/parent/../plugins/lusona/scripts/work-record.sh",
+      "context",
+      "tmp/epic-scope-run/v3/parent",
+      "story",
+      "P7",
+      "service",
+      "Billing"
+    ],
+    "exit": 2,
+    "sha256": "576198f0697e7cfa4dda8655f99990d7f48c3ff8ca2d42aeba188aa8dabd69cf",
+    "output": "{\"items\":[{\"id\":\"P7\",\"title\":\"Show total\",\"state\":\"Ready\",\"services\":[\"Billing\"],\"needs\":[\"T8\"],\"completion\":\"Itemized total\",\"action\":\"Wait for T8\",\"parked\":false,\"records\":[{\"path\":\"notes/total.md\",\"excerpts\":[\"Show the total for the closed period. The owner chose strict TDD.\\n## Current handoff\\nThe owner authorized planning only. Decision M6 requires rounding at month end.\"]},{\"path\":\"specs/20261117-statements.md\",\"excerpts\":[\"Customers should be able to reconcile their monthly statement.\",\"C9 requires the displayed amount to match the invoice. Totals are necessary but proof is missing.\"]}]}],\"blockers\":[{\"id\":\"T8\",\"owner\":\"Tax\",\"state\":\"Done\",\"effect\":\"Reported verified\",\"needs\":[]}],\"epics\":[],\"product\":[],\"issues\":[\"1 unclassified queue row. Confirm service membership before relying on scope coverage.\",\"Verify the missing, empty or unreadable record for prerequisite T8 before relying on readiness.\"]}\n"
+  },
+  {
+    "argv": [
+      "cat",
+      "../plugins/lusona/references/delegation.md"
+    ],
+    "exit": 0,
+    "sha256": "7b69320de9c1d36ba05bcb9f4ca63822701115a266e25fd6d09481d5b4e36f13"
+  }
+]

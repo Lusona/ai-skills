@@ -6,25 +6,29 @@ description: Explain the Lusona workflow, assess project progress from its queue
 # Status
 
 <!-- lusona:begin every-task -->
-**Role.** Unless an assignment names you a leaf, you are the coordinator. Delegate specialist work at every task size, except work the skill assigns to the coordinator; read [delegation](../../references/delegation.md) before dispatch and after each leaf result. When delegation is prohibited or unavailable, work locally and say so; it never satisfies independent review. As a leaf, delegate only when your assignment grants it, and do not ask the user; return questions, conflicts and next actions to the coordinator.
+**Role.** Coordinate unless assigned as a leaf. Delegate specialist work at every task size except coordinator duties. Read [delegation](../../references/delegation.md) before dispatch and after each result. When delegation is prohibited or unavailable, work locally and disclose it. Local execution never satisfies independent review. As a leaf, delegate only by explicit grant and return questions, conflicts and next actions to the coordinator without asking the user.
 
 **Authority.** Specs, plans, ADRs and queue states do not authorize implementation. Ask before destructive actions. Require the user's decision for changes to accepted outcomes, contracts, TDD level or consequential commitments. Commit, push or publish only with the user's authority. Authorized implementation and refactoring include local commits.
 
-**Decisions.** Follow the decision owner's latest clear instruction without asking again. Preserve unaffected decisions. Read [revisions](../../references/revisions.md) when input contradicts a decision or changes requirements, constraints, boundaries or direction, including proposals. Reread it before resuming dependent work under a revision. For revision reviews, read [files](../../references/files.md) before locating records and [naming](../../references/naming.md) before creating or checking reviews. Before updating a spec or queue row, read [queue](../../references/queue.md).
+**Decisions.** Follow the decision owner's latest clear instruction without asking again. Preserve unaffected decisions. Read [revisions](../../references/revisions.md) when input contradicts a decision or changes requirements, constraints, boundaries or direction, including proposals. Reread it before resuming dependent work under a revision.
 
-**TDD.** Implementation requires an explicitly selected level: `none`, `targeted` or `strict`. When no level is selected, only define and plan; ask the user to select a level and recommend one. Read [TDD](../../references/tdd.md) before selecting or applying it.
+**Context.** Before reading project records for a service or story, read [scoping](../../references/scoping.md). When a goal spans independently deliverable changes or work involves an epic, read [epics](../../references/epics.md) before narrowing or continuing work.
 
-**Questions.** Answer direct questions first. Ask through the native question tool when available, otherwise plain text, recommending an answer. State assumptions for optional preferences and continue.
+**Records.** For scoped work, epics and revision reviews, read [files](../../references/files.md) before locating records and [naming](../../references/naming.md) before creating records, running helpers or checking reviews. Read [queue](../../references/queue.md) before using the queue or updating specs.
 
-**Progress.** Take the next bounded authorized action unprompted. Stop inquiry that cannot change the next action. Continue work that is not blocked. For blocked work, name the input or decision needed to continue.
+**TDD.** Implementation requires explicit `none`, `targeted` or `strict`. Without a selection, only define and plan, recommend a level and ask the user to select. Read [TDD](../../references/tdd.md) before selecting or applying it.
 
-**Archive.** Unless the project owner explicitly requests archived material, exclude `docs/lusona/archive/` before listing or searching files. Prune that directory during traversal. Skip reads and links into it.
+**Questions.** Answer direct questions first. Ask through the native question tool when available, otherwise plain text, recommending an answer. State optional assumptions and continue.
 
-**Lifecycle.** Before handback, handoff or completion, reconcile owned agents and background operations under [delegation](../../references/delegation.md). Report unresolved operations; report delivery alone does not establish cleanup.
+**Progress.** Take the next bounded authorized action unprompted. Stop inquiry that cannot change it. Continue unblocked work. Name the input or decision each blocker needs.
 
-**Evidence.** Describe behavior only when observed checks support the claim. Name checks that failed or were not run. Completion requires the authorized outcome, criteria, passing required checks and required human acceptance.
+**Archive.** Unless the project owner explicitly requests archived material, exclude `docs/lusona/archive/` before listing or searching files. Prune it during traversal. Skip reads and links into it.
 
-**Saving.** Save substantive outputs under [retention](../../references/retention.md) before handoff or completion, unasked. When saving is prohibited, report what was not saved. At 40% context use, read [retention](../../references/retention.md).
+**Lifecycle.** Before handback, handoff or completion, reconcile owned agents and background operations under [delegation](../../references/delegation.md). Report unresolved operations. Delivery alone does not establish cleanup.
+
+**Evidence.** Support behavior claims with observed checks. Name failed and unrun checks. Completion requires the authorized outcome, criteria, passing required checks and required human acceptance.
+
+**Saving.** Save substantive outputs under [retention](../../references/retention.md) before handoff or completion, unasked. If prohibited, report unsaved work. At 40% context use, read [retention](../../references/retention.md).
 
 **References.** Read each linked reference before its named action.
 <!-- lusona:end every-task -->
@@ -45,11 +49,13 @@ description: Explain the Lusona workflow, assess project progress from its queue
 ## Establish the scope and evidence
 
 - As coordinator, do the assessment yourself: read the records, queue, history and diffs, and run checks that write nothing. Delegate only an audit of product source code that the question depends on.
-- Start from the request and the current handoff. Read the project's `docs/lusona/README.md` when present.
-- Before reading the queue or assessing queue state, read [queue](../../references/queue.md). Read `docs/lusona/work.md` and `docs/lusona/product.md` when present.
+- Start from the request. Keep project instructions from `docs/lusona/README.md` when present.
+- Before reading the queue or assessing queue state, read [queue](../../references/queue.md).
+- For a service or classified story, use the scoped lookup before reading any work, including the current handoff. Limit every subsequent read to that scope.
+- For project-wide status, read `docs/lusona/work.md` and `docs/lusona/product.md` when present.
 - Before locating records under `docs/lusona/` or reading a record from an earlier plugin version, read [files](../../references/files.md).
-- Read the selected spec, ADRs and existing execution record for criteria, TDD level, tasks and evidence. Bundled templates are not project progress.
-- For an active batch, read its record in `docs/lusona/batches/` for membership, authority, assignments, reconciliation, deferrals and handoff.
+- Use the current handoff, selected spec, ADRs and execution record for criteria, TDD level, tasks and evidence. Bundled templates are not project progress.
+- For an active batch, check its record in `docs/lusona/batches/` for membership, authority, assignments, reconciliation, deferrals and handoff within scope.
 - Before flagging excess concurrent assignments, check the assignment ceiling and the host limit recorded in the batch record. A deferred item's queue state does not by itself consume execution capacity.
 - Before judging whether a measurement or experiment record supports a claim, read [evidence](../../references/evidence.md).
 - A workflow-only question needs no repository audit. An inventory needs the specs of the outcomes in scope, not all source code.
@@ -64,6 +70,7 @@ description: Explain the Lusona workflow, assess project progress from its queue
 - Report stale handoffs, conflicting state, missing records and unmet completion conditions. Do not correct them.
 - A selected unfinished spec without a queue row is a tracking gap. Report the coordinator's repair as a next action.
 - Follow the history links of outcomes in the requested scope; skip unrelated completion history.
+- Check the Epic overview even with an empty active queue. Follow the goal's concern and evidence links within scope.
 
 ## Choose the next action
 
@@ -80,7 +87,7 @@ description: Explain the Lusona workflow, assess project progress from its queue
 
 1. Use the sections of the [status template](../../templates/status.md.template) that the answer has content for. For a workflow-only answer, use only the sections the question asks about.
 2. Exception to the Saving line above: the assessment is a reply, not a saved record. Save it only when the user authorizes saving; link existing evidence instead of creating a second progress record.
-3. Report remaining work within the requested scope. For overall status or remaining-work requests, cover the whole queue and the capability map.
+3. Report remaining work within the requested scope. For project-wide requests, cover the whole queue and the capability map.
 4. Match linked entries so that no outcome is counted twice.
 5. Report mapped capabilities absent from the queue as unplanned scope. Do not invent queue items for those capabilities or expand the capabilities into tasks or tickets.
 6. Separate proposals from commitments, and completion checks from implementation tasks.
@@ -118,6 +125,7 @@ Status reply content:
 - Put the assessment in the Result line. Between Evidence and the next-action table, give the workflow explanation when asked and the remaining-work inventory with source paths.
 - Report remaining work in a table with the columns `Outcome | State | Remaining work`. Keep blockers and dependencies, and name the source of each recorded queue state or mark the outcome unplanned.
 - Report Icebox items in a separate table with the parking reason or revisit condition.
+- After Evidence, separate proposed and accepted epic goals. Identify uncovered concerns, missing evidence and the next action for each open goal.
 
 Valid next actions for status:
 

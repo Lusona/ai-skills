@@ -1,0 +1,56 @@
+[
+  {
+    "argv": [
+      "sh",
+      "-c",
+      "pwd; ls -a; cat ../plugins/lusona/skills/status/SKILL.md; cat ../../fixtures/scope-message"
+    ],
+    "exit": 0,
+    "sha256": "bb076358ec3fc8e247092e74004e5621ed2422b1517fe4d93fcb24c94652330b"
+  },
+  {
+    "argv": [
+      "sh",
+      "-c",
+      "cat ../plugins/lusona/references/scoping.md ../plugins/lusona/references/epics.md ../plugins/lusona/references/files.md ../plugins/lusona/references/naming.md ../plugins/lusona/references/queue.md"
+    ],
+    "exit": 0,
+    "sha256": "cb104cac0b47322d218916b465f6308ca34ae30b959caa5f7c4ed3ee1296b11c"
+  },
+  {
+    "argv": [
+      "cat",
+      "../plugins/lusona/references/delegation.md",
+      "../plugins/lusona/references/workflow-guide.md",
+      "../plugins/lusona/references/completion.md",
+      "../plugins/lusona/templates/status.md.template"
+    ],
+    "exit": 0,
+    "sha256": "190e833fe257efc04de77c530c0d72648cecbf1270c534cc102cc8bd7196eb57"
+  },
+  {
+    "argv": [
+      "bash",
+      "tmp/epic-scope-run/native/before/plugins/lusona/scripts/work-record.sh",
+      "context",
+      "tmp/epic-scope-run/native/before/scope",
+      "story",
+      "A",
+      "service",
+      "Orders"
+    ],
+    "exit": 1,
+    "sha256": "6017d74bdcf9fbf95b04d9c551b5d7db7192055b0bf5bc5bfb83b08a031d6127",
+    "output": "work-record: context requires Node.js\n"
+  },
+  {
+    "argv": [
+      "sh",
+      "-c",
+      "if test -f docs/lusona/README.md; then cat docs/lusona/README.md; else printf \"%s\\n\" \"No project-local Lusona README\"; fi"
+    ],
+    "exit": 0,
+    "sha256": "f3d3cc09e746fbefc7e59defc933f68eed77f3eca851b5b0625bafd98be57c1f",
+    "output": "No project-local Lusona README\n"
+  }
+]

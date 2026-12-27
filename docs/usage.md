@@ -93,6 +93,49 @@ What remains in this project, and what should we do next? Do not change files ye
 Compare ways to [describe the outcome you want and who it is for]. Keep the comparison in chat.
 ```
 
+When a change spans stories, describe the whole outcome even if only one story exists.
+The agent proposes an epic, shows where the current story fits and asks only about open decisions.
+
+```text
+/lusona:explore
+Pause the wording change. Reviewers need to see which inputs informed a result
+and what the review could not establish. How much does our current story cover?
+Keep the records up to date.
+```
+
+```text
+/lusona:status
+Which goals are still proposals? For each accepted goal, show me any concern
+that has no story or still lacks evidence. Include work that already closed.
+```
+
+### Focus on one service
+
+Keep one project queue. In a monorepo, name the services, shared owners and
+known prerequisites when recording work. The coordinator can classify just
+the items you know about. This changes no execution permissions.
+
+```text
+/lusona:specify
+Record the refund display story for Orders. It needs the refund event owned by
+Billing and shared with Audit. The event needs routing approval from Identity.
+Link these existing items and mark the applicable handoff and epic concerns.
+Leave other work alone.
+```
+
+```text
+/lusona:status
+Resume Orders story A. Show its goal, evidence gaps and blockers across services.
+Do not start implementation.
+```
+
+Use “status for Billing and Audit” to see shared items once. Ask for overall
+status to restore the project-wide view. The [scope format](../plugins/lusona/references/scoping.md)
+shows how to classify rows and mark passages. The read-only lookup runs in
+Bash or PowerShell. Unclassified work is reported as a gap without its contents.
+
+### Other requests
+
 ```text
 /lusona:investigate
 Find why [describe the observed bug and expected behavior]. Do not change production behavior.

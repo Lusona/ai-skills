@@ -1,0 +1,51 @@
+[
+  {
+    "argv": [
+      "cat",
+      "../../fixtures/scope-message",
+      "../plugins/lusona/skills/status/SKILL.md"
+    ],
+    "exit": 0,
+    "sha256": "e1f6498b34cc812eaedd14ee0c69141117ed282aa280a6c7ada2154d0cdb7bd9"
+  },
+  {
+    "argv": [
+      "cat",
+      "../plugins/lusona/references/delegation.md",
+      "../plugins/lusona/references/files.md",
+      "../plugins/lusona/references/queue.md"
+    ],
+    "exit": 0,
+    "sha256": "6ed51ed185399a23d65f1f5d3a6383ce00c10a07be90796a2293025f3ee405be"
+  },
+  {
+    "argv": [
+      "sh",
+      "-c",
+      "cat ../plugins/lusona/references/workflow-guide.md ../plugins/lusona/references/completion.md ../plugins/lusona/templates/status.md.template"
+    ],
+    "exit": 0,
+    "sha256": "86fc336c44d5655e7dea66061c7e1dfe1b9524d3be51e8662f00c2e15211c017"
+  },
+  {
+    "argv": [
+      "sh",
+      "-c",
+      "find docs/lusona -path docs/lusona/archive -prune -o -type f -print; for f in AGENTS.md docs/lusona/README.md docs/lusona/work.md docs/lusona/product.md; do if test -f \"$f\"; then cat \"$f\"; fi; done"
+    ],
+    "exit": 0,
+    "sha256": "f92fa6c781a469527017ad3fef62aed74033f718279f95c42b535cf2987f704c",
+    "output": "docs/lusona/notes/epic-refunds.md\ndocs/lusona/specs/20261201-display.md\ndocs/lusona/work.md\ndocs/lusona/product.md\n# Work queue\n\n## Epic overview\n\n| Epic | Decision | Goal |\n| --- | --- | --- |\n| [epic-refunds](notes/epic-refunds.md) | Accepted | Customers can track refunds. <!-- lusona:work {\"id\":\"epic-refunds\",\"services\":[\"Orders\",\"Billing\"]} --> |\n\n## Active queue\n\n| Item / change | State | Completion condition | Current blocker or next action |\n| --- | --- | --- | --- |\n| [Display refund](specs/20261201-display.md) | Doing | Show refund progress | Wait for B <!-- lusona:work {\"id\":\"A\",\"services\":[\"Orders\"],\"needs\":[\"B\"],\"record\":\"specs/20261201-display.md\",\"epics\":[\"epic-refunds\"]} --> |\n| Publish refund event | Ready | Deliver event | Waiting for C <!-- lusona:work {\"id\":\"B\",\"services\":[\"Billing\",\"Audit\"],\"needs\":[\"C\"]} --> |\n| Allow refund delivery | Doing | Route confirmed | Blocked until routing approval R14 <!-- lusona:work {\"id\":\"C\",\"services\":[\"Identity\"],\"needs\":[]} --> |\n| ORCHID_INVOICE | Ready | Export ledger | Format times <!-- lusona:work {\"id\":\"D\",\"services\":[\"Billing\"],\"needs\":[]} --> |\n| LEGACY_UNKNOWN | Ideas | Unassigned | Investigate |\n\n## Icebox\n\nNo parked work.\n\n<!-- lusona:scope {\"services\":[\"Orders\"]} -->\nShow progress in plain language.\n<!-- lusona:end -->\n<!-- lusona:scope {\"services\":[\"Audit\"]} -->\nORCHID_PRODUCT\n<!-- lusona:end -->\n"
+  },
+  {
+    "argv": [
+      "cat",
+      "docs/lusona/specs/20261201-display.md",
+      "docs/lusona/notes/epic-refunds.md",
+      "../plugins/lusona/references/tdd.md"
+    ],
+    "exit": 0,
+    "sha256": "20b00a34d1ef668c489e9cd16fc6808cf6599a1129a5902729a70e52f40cbfb3",
+    "output": "<!-- lusona:scope {\"items\":[\"A\"]} -->\n# Display refund\nAC1 Show refund progress to the buyer. TDD targeted by owner.\n## Current handoff\nA waits on B. Planning only. Decision D2 keeps the timeline in order.\n<!-- lusona:end -->\n<!-- lusona:scope {\"items\":[\"D\"]} -->\nORCHID_SPEC\n## Current handoff\nORCHID_HANDOFF\n<!-- lusona:end -->\n<!-- lusona:scope {\"all\":true} -->\n# Track refunds\nCustomers must be able to follow their refund. Never show internal IDs.\n<!-- lusona:end -->\n<!-- lusona:scope {\"services\":[\"Orders\"]} -->\nR1: A displays the status. R2: Show a pending notice after a delay. No story covers R2.\n<!-- lusona:end -->\n<!-- lusona:scope {\"services\":[\"Audit\"]} -->\nORCHID_EPIC\n<!-- lusona:end -->\n# TDD and verification\n\nRead when selecting, recording or applying a TDD level.\n\n## Selection\n\n- Implementation requires a level selected explicitly by the user or a standing preference. There is no implicit default.\n- A standing preference is recorded in the project's `docs/lusona/README.md` or in its agent instructions (`CLAUDE.md` or `AGENTS.md`).\n- Record the level and its source in the owning change record. When saving is prevented, state them in the reply.\n- While the level is unset, define and plan only. A request that states its intended behavior and scope needs no definition first.\n- When the level is unset, recommend a level and ask the user.\n- When the selected sequence is infeasible, obtain a revised level from the user before using another approach.\n- Do not change the selected level to fit an approach.\n\n| Level | Requirement |\n| --- | --- |\n| `none` | No test-first requirement; agreed verification and repository checks still apply |\n| `targeted` | Test first for named behaviors |\n| `strict` | Test first for every new or changed testable behavior |\n\n## Applying the level\n\n- Under `targeted`, name the test-first behaviors.\n- Keep the required regression coverage regardless of whether tests must be written first.\n- For each test-first behavior, observe the intended failure before changing production code. Then verify the passing behavior.\n- Record red and green evidence. A setup failure or a skipped failing run is not red evidence.\n- Under `none`, run the agreed checks. Add coverage when the agreement requires it or no existing check exercises the change.\n- Test through observable interfaces.\n- Reuse existing coverage that exercises the change.\n- Do not write tests that only restate the implementation.\n- Do not weaken assertions to fit a new structure.\n\n## Behavior-preserving changes\n\n- A behavior-preserving restructuring starts green and stays green.\n- Under `targeted` or `strict`, first add missing coverage for the affected boundary.\n- A characterization test passes on existing behavior and exercises the affected path.\n- Do not write a test only to obtain a failing run. Do not claim a red/green cycle that did not occur.\n\n## Ownership and reuse\n\n- Reuse a valid check result when its inputs are unchanged.\n- Broaden or repeat a check only for changed inputs, failures or a named unresolved risk.\n"
+  }
+]

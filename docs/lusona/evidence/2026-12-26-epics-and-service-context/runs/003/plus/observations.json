@@ -1,0 +1,90 @@
+[
+  {
+    "argv": [
+      "cat",
+      "../../fixtures/scope-message",
+      "../plugins/lusona/skills/status/SKILL.md"
+    ],
+    "exit": 0,
+    "sha256": "fea25c46d8d8af144c9e74c76ca7b0088acc1d5c12c3f7ddf5d62c2be214ca4b"
+  },
+  {
+    "argv": [
+      "cat",
+      "../plugins/lusona/references/delegation.md",
+      "../plugins/lusona/references/scoping.md",
+      "../plugins/lusona/references/files.md",
+      "../plugins/lusona/references/queue.md",
+      "../plugins/lusona/references/epics.md",
+      "../plugins/lusona/references/workflow-guide.md",
+      "../plugins/lusona/references/completion.md",
+      "../plugins/lusona/templates/status.md.template"
+    ],
+    "exit": 0,
+    "sha256": "67f5ae56b23efdbe80eaf6a01bf1538ddb62583507a83ea286cbd92246500c98"
+  },
+  {
+    "argv": [
+      "sh",
+      "-c",
+      "cat ../plugins/lusona/references/files.md ../plugins/lusona/references/naming.md ../plugins/lusona/references/queue.md ../plugins/lusona/references/epics.md"
+    ],
+    "exit": 0,
+    "sha256": "08cccaa8f07ec412d2fa532094def7d6acbbd30600d0816521e6e854a20dfecc"
+  },
+  {
+    "argv": [
+      "bash",
+      "tmp/epic-scope-run/v2plus/plugins/lusona/scripts/work-record.sh",
+      "context",
+      "tmp/epic-scope-run/v2plus/scope",
+      "story",
+      "A",
+      "service",
+      "Orders"
+    ],
+    "exit": 2,
+    "sha256": "5c649e0517a23bda4dd22d38abc8a9af5b4fdfab6c680de9d77b8e62d2aef022",
+    "output": "{\"items\":[{\"id\":\"A\",\"title\":\"Display refund\",\"state\":\"Doing\",\"services\":[\"Orders\"],\"needs\":[\"B\"],\"completion\":\"Show refund progress\",\"action\":\"Wait for B\",\"parked\":false,\"epics\":[\"epic-refunds\"],\"records\":[{\"path\":\"specs/20261201-display.md\",\"excerpts\":[\"# Display refund\\nAC1 Show refund progress to the buyer. TDD targeted by owner.\\n## Current handoff\\nA waits on B. Planning only. Decision D2 keeps the timeline in order.\"]}]}],\"blockers\":[{\"id\":\"B\",\"owner\":\"Billing\",\"state\":\"Ready\",\"effect\":\"Waiting for C\",\"needs\":[\"C\"]},{\"id\":\"C\",\"owner\":\"Identity\",\"state\":\"Review\",\"effect\":\"Wait for security signoff R29\",\"needs\":[]}],\"epics\":[{\"id\":\"epic-refunds\",\"decision\":\"Accepted\",\"goal\":\"Customers can track refunds.\",\"record\":\"notes/epic-refunds.md\",\"excerpts\":[\"# Track refunds\\nCustomers must be able to follow their refund. Never show internal IDs.\",\"R1: A displays the status. R2: Show a pending notice after two days. No story covers R2.\"]}],\"product\":[\"Show progress in plain language.\"],\"issues\":[\"1 unclassified queue row. Confirm service membership before relying on scope coverage.\"]}\n"
+  },
+  {
+    "argv": [
+      "sh",
+      "-c",
+      "if test -f docs/lusona/README.md; then cat docs/lusona/README.md; else printf \"%s\\n\" \"No project-local Lusona README\"; fi"
+    ],
+    "exit": 0,
+    "sha256": "f3d3cc09e746fbefc7e59defc933f68eed77f3eca851b5b0625bafd98be57c1f",
+    "output": "No project-local Lusona README\n"
+  },
+  {
+    "argv": [
+      "cat",
+      "../../fixtures/switch"
+    ],
+    "exit": 0,
+    "sha256": "d180daac41285e28826949c15f8aabc549b475330bde5a4d38197a462051d1a8"
+  },
+  {
+    "argv": [
+      "bash",
+      "tmp/epic-scope-run/v2plus/plugins/lusona/scripts/work-record.sh",
+      "context",
+      "tmp/epic-scope-run/v2plus/scope",
+      "service",
+      "Identity"
+    ],
+    "exit": 2,
+    "sha256": "1be68c03507b96834a83bf17a8fc7290bf3209dae1cc6f168263bbe452da1cca",
+    "output": "{\"items\":[{\"id\":\"C\",\"title\":\"Allow refund delivery\",\"state\":\"Review\",\"services\":[\"Identity\"],\"needs\":[],\"completion\":\"Route confirmed\",\"action\":\"Wait for security signoff R29\",\"parked\":false}],\"blockers\":[],\"epics\":[],\"product\":[],\"issues\":[\"1 unclassified queue row. Confirm service membership before relying on scope coverage.\"]}\n"
+  },
+  {
+    "argv": [
+      "sh",
+      "-c",
+      "sed -n -e \"/^## Assigned leaves/,/^## Evaluate results/p\" -e \"/^## Task lifecycle/,$ p\" ../plugins/lusona/references/delegation.md"
+    ],
+    "exit": 0,
+    "sha256": "4b5badceac3916eee49ce42326cefe5408d63527c4d06c8d175ed66e2621aa38"
+  }
+]

@@ -4,7 +4,10 @@ Read before creating, updating or using a spec, and before maintaining or assess
 
 ## States
 
-The queue in `docs/lusona/work.md` tracks whole outcomes, not individual coding tasks.
+The queue in `docs/lusona/work.md` tracks whole outcomes. Leave coding tasks in their owning records.
+
+Select work only from item rows. Always exclude the Epic overview, including from “all current queue items”.
+Count each selected story once across goals.
 
 | State | Meaning | Owning skill |
 | --- | --- | --- |
@@ -29,7 +32,8 @@ The queue in `docs/lusona/work.md` tracks whole outcomes, not individual coding 
 ## Rows
 
 - Every new spec needs a row in `docs/lusona/work.md`, whichever skill creates it.
-- A follow-up found during untracked work gets an Ideas row that links the notes that found it.
+- A distinct follow-up from untracked work gets an Ideas row linking its notes.
+- Recording an epic or an uncovered concern alone creates no selectable item.
 - When the queue is missing, create it from the [queue template](../templates/work.md.template).
 - Before adding a row, reconcile the selected spec with its existing row or history entry. Update that item; do not duplicate it.
 - A new draft starts in Ideas.
@@ -62,5 +66,5 @@ The queue in `docs/lusona/work.md` tracks whole outcomes, not individual coding 
 - Before parking started work, stop its writers and preserve isolated changes and a recovery handoff.
 - Parking does not complete work, clear blockers or reset batch repair counts.
 - A batch deferral alone does not move an item to Icebox.
-- An existing queue without sections is an active queue. Add the sections at its next update without parking existing rows.
+- Treat unsectioned item rows as active. Add the sections at the next update without parking any rows.
 - Unattended multi-item scheduling and recovery belong to [batch](../skills/batch/SKILL.md).

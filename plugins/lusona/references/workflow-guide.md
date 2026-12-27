@@ -76,6 +76,9 @@ Choose the row that matches the observed need. The rows separate responsibilitie
 | Term | Meaning |
 | --- | --- |
 | Archive | Documents moved out of active use. Completion history indexes finished work. |
+| Concern | One identified part of a goal, with its own decision and evidence |
+| Epic | One user goal spanning changes that can finish independently. Its overview entry cannot be selected for execution. |
+| Epic overview | Queue section indexing goal decisions separately from selectable items |
 | Product | The overall system and its intended outcomes |
 | Capability | Something the product enables users to do |
 | Change | A bounded outcome: a feature, bug fix, refactor or other deliverable |
@@ -85,6 +88,9 @@ Choose the row that matches the observed need. The rows separate responsibilitie
 | Leaf | An agent executing one assignment |
 | Writer | A coordinator or leaf that holds write ownership of files, a workspace or a record |
 | Queue state | Ideas, Ready, Doing, Review or Done; a row parked in Icebox keeps its queue state |
+| Scoped lookup | Local selection of work and excerpts for a named service or story before an agent reads them |
+| Service | Named part of a project that owns or shares work |
+| Story | A bounded change with its own completion condition |
 | Execution record | An existing file in `docs/lusona/plans/` that holds a change's execution steps apart from its spec; not created for new changes |
 | Accepted decision | A decision recorded as accepted, by the user or under existing authorization, with its source; the Decisions rule applies to it |
 | Revision review | The saved ruling and each record's reviewed version, disposition and reason. The check identifies records needing attention. |

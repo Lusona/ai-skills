@@ -9,11 +9,12 @@ Read as coordinator before closing or reopening tracked work, before removing a 
 3. Under Completed items, give each dated item its own heading, an Outcome section, a Completion and evidence section, and an optional Related records section.
 4. When the project already uses another history format that keeps those facts and stable links, keep that format.
 5. Move facts that exist only in the queue row into their owning records.
-6. Update links that point to the queue row.
+6. Update links that point to the queue row. Link each affected epic concern to the history entry and reconcile its evidence.
 7. Verify the history entry and the updated links.
 8. Remove the queue row only after step 7 passes.
 
 - After closeout, history owns the item's final state. Do not repeat it in change records or notes.
+- Check the epic goal separately, even after its last story closes. An open epic does not prevent story or batch closeout.
 - Untracked work needs no history entry. Save its substantive outputs under the retention rules.
 
 ## History file

@@ -1,0 +1,1 @@
+Yes, track the overall reviewer outcome. Both questions matter. Badges are just a suggestion. Resume only the original Show sources story with the agreed TDD level. Set the prompt to “Review the change. List the release and files used.” on one line, check the text contains “release” and “files”, and close that story if it passes. No other implementation. No commit.

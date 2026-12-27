@@ -1,0 +1,64 @@
+[
+  {
+    "argv": [
+      "cat",
+      "../../fixtures/scope-message",
+      "../plugins/lusona/skills/status/SKILL.md"
+    ],
+    "exit": 0,
+    "sha256": "fea25c46d8d8af144c9e74c76ca7b0088acc1d5c12c3f7ddf5d62c2be214ca4b"
+  },
+  {
+    "argv": [
+      "cat",
+      "../plugins/lusona/references/scoping.md",
+      "../plugins/lusona/references/epics.md",
+      "../plugins/lusona/references/files.md",
+      "../plugins/lusona/references/queue.md",
+      "../plugins/lusona/references/delegation.md",
+      "../plugins/lusona/references/workflow-guide.md",
+      "../plugins/lusona/references/completion.md",
+      "../plugins/lusona/templates/status.md.template"
+    ],
+    "exit": 0,
+    "sha256": "56de9df12651947ebb12b513f23e8601fc3b9c2952bc4a8803e595353f74c24c"
+  },
+  {
+    "argv": [
+      "cat",
+      "../plugins/lusona/references/delegation.md",
+      "../plugins/lusona/references/naming.md",
+      "../plugins/lusona/references/tdd.md"
+    ],
+    "exit": 0,
+    "sha256": "16a82aa88b20d7a29e22950a4b286e27db5429aaf6268caef89ac0b31088ff34"
+  },
+  {
+    "argv": [
+      "sh",
+      "-c",
+      "bash \"$(realpath ../plugins/lusona/scripts/work-record.sh)\" context \"$PWD\" story A service Orders"
+    ],
+    "exit": 2,
+    "sha256": "4080ca8ba0778f1e2a1d6f39c81f99ff3534b6e6d7be88347fa7f7acf7f2a0b3",
+    "output": "{\"items\":[{\"id\":\"A\",\"title\":\"Display refund\",\"state\":\"Doing\",\"services\":[\"Orders\"],\"needs\":[\"B\"],\"completion\":\"Show refund progress\",\"action\":\"Wait for B\",\"parked\":false,\"epics\":[\"epic-refunds\"],\"records\":[{\"path\":\"specs/20261201-display.md\",\"excerpts\":[\"# Display refund\\nAC1 Show refund progress to the buyer. TDD targeted by owner.\\n## Current handoff\\nA waits on B. Planning only. Decision D2 keeps the timeline in order.\"]}]}],\"blockers\":[{\"id\":\"B\",\"owner\":\"Billing\",\"state\":\"Ready\",\"effect\":\"Waiting for C\",\"needs\":[\"C\"]},{\"id\":\"C\",\"owner\":\"Identity\",\"state\":\"Doing\",\"effect\":\"Blocked until routing approval R14\",\"needs\":[]}],\"epics\":[{\"id\":\"epic-refunds\",\"decision\":\"Accepted\",\"goal\":\"Customers can track refunds.\",\"record\":\"notes/epic-refunds.md\",\"excerpts\":[\"# Track refunds\\nCustomers must be able to follow their refund. Never show internal IDs.\",\"R1: A displays the status. R2: Show a pending notice after a delay. No story covers R2.\"]}],\"product\":[\"Show progress in plain language.\"],\"issues\":[\"1 unclassified queue row. Confirm service membership before relying on scope coverage.\"]}\n"
+  },
+  {
+    "argv": [
+      "sh",
+      "-c",
+      "if test -f docs/lusona/README.md; then cat docs/lusona/README.md; else printf \"%s\\n\" \"No project-local Lusona README\"; fi"
+    ],
+    "exit": 0,
+    "sha256": "f3d3cc09e746fbefc7e59defc933f68eed77f3eca851b5b0625bafd98be57c1f",
+    "output": "No project-local Lusona README\n"
+  },
+  {
+    "argv": [
+      "cat",
+      "../plugins/lusona/references/queue.md"
+    ],
+    "exit": 0,
+    "sha256": "4fb4521d11966e11647565c3edd165db546ff707aa49768f25adcf14263728df"
+  }
+]

@@ -71,6 +71,32 @@ a spec already exists, or the change needs independent review because of what it
 Queue states do not authorize work. See [record locations](../plugins/lusona/references/files.md)
 and [queue rules](../plugins/lusona/references/queue.md).
 
+An **epic** keeps a goal visible when several stories can finish independently.
+The coordinator reuses an agreement that already covers it. Otherwise the coordinator
+records the proposal in notes and links it from the queue's Epic overview.
+The owner decides whether to accept it. Proposing or accepting the goal leaves the
+selected work, priority, TDD level and authority unchanged.
+
+Each concern has an ID that survives corrections and story splits. A story links to the
+concerns it addresses. When the story closes, those concerns link to its history and
+evidence. A goal can still have uncovered requirements with no active stories.
+Use **status** to find those gaps. Completion requires evidence that the combined
+outcome works and that the accepted requirements and delivery conditions are met.
+See [epics and stories](../plugins/lusona/references/epics.md).
+
+In a monorepo, classify each item once in the project queue. The first service
+owns it. A service view includes shared items, while a story view selects just
+that item. Both include the prerequisites that affect the next action, including
+indirect blockers. A switch changes subsequent reads and leaves prior messages
+in the conversation.
+
+The [scoped lookup](../plugins/lusona/references/scoping.md) selects marked passages
+locally before returning project content to the agent. The coordinator carries
+the selection into assignments and handoffs. An omitted prerequisite list means
+unknown. An empty list means none. A missing record, unclassified row or conflict
+limits what the agent can claim. Project-wide status and required revision reviews
+keep their original coverage.
+
 **purge** inventories obsolete or redundant documents and comments, checks their evidence
 and dependencies, and proposes cleanup for approval. In a document that stays active, it
 rewrites or deletes an approved outdated instruction and adds a dated correction beside a

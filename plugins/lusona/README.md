@@ -15,6 +15,7 @@ contains the task rules and links its references with the point at which to read
 | [completion](references/completion.md) | Final reply examples |
 | [corrections](references/corrections.md) | Failed checks, review findings and correction limits |
 | [delegation](references/delegation.md) | Assignments, model routing, independent review and leaf lifecycle |
+| [epics](references/epics.md) | Goals across stories, concern coverage and combined acceptance |
 | [evidence](references/evidence.md) | Measurement and experiment evidence |
 | [files](references/files.md) | Project record layout and compatibility |
 | [interviews](references/interviews.md) | Questions about intent, priorities and tradeoffs |
@@ -22,6 +23,7 @@ contains the task rules and links its references with the point at which to read
 | [queue](references/queue.md) | Specs, queue states, selection and parking |
 | [retention](references/retention.md) | Saving findings, evidence and handoffs |
 | [revisions](references/revisions.md) | Revisiting accepted decisions and changing objectives |
+| [scoping](references/scoping.md) | Service and story selection, prerequisites and marked passages |
 | [tdd](references/tdd.md) | TDD levels and verification |
 | [visuals](references/visuals.md) | Visual options and chosen references |
 | [workflow-guide](references/workflow-guide.md) | Loop principles, skill responsibilities and terminology |
@@ -42,6 +44,7 @@ Skills link these templates for their output records.
 - [agents-section.md.template](templates/agents-section.md.template): Lusona section for a project's agent instructions.
 - [batch.md.template](templates/batch.md.template): batch record.
 - [brainstorm.md.template](templates/brainstorm.md.template): discussion synthesis.
+- [epic.md.template](templates/epic.md.template): goal and concerns in one project note.
 - [evidence.md.template](templates/evidence.md.template): measurement or experiment evidence.
 - [history.md.template](templates/history.md.template): weekly history of closed work.
 - [notes.md.template](templates/notes.md.template): notes and investigation findings.
