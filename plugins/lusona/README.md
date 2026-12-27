@@ -22,6 +22,7 @@ contains the task rules and links its references with the point at which to read
 | [naming](references/naming.md) | Record names and helper commands |
 | [queue](references/queue.md) | Specs, queue states, selection and parking |
 | [retention](references/retention.md) | Saving findings, evidence and handoffs |
+| [revision-commands](references/revision-commands.md) | Revision inventory, review file format and coverage checks |
 | [revisions](references/revisions.md) | Revisiting accepted decisions and changing objectives |
 | [scoping](references/scoping.md) | Service and story selection, prerequisites and marked passages |
 | [tdd](references/tdd.md) | TDD levels and verification |

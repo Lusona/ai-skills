@@ -133,7 +133,7 @@ resuming dependent work, it runs `revision-check` against the saved review. An e
 last review reopens that record. If another owner must resolve a conflict, the handoff identifies
 the owner and the work waiting on them. Unaffected authorized work can continue. Changes to
 the product still require implementation authority.
-[Decision revisions](../plugins/lusona/references/revisions.md) · [Review file and checker](../plugins/lusona/references/naming.md#checking-a-saved-revision-review)
+[Decision revisions](../plugins/lusona/references/revisions.md) · [Review file and checker](../plugins/lusona/references/revision-commands.md#checking-a-saved-revision-review)
 
 A follow-up changes the current objective while preserving progress. It replaces the objective
 only when you explicitly cancel or replace it, or request an incompatible one.

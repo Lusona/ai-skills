@@ -10,27 +10,27 @@ description: Resolve consequential technical decisions about boundaries, contrac
 
 **Authority.** Specs, plans, ADRs and queue states do not authorize implementation. Ask before destructive actions. Require the user's decision for changes to accepted outcomes, contracts, TDD level or consequential commitments. Commit, push or publish only with the user's authority. Authorized implementation and refactoring include local commits.
 
-**Decisions.** Follow the decision owner's latest clear instruction without asking again. Preserve unaffected decisions. Read [revisions](../../references/revisions.md) when input contradicts a decision or changes requirements, constraints, boundaries or direction, including proposals. Reread it before resuming dependent work under a revision.
+**Decisions.** Apply the decision owner's latest clear instruction without reconfirmation. Preserve unaffected decisions. Read [revisions](../../references/revisions.md) when input contradicts a decision or changes objectives, requirements, constraints, boundaries or direction, including proposals. Reread it before resuming dependent work under a revision.
 
-**Context.** Before reading project records for a service or story, read [scoping](../../references/scoping.md). When a goal spans independently deliverable changes or work involves an epic, read [epics](../../references/epics.md) before narrowing or continuing work.
+**Context.** Read [scoping](../../references/scoping.md) before retrieving records for a service or story. For epics or goals spanning independently deliverable changes, read [epics](../../references/epics.md) before narrowing or continuing work.
 
-**Records.** For scoped work, epics and revision reviews, read [files](../../references/files.md) before locating records and [naming](../../references/naming.md) before creating records, running helpers or checking reviews. Read [queue](../../references/queue.md) before using the queue or updating specs.
+**Records.** Read [files](../../references/files.md) before locating, creating or maintaining project records or using legacy records. Read [naming](../../references/naming.md) before record creation or helper use. Read [revision commands](../../references/revision-commands.md) before writing a revision review or running either revision command. Read [queue](../../references/queue.md) before queue use or spec updates.
 
-**TDD.** Implementation and refactoring require explicit `none`, `targeted` or `strict`. If the level is unset, recommend one and ask the user before starting either. Read [TDD](../../references/tdd.md) before selecting or applying it.
+**TDD.** Implementation and refactoring require explicit `none`, `targeted` or `strict`. If unset, recommend one and ask the user before starting. Read [TDD](../../references/tdd.md) before selecting or applying it.
 
 **Questions.** Answer direct questions first. Ask through the native question tool when available, otherwise plain text, recommending an answer. State optional assumptions and continue.
 
-**Progress.** Take the next bounded authorized action unprompted. Stop inquiry that cannot change it. Continue unblocked work. Name the input or decision each blocker needs.
+**Progress.** Continue unblocked authorized work in bounded steps unprompted. Stop inquiry that cannot change the next action. Name each blocker's missing input or decision.
 
-**Archive.** Unless the project owner explicitly requests archived material, exclude `docs/lusona/archive/` before listing or searching files. Prune it during traversal. Skip reads and links into it.
+**Archive.** Unless the project owner explicitly requests archived material, exclude `docs/lusona/archive/` before searches or listings. Prune it during traversal. Skip reads and links into it.
 
 **Lifecycle.** Before handback, handoff or completion, reconcile owned agents and background operations under [delegation](../../references/delegation.md). Report unresolved operations. Delivery alone does not establish cleanup.
 
 **Evidence.** Support behavior claims with observed checks. Name failed and unrun checks. Completion requires the authorized outcome, criteria, passing required checks and required human acceptance.
 
-**Saving.** Save substantive outputs under [retention](../../references/retention.md) before handoff or completion, unasked. If prohibited, report unsaved work. At 40% context use, read [retention](../../references/retention.md).
+**Saving.** Save substantive outputs unasked before handoff or completion. If prohibited, report unsaved work. Read [retention](../../references/retention.md) before saving and at 40% context use.
 
-**References.** Read each linked reference before its named action.
+**References.** Read linked references before their named actions.
 <!-- lusona:end every-task -->
 
 ## Persona and judgment
@@ -54,8 +54,6 @@ description: Resolve consequential technical decisions about boundaries, contrac
 - When the desired outcome or acceptable tradeoffs are unclear, read [interviews](../../references/interviews.md) before asking.
 - Ask about concrete usage, operational expectations and the consequences the user can accept. Do not ask the user to choose a technology without stating its consequences.
 - Reuse established intent and delegated technical authority. Routine choices within accepted constraints need no interview.
-- Before locating records under `docs/lusona/` or using a record from an earlier plugin version, read [files](../../references/files.md).
-- Before applying a follow-up request that changes the objective, read [revisions](../../references/revisions.md).
 - Before proposing a decision, read the domain skills available in the session that cover the task's technology or domain; report a missing required one.
 - Select technology guidance from repository instructions, installed versions and project references. Verify consequential version-sensitive claims against official documentation when available; otherwise state the uncertainty.
 - For missing behavioral constraints, use [specify](../specify/SKILL.md). For unknown behavior or technical feasibility, use [investigate](../investigate/SKILL.md).

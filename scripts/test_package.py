@@ -106,6 +106,31 @@ class PackageTests(unittest.TestCase):
         for template in (plugin / 'templates').glob('*.template'):
             self.assertIn(f'](templates/{template.name})', catalog)
 
+    def test_revision_commands_are_discoverable_without_loading_the_schema(self):
+        _, plugin, _ = package.build(self.output)
+        naming = (plugin / 'references/naming.md').read_text()
+        for command in ('revision-inventory', 'revision-check'):
+            self.assertIn(f'| `{command}` |', naming)
+        self.assertNotIn('ruling_sha256', naming)
+        procedures = plugin / 'references/revision-commands.md'
+        text = procedures.read_text()
+        self.assertIn('## Revision inventory', text)
+        self.assertIn('## Checking a saved revision review', text)
+        self.assertIn('ruling_sha256', text)
+        for skill in (plugin / 'skills').glob('*/SKILL.md'):
+            common = skill.read_text().partition('<!-- lusona:end every-task -->')[0]
+            self.assertIn('](../../references/revision-commands.md)', common, skill)
+
+    def test_general_record_and_objective_triggers_are_shared(self):
+        _, plugin, _ = package.build(self.output)
+        for name in ('implement', 'refactor'):
+            skill = (plugin / 'skills' / name / 'SKILL.md').read_text()
+            common, _, local = skill.partition('<!-- lusona:end every-task -->')
+            for reference in ('files', 'revisions'):
+                link = f'](../../references/{reference}.md)'
+                self.assertIn(link, common)
+                self.assertNotIn(link, local)
+
     def test_queue_states_describe_outcomes_without_assigning_skills(self):
         _, plugin, _ = package.build(self.output)
         queue = (plugin / 'references/queue.md').read_text()

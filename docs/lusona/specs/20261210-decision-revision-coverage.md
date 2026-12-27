@@ -1,7 +1,7 @@
 # Spec 20261210-decision-revision-coverage: Verify review coverage after a decision changes
 
 Created: 2026-12-10
-Updated: 2026-12-11
+Updated: 2026-12-27
 
 Kind: feature
 Work item: [Check decision revision coverage](../history/2026-12-week-02.md)
@@ -40,7 +40,7 @@ Completion requires the agreed criteria, passing checks on the supported helpers
 
 ### W1 interface and verification
 
-Both `plugins/lusona/scripts/work-record` helpers expose a read-only `revision-inventory` command. The caller supplies the project root and any contract files designated by the project. The [command reference](../../../plugins/lusona/references/naming.md#revision-inventory) defines discovery and output. W1 verifies the resulting paths. W2 owns the review state and content fingerprints.
+Both `plugins/lusona/scripts/work-record` helpers expose a read-only `revision-inventory` command. The caller supplies the project root and any contract files designated by the project. The [command reference](../../../plugins/lusona/references/revision-commands.md#revision-inventory) defines discovery and output. W1 verifies the resulting paths. W2 owns the review state and content fingerprints.
 
 The W1 changes cover the Bash and PowerShell helpers, their corresponding `scripts/test-work-record` suites, the command reference and the changelog. Check both helpers against the same working trees and inspect the packaged command before handoff.
 
@@ -64,7 +64,7 @@ W1 [skill audit](../../skill-audit.md): pass after the evidence above was record
 
 ### W2 results — 2026-12-11
 
-- The [command reference](../../../plugins/lusona/references/naming.md#checking-a-saved-revision-review) gives the versioned JSON format, how to resume a review, the issue fields and exit codes. The reviewer supplies the ruling, source scope and dispositions. A passing check certifies coverage and freshness for those inputs. It cannot establish that the reviewer interpreted a clause correctly.
+- The [command reference](../../../plugins/lusona/references/revision-commands.md#checking-a-saved-revision-review) gives the versioned JSON format, how to resume a review, the issue fields and exit codes. The reviewer supplies the ruling, source scope and dispositions. A passing check certifies coverage and freshness for those inputs. It cannot establish that the reviewer interpreted a clause correctly.
 - Targeted red: both suites invoked the actual helper before implementation. Each call returned 1 with `Unknown command: revision-check` where a valid, complete review needed 0 or an outstanding review needed 2. Cases included changed rulings and contents, new paths, deletion or rename, and unresolved dependencies. Final green: `bash scripts/test-work-record.sh` exited 0 with `Work-record behavioral checks passed.` The PowerShell suite exited 0 with 688 assertions on PowerShell 7.6.10. An unreadable record returned 1 and no partial report.
 - A shared fixture ran both helpers in fresh processes on nine states of the same ledger. The checks compared exact issue paths and reasons, owner and blocked work, ruling fingerprints, binary content hashes, and exit codes. The fixture covered a partial revision, a clean review, invalidation, resolution, a rename and a missing designated contract. A separate packaged-command check reported 65 missing reviews, matched independently computed hashes for every source and returned 0 from both helpers after supplying the synthetic completed review.
 - Bash used jq 1.8.2. Both sha256sum and the shasum fallback produced the expected binary hash. The minimum jq 1.6 version, native macOS, Windows, Windows PowerShell 5.1 and live plugin installation or interactive use remain untested.
