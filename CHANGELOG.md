@@ -5,14 +5,18 @@ local date, not a verified publication date. Version 3.1.1 is an untagged local 
 2.0.5 were tagged after their entries were written; their headings keep the wording of that
 time. The entries distinguish source updates from published releases.
 
+## 3.4.1 — 2026-12-27
+
+- Name the revision command reference in `naming` and `revisions`. Define a
+  routine trial and multiple coordinated writers.
+- State the closeout commit's authority, the refactoring baseline's check scope,
+  the sections to reread after a result, where templates are linked and the
+  reply form when no example matches.
+- Align the user guide with the TDD and spec rules and correct stale status text
+  in three records.
+
 ## 3.4.0 — 2026-12-27
 
-- 2026-12-27 source update after the tag. Name the revision command reference
-  in `naming` and `revisions`. Define a routine trial and coordinated writers.
-  State the closeout commit's authority, the refactoring baseline's check scope,
-  the sections to reread after a result, where templates are linked and the
-  reply form when no example matches. Align the user guide with the TDD and
-  spec rules and correct stale status text in three records.
 - 2026-12-27 source update. Share record and objective change triggers.
   Separate revision procedures from naming, select one reply example
   and limit routine rereads after delegated work to three sections.
