@@ -26,7 +26,7 @@ Read before locating, creating or maintaining a project record under `docs/luson
 | `docs/lusona/batches/<batch-slug>.md` | Coordinator-owned batch selection, authority, assignments, recovery pointers and current batch handoff |
 | `docs/lusona/visuals/<record-id>/` | Chosen UI option's HTML and PNGs per state, or a diagram's Mermaid Markdown, with its `reference.md` binding list; `<record-id>` is the owning spec or ADR basename or the notes slug |
 
-Records created from earlier templates stay valid. New records may use the current templates.
+Records created from earlier templates stay valid. New records may use the current templates, which the skill or reference that uses them links.
 
 ## Existing records
 

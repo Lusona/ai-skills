@@ -71,6 +71,7 @@ Supply context this way:
 ## Independent review
 
 - Independent review is required when user or repository rules require it, or when the change affects security boundaries, persistent data or shared contracts, or has multiple coordinated writers.
+- For the independent review and spec requirements, multiple coordinated writers means two or more agents edit files of the same change. A coordinator that only integrates, verifies or writes records does not count.
 - Decide at entry, and again when scope grows.
 - Give the reviewer the agreement, the actual diff and the verification evidence, without the implementer's conclusions.
 - A persona change is not independence. Reuse a leaf for review only when it did not write the change and has not received the implementer's conclusions.
@@ -112,7 +113,7 @@ Return these fields, with `none` where a field does not apply:
 
 ## Evaluate results
 
-When inputs to model routing, ownership or independent review change, reread the affected sections before continuing.
+When inputs to model routing, ownership or independent review change, reread the affected section before continuing: Model routing, Assignment contract, Task lifecycle or Independent review.
 
 1. Preserve each result and its recovery evidence.
 2. Inspect it against the assignment. Decide acceptance separately from the leaf's status.

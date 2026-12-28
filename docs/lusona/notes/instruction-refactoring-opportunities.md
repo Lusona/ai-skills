@@ -6,6 +6,8 @@
 
 The user requested a review and list only. These are proposals. No instruction, queue, or accepted decision changed. The installed refactor skill was 3.3.0. The findings concern the 3.4.0 checkout.
 
+Status on 2026-12-27: all 12 items below were applied in commits `a299c9b` to `290edb0`. The [decisions spec](../specs/20261227-clarify-workflow-decisions.md) and the [reference reads spec](../specs/20261227-reduce-workflow-reference-reads.md) own the results. The proposals and the proposed first change below are historical.
+
 ### Token costs
 
 The 16 skill files contain 41,638 tokens. Each includes 640 tokens of shared task rules and 479 of reply instructions. The two sources account for 17,904 tokens across the files (43.0%), excluding marker comments. **One skill carries 1,119 shared tokens.** Moving unchanged text between generated regions does not reduce the cost of reading it.

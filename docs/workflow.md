@@ -22,7 +22,7 @@ authorization for a fixed selection of queue items; see its [coordination rules]
 for concurrency and repair limits.
 
 > [!IMPORTANT]
-> Implementation requires an explicitly selected TDD level. There is no default.
+> Implementation and refactoring require an explicitly selected TDD level. There is no default.
 
 | TDD level | Requirement |
 | --- | --- |
@@ -31,8 +31,9 @@ for concurrency and repair limits.
 | `strict` | Test first for every new or changed testable behavior |
 
 Select it in your request or as a standing preference in `docs/lusona/README.md`, `CLAUDE.md`,
-or `AGENTS.md`. Until you select a level, the agent only defines and plans, then asks with a
-recommendation. It records the level and source and asks before revising an infeasible level.
+or `AGENTS.md`. Until you select a level, the agent defines, plans and does standalone
+reviews, then asks with a recommendation before implementing or refactoring. It records
+the level and source and asks before revising an infeasible level.
 See [TDD and verification](../plugins/lusona/references/tdd.md).
 
 Within authorized scope, the agent continues bounded work without another command. When a
@@ -67,7 +68,8 @@ was not saved. Without setup, skills create the records their work needs.
 Specs go in `specs/`, architecture decisions in `adr/`, and direct changes without a spec in
 `notes/`. Product work uses `product.md`; batch work uses `batches/`. The work queue is `work.md`.
 A spec and queue row are required when the skill produces a spec, you request one or tracking,
-a spec already exists, or the change needs independent review because of what it affects.
+a spec already exists, or the change has multiple coordinated writers or needs independent
+review because of what it affects.
 Queue states do not authorize work. See [record locations](../plugins/lusona/references/files.md)
 and [queue rules](../plugins/lusona/references/queue.md).
 

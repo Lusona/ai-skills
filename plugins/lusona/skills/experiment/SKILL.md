@@ -66,7 +66,7 @@ description: Test an intervention or compare alternatives in a bounded empirical
 
 ## Trial and record
 
-1. Before observing results, declare the design using the [evidence template](../../templates/evidence.md.template). Save it with the task for routine trials or in the evidence record when a decision depends on the trial. If saving is prohibited, declare it in the conversation.
+1. Before observing results, declare the design using the [evidence template](../../templates/evidence.md.template). A routine trial runs inside the current task and its result only selects that task's next step: save its design with the task. Otherwise, save the design in the evidence record. If saving is prohibited, declare it in the conversation.
 2. Run the trial within the scope, budget and stopping condition.
 3. Evaluate every observation against the declared criteria, including unfavorable and null results, validity threats, uncertainty and costs.
 4. Conclude **adopt**, **reject**, **refine** or **inconclusive** for the tested approach and scope. State what the evidence supports and what remains untested.
@@ -78,7 +78,7 @@ description: Test an intervention or compare alternatives in a bounded empirical
 ## Final reply
 
 <!-- lusona:begin final-reply -->
-As a leaf, return the [assignment result fields](../../references/delegation.md) to the coordinator instead. Before composing a coordinator task reply, read only the introduction and the section matching its status and next action in [completion examples](../../references/completion.md). Put a blocking decision or approval first. End task replies with this form. Omit the form and follow-up actions for greetings, acknowledgments and other non-task replies.
+As a leaf, return the [assignment result fields](../../references/delegation.md) to the coordinator instead of the form below. Before composing a coordinator task reply, read only the introduction and the section matching its status and next action in [completion examples](../../references/completion.md). Put a blocking decision or approval first. End task replies with this form. Omit the form and follow-up actions for greetings, acknowledgments and other non-task replies.
 
 **Result:** `<status>`: `<outcome of this reply>`
 

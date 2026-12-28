@@ -69,7 +69,7 @@ description: Restructure implemented product code in bounded, behavior-preservin
 ## Increments and record
 
 1. Maintain the item's queue state under the [queue](../../references/queue.md) rules.
-2. Run existing checks. Report pre-existing failures separately from regressions. Add required characterization tests against unchanged behavior.
+2. Run the existing checks that exercise the affected path. Report pre-existing failures separately from regressions. Add required characterization tests against unchanged behavior.
 3. Before editing production code, record a passing baseline that exercises the affected path. If an existing defect prevents verification, pause dependent edits and propose separate investigation or repair.
 4. Change the code in reversible increments. Run focused regression checks after each increment. Record sequencing only when dependencies or recovery require it.
 5. Run assignments in parallel only when they are independent. Start dependent work after its prerequisites are verified.
@@ -85,7 +85,7 @@ description: Restructure implemented product code in bounded, behavior-preservin
 ## Final reply
 
 <!-- lusona:begin final-reply -->
-As a leaf, return the [assignment result fields](../../references/delegation.md) to the coordinator instead. Before composing a coordinator task reply, read only the introduction and the section matching its status and next action in [completion examples](../../references/completion.md). Put a blocking decision or approval first. End task replies with this form. Omit the form and follow-up actions for greetings, acknowledgments and other non-task replies.
+As a leaf, return the [assignment result fields](../../references/delegation.md) to the coordinator instead of the form below. Before composing a coordinator task reply, read only the introduction and the section matching its status and next action in [completion examples](../../references/completion.md). Put a blocking decision or approval first. End task replies with this form. Omit the form and follow-up actions for greetings, acknowledgments and other non-task replies.
 
 **Result:** `<status>`: `<outcome of this reply>`
 

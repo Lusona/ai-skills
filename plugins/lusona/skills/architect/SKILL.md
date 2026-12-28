@@ -86,7 +86,7 @@ Apply each practice that matches the selected decision; do not run them all as a
 ## Final reply
 
 <!-- lusona:begin final-reply -->
-As a leaf, return the [assignment result fields](../../references/delegation.md) to the coordinator instead. Before composing a coordinator task reply, read only the introduction and the section matching its status and next action in [completion examples](../../references/completion.md). Put a blocking decision or approval first. End task replies with this form. Omit the form and follow-up actions for greetings, acknowledgments and other non-task replies.
+As a leaf, return the [assignment result fields](../../references/delegation.md) to the coordinator instead of the form below. Before composing a coordinator task reply, read only the introduction and the section matching its status and next action in [completion examples](../../references/completion.md). Put a blocking decision or approval first. End task replies with this form. Omit the form and follow-up actions for greetings, acknowledgments and other non-task replies.
 
 **Result:** `<status>`: `<outcome of this reply>`
 

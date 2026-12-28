@@ -101,6 +101,7 @@ Pass a command followed by its arguments to the resolved helper. Quote titles an
 - Weeks are month-local: 01 covers days 1–7, 02 covers 8–14, through 05 for 29–end.
 - `init-history`, `init-notes` and `init-queue` print the absolute path and preserve existing regular files.
 - Initialization never overwrites or merges records.
+- `revision-inventory` and `revision-check` have their own reference, revision commands. The skill's Records rule links it.
 
 For `context`, exit 0 means the lookup completed. Exit 2 returns a partial view with issues.
 Exit 1 means invalid arguments or a failed lookup. Read stderr and resolve the failure before relying on the result.

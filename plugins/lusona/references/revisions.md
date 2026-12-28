@@ -51,7 +51,7 @@ Start a revision review when a direction changes or such a change remains propos
 Skip the inventory for a clarification that changes no assumption and needs no reconciliation.
 Do not run it for unrelated work without a revision.
 
-1. As coordinator with write authority, save one review file at `docs/lusona/notes/<revision-id>.json` using the revision command schema. Use a distinct ID per revision. Keep the path and ID when resuming.
+1. As coordinator with write authority, save one review file at `docs/lusona/notes/<revision-id>.json` using the schema in the revision commands reference that the skill's Records rule links. Use a distinct ID per revision. Keep the path and ID when resuming.
 2. Link that review from the owning decision and each affected current handoff. Record the previous claim, new direction and source of authority. State when authority remains pending.
 3. Declare the project's designated contract files. Use `revision-inventory` and `revision-check` to identify the records and current fingerprints. Include unlinked, untracked and legacy records regardless of age or queue state. Exclude the archive.
 4. Inspect the current contents of each outstanding path. Use links and searches to prioritize, not to exclude records. Identify passages that depend on the changed assumption, including dependencies introduced by edits.

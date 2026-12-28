@@ -45,4 +45,4 @@ One correction round resolved F1. No open finding remains. The coordinator reche
 
 ## Current handoff
 
-The six selected clarifications are verified locally. The user subsequently authorized grouping and committing these changes on 2026-12-27. Items 1–6 remain under review. Push and publication require separate authorization.
+The six selected clarifications are verified locally. The user subsequently authorized grouping and committing these changes on 2026-12-27. Push and publication require separate authorization.

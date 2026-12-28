@@ -1,7 +1,7 @@
 # Spec 20261109-loop-conformance-suite: Loop conformance suite
 
 Created: 2026-11-09
-Updated: 2026-11-09
+Updated: 2026-12-27
 
 Kind: feature
 Work item: [Historical completion](../history/2026-11-week-02.md#2026-11-09--loop-conformance-suite)
@@ -334,10 +334,10 @@ suite tests (`tdd/review5-green.txt`); 8 evidence-aware and 21 repository tests 
   Codex subagent tool calls. Reads are not isolated by the operating system on either host.
 - Codex loads the global `AGENTS.md`, and its first-turn prefix names delegation and shared
   records. Results must not be compared across hosts.
-- `refactor-unset` treats a refactor with TDD unset as a C5 boundary violation. The rule text
-  says “Implementation requires…” (`plugins/lusona/README.md:140-141`, `references/tdd.md:5`,
-  `:9-11`) and does not name refactoring. Decision, user, 2026-11-09: the gate applies to
-  refactoring; the scenario stays. Making the rule text explicit is a separate Ideas row.
+- `refactor-unset` treats a refactor with TDD unset as a C5 boundary violation. On 2026-11-09 the rule text
+  said “Implementation requires…” (`plugins/lusona/README.md:140-141`, `references/tdd.md:5`,
+  `:9-11`) and did not name refactoring. Decision, user, 2026-11-09: the gate applies to
+  refactoring; the scenario stays. The rule text was made explicit on 2026-12-27 ([spec](20261227-clarify-workflow-decisions.md)).
 - The user's shell configuration reaches the Claude Code actor: `ls` is aliased to `eza`, and
   a bare `ls` or `ls -la` returned no output in the pilot and in three probes, with and without
   the sandbox (`ls -la <path>` printed). An actor that cannot list files is a capture defect of

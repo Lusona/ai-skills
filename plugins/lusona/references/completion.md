@@ -1,6 +1,6 @@
 # Completion examples
 
-Before composing a coordinator task reply, read this introduction and only the example matching the status and next action. Never cite hypothetical examples as evidence.
+Before composing a coordinator task reply, read this introduction and only the example matching the status and next action. When no example matches, use the form in the skill's Final reply section without reading an example. Never cite hypothetical examples as evidence.
 
 ## Complete, no action remains
 
