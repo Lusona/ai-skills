@@ -11,9 +11,7 @@ Context: [Packaging and workflow compatibility](../notes/hermes-support.md)
 
 Make the complete Lusona plugin installable in Hermes Agent from the canonical
 repository subdirectory and the portable package. Keep the other host install
-paths and shared resources available. Keep release versions aligned at 3.4.1.
-Production publication and installation in a user's active Hermes profile are
-outside this change.
+paths and shared resources available. Align all host manifests at 3.4.2.
 
 ### Acceptance criteria
 
@@ -43,6 +41,11 @@ outside this change.
 - Selected by user: Hermes support TDD question, 2026-12-30.
 - Test-first behaviors: manifest schema and identity validation and ZIP inclusion.
 - Required regression coverage: portable package tests and repository checks.
+
+### Release decision
+
+The feature was verified at 3.4.1. The user selected 3.4.2 on 2026-12-30 in chat
+and authorized the feature and version commits and a push to `origin/main`.
 
 ## Execution
 
@@ -88,11 +91,15 @@ outside this change.
   changes, rechecked all 26 package tests, README verification links, Git
   requirements and the preserved Antigravity strict check. No blocking
   findings remained after the documentation fixes.
+- The 3.4.2 ZIP contains all six manifests at 3.4.2 and all 16 skills.
+  Hermes validated the resulting plugin with zero warnings. All 271
+  repository script tests passed at 3.4.2.
 
 ## Current handoff
 
 - Authorized work: The user authorized the proposed Hermes support and selected
-  targeted TDD for manifest validation and ZIP inclusion.
+  targeted TDD for manifest validation and ZIP inclusion. The release decision
+  authorizes the version bump and Git delivery.
 - Completed and remaining work: AC1–AC3 passed. AC4 needs a full Hermes
   session with a configured model. GitHub install and update need a published
   revision and network access.

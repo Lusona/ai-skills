@@ -5,7 +5,7 @@ local date, not a verified publication date. Version 3.1.1 is an untagged local 
 2.0.5 were tagged after their entries were written; their headings keep the wording of that
 time. The entries distinguish source updates from published releases.
 
-## Unreleased
+## 3.4.2 — 2026-12-30
 
 - Add Hermes Agent packaging and document installation and qualified skill
   commands.

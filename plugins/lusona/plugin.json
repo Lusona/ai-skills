@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "lusona",
-  "version": "3.4.1",
+  "version": "3.4.2",
   "description": "Iterative product and engineering work with explicit outcomes, evidence, authorization, TDD, and bounded batch coordination.",
   "license": "MIT"
 }
