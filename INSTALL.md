@@ -1,7 +1,7 @@
 # Install Lusona Skills
 
 Choose your host: [Antigravity](#antigravity), [Claude Code](#claude-code),
-[Codex](#codex), [Cursor](#cursor), or [Xcode](#xcode).
+[Codex](#codex), [Cursor](#cursor), [Hermes Agent](#hermes-agent), or [Xcode](#xcode).
 
 Install the full **Lusona Skills** plugin (`lusona`). Individual skill directories
 lack the shared references, templates, and scripts they need.
@@ -10,7 +10,8 @@ lack the shared references, templates, and scripts they need.
 
 - A supported host with plugin support. Xcode requires version 27 and an enabled
   coding agent under **Settings > Intelligence**.
-- Git for Claude Code and Codex installation; GitHub access for downloads and updates.
+- Git for Claude Code and Codex installation and for Hermes installs and
+  updates from Git. GitHub access for downloads and updates from GitHub.
 - Bash on Unix or WSL, or Windows PowerShell 5.1 / PowerShell 7 on Windows, for
   creating project records. See [helper requirements](plugins/lusona/references/naming.md#running-the-helper).
   [Service and story lookups](plugins/lusona/references/scoping.md) run in the same
@@ -75,7 +76,7 @@ shared-resource loading have not been tested. See Google's
 From a [local checkout](#install-from-a-local-checkout), run:
 
 ```bash
-agy plugin validate --strict "$PWD/plugins/lusona"
+agy plugin validate "$PWD/plugins/lusona"
 agy plugin install "$PWD/plugins/lusona"
 agy plugin list --json
 ```
@@ -83,6 +84,9 @@ agy plugin list --json
 For a [portable package](#portable-package), use the absolute path to the extracted
 `lusona-ai-skills/plugins/lusona/` directory instead. Keep the installed source
 directory available.
+
+Antigravity reports that it ignores the root `plugin.json` because its own
+manifest takes precedence. Strict validation treats this warning as a failure.
 
 ## Claude Code
 
@@ -120,6 +124,42 @@ for marketplace options.
 These steps follow [Cursor's plugin documentation](https://cursor.com/docs/plugins).
 Installation and skill invocation have not been tested in Cursor.
 
+## Hermes Agent
+
+```bash
+hermes plugins install lusona/ai-skills/plugins/lusona --enable
+hermes plugins list
+```
+
+The install targets the plugin subdirectory in the active Hermes agent. Check
+that `lusona` is enabled. Start a new interactive session in your project and
+run `/lusona:status` or `/lusona:setup`.
+
+For a local checkout or portable package, copy the complete
+`plugins/lusona/` directory to the active agent's `plugins/lusona/` directory
+(`~/.hermes/plugins/lusona/` for the default agent). Add `lusona` to
+`plugins.enabled` in the agent's configuration and confirm with
+`hermes plugins list`. Keep the directory structure intact so skills can find
+their shared references, templates, and scripts.
+
+Hermes exposes each loaded skill's absolute directory. When working with a
+shared resource, resolve its path from that directory and use the file or
+terminal tool. The Hermes skill viewer serves files within the individual
+skill directory.
+
+See the [Hermes plugin guide](https://hermesagent.com/docs/user-guide/features/plugins)
+for install scopes and [portable plugin support](https://hermesagent.com/docs/developer-guide/plugins#portable-agent-plugins-v1-packages)
+for the package format. See [verification](#hermes-verification) for test coverage.
+
+### Hermes verification
+
+In a disposable agent, the local copy appeared in the plugin list, enabled
+through configuration, and could be removed. Hermes found all 16 skills.
+Separate runtime checks loaded `/lusona:status`, accepted a simulated answer
+through the native question tool, and ran one bounded delegated task with
+a mock model. GitHub installation, updates, and a full interactive session
+remain unverified.
+
 ## Xcode
 
 1. In Xcode 27, open **Settings > Intelligence** and enable a coding agent.
@@ -139,8 +179,8 @@ Installation and skill invocation have not been tested in Xcode.
 ## First use
 
 Run `status` to explain the workflow or assess your project. You can run `setup`
-in a new or existing project. Use `/lusona:setup` in Claude Code, `$lusona:setup`
-in Codex, or `setup` in your host's skill UI.
+in a new or existing project. Use `/lusona:setup` in Claude Code or Hermes,
+`$lusona:setup` in Codex, or `setup` in your host's skill UI.
 
 Setup creates `docs/lusona/` and the work queue when needed. It asks you to approve
 the exact text before adding Lusona instructions to `AGENTS.md` or an import to
@@ -183,6 +223,7 @@ codex plugin add lusona@lusona-ai-skills
 ```
 
 For Antigravity, use the [local plugin commands](#local-checkout-or-portable-package).
+For Hermes, use the [local copy and enable steps](#hermes-agent).
 For Xcode, use the [file import option](#xcode). Keep the checkout available for updates.
 
 Use one marketplace source: GitHub or a local directory. Before switching, inspect
@@ -212,6 +253,8 @@ Extract the ZIP to a location you will keep, then install:
   from the extracted `lusona-ai-skills/` directory, skipping the clone step.
 - **Antigravity:** install the extracted `lusona-ai-skills/plugins/lusona/` directory.
 - **Cursor:** use the [GitHub installation](#cursor).
+- **Hermes:** copy and enable the extracted `lusona-ai-skills/plugins/lusona/`
+  directory using the [Hermes steps](#hermes-agent).
 
 Packages include the full plugin and shared resources, and exclude repository
 project records.
@@ -238,6 +281,15 @@ codex plugin add lusona@lusona-ai-skills
 agy plugin install https://github.com/lusona/ai-skills.git
 agy plugin list --json
 ```
+
+**Hermes Agent**
+
+```bash
+hermes plugins update lusona
+```
+
+For a local copy, close Hermes and replace only the installed `lusona/` directory
+with the complete new plugin directory before restarting.
 
 For local installs, update the checkout or extract a new package, then rerun your
 host's install command. For manually copied App/IDE plugins, close the host, save
@@ -273,6 +325,12 @@ agy plugin list --json
 In **Antigravity App**, uninstall Lusona from **Customizations > Installed**.
 For a manual App/IDE install, remove only the `lusona/` directory you copied.
 A global installation may be shared by the App and IDE; reopen both to check removal.
+
+**Hermes Agent**
+
+```bash
+hermes plugins remove lusona
+```
 
 Manage **Cursor** plugins in **Customize** and **Xcode** plugins in
 **Settings > Intelligence > Agents > Plug-ins**.

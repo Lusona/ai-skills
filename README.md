@@ -42,6 +42,14 @@ agy plugin list --json
 Check that `lusona` is enabled. In the App, check **Customizations > Installed**;
 in the standalone IDE, check **Customizations** in the agent side panel.
 
+**Hermes Agent** — run in a terminal.
+
+```bash
+hermes plugins install lusona/ai-skills/plugins/lusona --enable
+```
+
+See [Hermes verification](INSTALL.md#hermes-verification) for the tested workflows.
+
 **Cursor** — open **Customize > From GitHub Repository**, enter
 `https://github.com/lusona/ai-skills`, select **Lusona Skills**, click **Install**,
 and choose project or user scope.
@@ -62,6 +70,7 @@ use **explore** to discuss an idea for an empty project.
 | Application | Invoke status |
 | --- | --- |
 | Claude Code | `/lusona:status` |
+| Hermes Agent | `/lusona:status` |
 | Codex CLI | `$lusona:status` |
 | Codex desktop app | `$lusona:status` or `/lusona:status`, or select `status` in the skill UI |
 | Antigravity App and CLI | `/status` |

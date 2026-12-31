@@ -131,9 +131,17 @@ python3 scripts/package.py --output tmp/my-change-package
 ```
 
 For Antigravity metadata or package changes, run `python3 scripts/test_package.py`.
-When Antigravity CLI is available, also run `agy plugin validate plugins/lusona --strict`
-and validate the extracted plugin directory. Report native checks separately from live
-installation and invocation tests; package success does not establish host integration.
+When Antigravity CLI is available, run `agy plugin validate plugins/lusona` and
+validate the extracted plugin directory. Antigravity warns that it ignores the
+Hermes manifest at the plugin root. Also run strict validation on scratch
+copies of the checkout and extracted plugin under `tmp/`. Omit the root
+`plugin.json` from those copies. Report native checks separately from live
+installation and invocation tests.
+
+For Hermes metadata or package changes, run `python3 scripts/test_package.py`.
+When Hermes is available, run `hermes plugins validate plugins/lusona` and
+validate the extracted plugin directory. Use a disposable Hermes agent when
+testing install and skill invocation.
 
 For changes to the work-record helper, run its behavioral checks. Scoped lookup
 must work with an empty `PATH` after the caller starts Bash or PowerShell.

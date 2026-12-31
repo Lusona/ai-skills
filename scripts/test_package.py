@@ -17,6 +17,7 @@ SPEC = importlib.util.spec_from_file_location('package', ROOT / 'scripts/package
 package = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(package)
 ANTIGRAVITY = Path('.antigravity-plugin/plugin.json')
+HERMES_SCHEMA = 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json'
 
 
 class PackageTests(unittest.TestCase):
@@ -57,6 +58,9 @@ class PackageTests(unittest.TestCase):
         self.manifest.parent.mkdir(exist_ok=True)
         version = json.loads((self.source / '.codex-plugin/plugin.json').read_text())['version']
         self.manifest.write_text(json.dumps({'name': 'lusona', 'version': version}))
+        self.hermes_manifest = self.source / 'plugin.json'
+        self.hermes_manifest.write_text(json.dumps({'$schema': HERMES_SCHEMA,
+                                                    'name': 'lusona', 'version': version}))
         reference = self.root / ANTIGRAVITY
         reference.parent.mkdir(exist_ok=True)
         reference.write_text(json.dumps({'name': 'lusona', 'version': version,
@@ -74,6 +78,15 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(native['name'], 'lusona')
         self.assertEqual(native['displayName'], 'Lusona Skills')
         self.assertEqual(native['version'], codex['version'])
+
+    def test_canonical_hermes_manifest(self):
+        manifest = ROOT / package.PLUGIN / 'plugin.json'
+        self.assertTrue(manifest.is_file(), 'Canonical Hermes metadata must exist.')
+        portable = json.loads(manifest.read_text())
+        codex = json.loads((ROOT / package.PLUGIN / '.codex-plugin/plugin.json').read_text())
+        self.assertEqual(portable['$schema'], HERMES_SCHEMA)
+        self.assertEqual(portable['name'], 'lusona')
+        self.assertEqual(portable['version'], codex['version'])
 
     def test_design_is_discoverable_through_native_skill_directories(self):
         self.assert_design_discoverable(ROOT)
@@ -207,6 +220,29 @@ class PackageTests(unittest.TestCase):
         self.assertEqual((catalog / ANTIGRAVITY).read_bytes(),
                          (self.root / ANTIGRAVITY).read_bytes())
 
+    def test_package_archives_hermes_manifest(self):
+        _, plugin, archive = package.build(self.output)
+        archived = (plugin / 'plugin.json').relative_to(self.output).as_posix()
+        with ZipFile(archive) as bundle:
+            self.assertIn(archived, bundle.namelist())
+            self.assertEqual(bundle.read(archived), self.hermes_manifest.read_bytes())
+
+    def test_rejects_hermes_manifest_mismatch(self):
+        original = json.loads(self.hermes_manifest.read_text())
+        cases = (
+            ('$schema', 'https://agent-plugins.org/schemas/2.0.0/plugin.schema.json',
+             'Hermes manifest must declare the Agent Plugins v1.0.0 schema'),
+            ('name', 'other-plugin', 'Native manifest names must match'),
+            ('version', '0.0.0', 'Native manifest versions must match'),
+        )
+        for field, value, error in cases:
+            with self.subTest(field=field):
+                self.hermes_manifest.write_text(json.dumps({**original, field: value}))
+                output = self.output.with_name(f'output-hermes-{field}')
+                with self.assertRaisesRegex(ValueError, error):
+                    package.build(output)
+                self.assertFalse(output.exists())
+
     def test_rejects_root_antigravity_reference_mismatch(self):
         for field, value in (('name', 'other-plugin'), ('version', '0.0.0'),
                              ('skills', './unrelated-skills')):
@@ -232,7 +268,7 @@ class PackageTests(unittest.TestCase):
         extra.write_text('project data')
 
         catalog, plugin, archive = package.build(self.output)
-        selected = {Path('README.md'), Path('LICENSE'), ANTIGRAVITY,
+        selected = {Path('README.md'), Path('LICENSE'), ANTIGRAVITY, Path('plugin.json'),
                     Path('.codex-plugin/plugin.json'), Path('.claude-plugin/plugin.json'),
                     Path('.cursor-plugin/plugin.json')}
         for directory in ('skills', 'templates', 'scripts', 'references', 'assets'):

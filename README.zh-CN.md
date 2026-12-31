@@ -41,6 +41,14 @@ agy plugin list --json
 确认 `lusona` 已启用。App 中请查看 **Customizations > Installed**；
 独立 IDE 中请查看智能体侧面板的 **Customizations**。
 
+**Hermes Agent** — 在终端运行。
+
+```bash
+hermes plugins install lusona/ai-skills/plugins/lusona --enable
+```
+
+已测试的操作见 [Hermes 验证结果](INSTALL.md#hermes-verification)。
+
 **Cursor** — 打开 **Customize > From GitHub Repository**，输入
 `https://github.com/lusona/ai-skills`，选择 **Lusona Skills**，点击 **Install**，
 然后选择项目或用户范围。
@@ -61,6 +69,7 @@ agy plugin list --json
 | 应用 | 调用 status |
 | --- | --- |
 | Claude Code | `/lusona:status` |
+| Hermes Agent | `/lusona:status` |
 | Codex CLI | `$lusona:status` |
 | Codex 桌面应用 | `$lusona:status` 或 `/lusona:status`，或在技能界面选择 `status` |
 | Antigravity App 和 CLI | `/status` |

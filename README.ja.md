@@ -42,6 +42,14 @@ agy plugin list --json
 `lusona` が有効になっていることを確認します。App では **Customizations > Installed**、
 スタンドアロン IDE ではエージェントのサイドパネルの **Customizations** を確認してください。
 
+**Hermes Agent** — ターミナルで実行します。
+
+```bash
+hermes plugins install lusona/ai-skills/plugins/lusona --enable
+```
+
+[Hermes の検証結果](INSTALL.md#hermes-verification)で、確認済みの操作を参照できます。
+
 **Cursor** — **Customize > From GitHub Repository** を開き、
 `https://github.com/lusona/ai-skills` を入力します。**Lusona Skills** を選び、**Install** をクリックし、
 プロジェクトまたはユーザーの範囲を選びます。
@@ -62,6 +70,7 @@ agy plugin list --json
 | アプリ | status の呼び出し方 |
 | --- | --- |
 | Claude Code | `/lusona:status` |
+| Hermes Agent | `/lusona:status` |
 | Codex CLI | `$lusona:status` |
 | Codex デスクトップアプリ | `$lusona:status` または `/lusona:status`、またはスキル選択画面で `status` を選ぶ |
 | Antigravity App と CLI | `/status` |

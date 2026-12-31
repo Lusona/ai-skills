@@ -11,6 +11,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = Path('plugins/lusona')
 ANTIGRAVITY_REFERENCE = Path('.antigravity-plugin/plugin.json')
+AGENT_PLUGIN_SCHEMA = 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json'
 CATALOGS = (Path('.agents/plugins/marketplace.json'), Path('.claude-plugin/marketplace.json'),
             Path('.cursor-plugin/marketplace.json'))
 
@@ -45,7 +46,10 @@ def build(output, source_dir=PLUGIN):
     claude = json.loads((source / '.claude-plugin/plugin.json').read_text())
     cursor = json.loads((source / '.cursor-plugin/plugin.json').read_text())
     antigravity = json.loads((source / '.antigravity-plugin/plugin.json').read_text())
-    manifests = (codex, claude, cursor, antigravity)
+    hermes = json.loads((source / 'plugin.json').read_text())
+    if not isinstance(hermes, dict) or hermes.get('$schema') != AGENT_PLUGIN_SCHEMA:
+        raise ValueError('Hermes manifest must declare the Agent Plugins v1.0.0 schema.')
+    manifests = (codex, claude, cursor, antigravity, hermes)
     if any(manifest['name'] != PLUGIN.name for manifest in manifests):
         raise ValueError('Native manifest names must match the plugin directory.')
     if (any(manifest['version'] != codex['version'] for manifest in manifests)
@@ -76,7 +80,7 @@ def build(output, source_dir=PLUGIN):
     plugin = catalog / PLUGIN
     plugin.mkdir(parents=True)
     # Explicit selection excludes consuming projects and their live queues.
-    for name in ('README.md', 'LICENSE', '.codex-plugin/plugin.json',
+    for name in ('README.md', 'LICENSE', 'plugin.json', '.codex-plugin/plugin.json',
                  '.claude-plugin/plugin.json',
                  '.cursor-plugin/plugin.json', '.antigravity-plugin/plugin.json'):
         destination = plugin / name

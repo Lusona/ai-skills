@@ -18,6 +18,7 @@ Invoke the skill in your host, then state what you need:
 | Host | Invocation |
 | --- | --- |
 | Claude Code | `/lusona:<skill>`, for example `/lusona:status` |
+| Hermes Agent | `/lusona:<skill>`, for example `/lusona:status` |
 | Codex CLI | `$lusona:<skill>`, for example `$lusona:status` |
 | Codex desktop app | `$lusona:<skill>` or `/lusona:<skill>`, or select it from the skill UI |
 | Cursor | Type `/` in Agent chat and select the skill |

@@ -6,6 +6,7 @@ States: Ideas → Ready → Doing → Review → Done. Ready does not authorize 
 
 | Item / change | State | Completion condition | Current blocker or next action |
 | --- | --- | --- | --- |
+| [Support Hermes Agent](specs/20261230-hermes-support.md) | Review | AC1–AC4 and independent review | AC1–AC3 and review passed. AC4 needs a full session in a disposable Hermes agent with a configured model |
 | [Purge outdated information inside project records](specs/20261202-purge-document-cleanup.md) | Review | AC1–AC8, passing script checks, an independent skill audit without an open blocking finding, reported trials and owner acceptance | No blocking audit finding is open; the audit result is `undecided`. Owner accepts the result with the open items listed in the spec's handoff, or names the items to decide or queue |
 | [Reconcile task lifecycle](specs/20261115-reconcile-task-lifecycle.md) | Review | AC1–AC8, matched behavioral evidence and independent review | Implementation and static review complete; trial-resource decision and behavioral evidence pending |
 | [Setup plugin installation guidance](specs/20261130-setup-plugin-installation-guidance.md) | Review | Documentation-only installation reference in setup and version 3.1.4 with passing checks and review | Native Claude validator and live trials unverified; user decides whether to accept gaps |
